@@ -168,7 +168,7 @@ export const roboticKneeSurgeryPost: BlogPost = {
           link: {
             preText: 'Patients can explore SOS\'s ',
             anchorText: 'physiotherapy services',
-            url: '/physiotherapy',
+            url: '/services/physiotherapy',
             postText: ' for information about the clinic\'s rehabilitation services.'
           }
         },

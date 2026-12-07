@@ -13,6 +13,7 @@ const Services = React.lazy(() => import('./pages/Services').then(m => ({ defaul
 const ServiceDetail = React.lazy(() => import('./pages/ServiceDetail').then(m => ({ default: m.ServiceDetail })));
 const Doctors = React.lazy(() => import('./pages/Doctors').then(m => ({ default: m.Doctors })));
 const Centres = React.lazy(() => import('./pages/Centres').then(m => ({ default: m.Centres })));
+const CentreDetail = React.lazy(() => import('./pages/CentreDetail').then(m => ({ default: m.CentreDetail })));
 const Blog = React.lazy(() => import('./pages/Blog').then(m => ({ default: m.Blog })));
 const BlogPostDetail = React.lazy(() => import('./pages/BlogPostDetail').then(m => ({ default: m.BlogPostDetail })));
 const Contact = React.lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
@@ -47,17 +48,21 @@ export const App: React.FC = () => {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
-            <Route path="/services/home-x-ray" element={<Navigate to="/x-ray-services-at-home" replace />} />
+            <Route path="/services/x-ray-services-at-home" element={<XRayAtHome />} />
+            <Route path="/services/physiotherapy" element={<Physiotherapy />} />
+            <Route path="/services/home-services" element={<HomeServices />} />
+            <Route path="/services/home-x-ray" element={<Navigate to="/services/x-ray-services-at-home" replace />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
-            <Route path="/x-ray-services-at-home" element={<XRayAtHome />} />
-            <Route path="/x-ray-at-home" element={<Navigate to="/x-ray-services-at-home" replace />} />
-            <Route path="/physiotherapy" element={<Physiotherapy />} />
-            <Route path="/home-services" element={<HomeServices />} />
+            <Route path="/x-ray-services-at-home" element={<Navigate to="/services/x-ray-services-at-home" replace />} />
+            <Route path="/x-ray-at-home" element={<Navigate to="/services/x-ray-services-at-home" replace />} />
+            <Route path="/physiotherapy" element={<Navigate to="/services/physiotherapy" replace />} />
+            <Route path="/home-services" element={<Navigate to="/services/home-services" replace />} />
             <Route path="/doctors" element={<Doctors />} />
             <Route path="/centres" element={<Centres />} />
+            <Route path="/centres/:slug" element={<CentreDetail />} />
             <Route path="/mentors" element={<Mentors />} />
             <Route path="/blog" element={<Blog />} />
-            <Route path="/blogs" element={<Blog />} />
+            <Route path="/blogs" element={<Navigate to="/blog" replace />} />
             <Route path="/blog/:slug" element={<BlogPostDetail />} />
             <Route path="/robotic-knee-replacement-recovery-mumbai" element={<Navigate to="/blog/robotic-knee-replacement-recovery-mumbai" replace />} />
             <Route path="/robotic-knee-replacement-surgery" element={<Navigate to="/blog/robotic-knee-replacement-surgery" replace />} />

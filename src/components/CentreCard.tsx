@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { MapPin, Phone, Clock, Star, ExternalLink, CheckCircle2, Camera, Map } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { MapPin, Phone, Clock, Star, ExternalLink, CheckCircle2, Camera, Map, ArrowRight } from 'lucide-react';
 import { Centre } from '../data/centres';
 
 interface CentreCardProps {
@@ -221,39 +222,63 @@ export const CentreCard: React.FC<CentreCardProps> = ({ centre }) => {
           ))}
         </div>
 
-        {/* ── 3. Dual Action Buttons ── */}
-        <div style={{ marginTop: 'auto', display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '0.45rem' }}>
-          <a
-            href={`tel:${centre.phone}`}
-            className="btn btn-primary btn-sm"
-            style={{
-              justifyContent: 'center',
-              gap: '0.35rem',
-              fontSize: '0.78rem',
-              padding: '0.55rem 0.45rem',
-              borderRadius: '9999px',
-              fontWeight: 800
-            }}
-          >
-            <Phone size={12} /> {isUpcoming ? 'Enquire Desk' : 'Call Desk'}
-          </a>
+        {/* ── 3. Dual Action Buttons + Dedicated Centre Page Link ── */}
+        <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          {centre.hasDetailPage && (
+            <Link
+              to={`/centres/${centre.slug}`}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.35rem',
+                fontSize: '0.8rem',
+                fontWeight: 800,
+                color: 'var(--blue-brand)',
+                backgroundColor: '#f0f9ff',
+                border: '1px solid rgba(2, 132, 199, 0.25)',
+                padding: '0.5rem 0.65rem',
+                borderRadius: '9999px',
+                textDecoration: 'none'
+              }}
+            >
+              <span>Explore {centre.area} {isOutreach ? 'Outreach' : 'Centre'} Details</span>
+              <ArrowRight size={13} />
+            </Link>
+          )}
+          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '0.45rem' }}>
+            <a
+              href={`tel:${centre.phone}`}
+              className="btn btn-primary btn-sm"
+              style={{
+                justifyContent: 'center',
+                gap: '0.35rem',
+                fontSize: '0.78rem',
+                padding: '0.55rem 0.45rem',
+                borderRadius: '9999px',
+                fontWeight: 800
+              }}
+            >
+              <Phone size={12} /> {isUpcoming ? 'Enquire Desk' : 'Call Desk'}
+            </a>
 
-          <a
-            href={googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary btn-sm"
-            style={{
-              justifyContent: 'center',
-              gap: '0.3rem',
-              fontSize: '0.78rem',
-              padding: '0.55rem 0.45rem',
-              borderRadius: '9999px',
-              fontWeight: 700
-            }}
-          >
-            <ExternalLink size={12} /> Directions
-          </a>
+            <a
+              href={googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary btn-sm"
+              style={{
+                justifyContent: 'center',
+                gap: '0.3rem',
+                fontSize: '0.78rem',
+                padding: '0.55rem 0.45rem',
+                borderRadius: '9999px',
+                fontWeight: 700
+              }}
+            >
+              <ExternalLink size={12} /> Directions
+            </a>
+          </div>
         </div>
       </div>
 

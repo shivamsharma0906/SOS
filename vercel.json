@@ -50,8 +50,19 @@
     }
   ],
   "redirects": [
-    { "source": "/services/home-x-ray", "destination": "/x-ray-services-at-home", "permanent": true },
-    { "source": "/x-ray-at-home", "destination": "/x-ray-services-at-home", "permanent": true }
+    { "source": "/services/home-x-ray", "destination": "/services/x-ray-services-at-home", "permanent": true },
+    { "source": "/x-ray-services-at-home", "destination": "/services/x-ray-services-at-home", "permanent": true },
+    { "source": "/x-ray-at-home", "destination": "/services/x-ray-services-at-home", "permanent": true },
+    { "source": "/physiotherapy", "destination": "/services/physiotherapy", "permanent": true },
+    { "source": "/home-services", "destination": "/services/home-services", "permanent": true },
+    { "source": "/blogs", "destination": "/blog", "permanent": true },
+    { "source": "/robotic-knee-replacement-recovery-mumbai", "destination": "/blog/robotic-knee-replacement-recovery-mumbai", "permanent": true },
+    { "source": "/robotic-knee-replacement-surgery", "destination": "/blog/robotic-knee-replacement-surgery", "permanent": true },
+    { "source": "/back-pain-in-young-adults", "destination": "/blog/back-pain-in-young-adults", "permanent": true },
+    { "source": "/ankle-sprain-vs-ankle-fracture", "destination": "/blog/ankle-sprain-vs-ankle-fracture", "permanent": true },
+    { "source": "/testimonials", "destination": "/blog", "permanent": true },
+    { "source": "/centres/kandivali", "destination": "/centres/kandivali-west", "permanent": true },
+    { "source": "/centres/malad", "destination": "/centres/madh-malad", "permanent": true }
   ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }

@@ -317,7 +317,7 @@ const prerenderNavbarHtml = `
         <a href="/" style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary, #475569); text-decoration: none; padding: 0.35rem 0;">Home</a>
         <a href="/about" style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary, #475569); text-decoration: none; padding: 0.35rem 0;">About</a>
         <a href="/services" style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary, #475569); text-decoration: none; padding: 0.35rem 0;">Services</a>
-        <a href="/x-ray-services-at-home" style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary, #475569); text-decoration: none; padding: 0.35rem 0;">X-Ray at Home</a>
+        <a href="/services/x-ray-services-at-home" style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary, #475569); text-decoration: none; padding: 0.35rem 0;">X-Ray at Home</a>
         <a href="/doctors" style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary, #475569); text-decoration: none; padding: 0.35rem 0;">Doctors</a>
         <a href="/centres" style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary, #475569); text-decoration: none; padding: 0.35rem 0;">Centres</a>
         <a href="/blog" style="font-size: 0.88rem; font-weight: 700; color: var(--navy-primary, #07152e); text-decoration: none; padding: 0.35rem 0; position: relative;">
@@ -365,8 +365,10 @@ const prerenderFooterHtml = `
           <li><a href="/services" style="color: #cbd5e1; text-decoration: none;">Our Speciality Units</a></li>
           <li><a href="/doctors" style="color: #cbd5e1; text-decoration: none;">Orthopedic Doctors</a></li>
           <li><a href="/mentors" style="color: #cbd5e1; text-decoration: none;">Surgical Mentors</a></li>
-          <li><a href="/home-services" style="color: #cbd5e1; text-decoration: none;">Doorstep Home Services</a></li>
+          <li><a href="/services/home-services" style="color: #cbd5e1; text-decoration: none;">Doorstep Home Services</a></li>
           <li><a href="/centres" style="color: #cbd5e1; text-decoration: none;">Centres &amp; Outreach</a></li>
+          <li><a href="/centres/kandivali-west" style="color: #cbd5e1; text-decoration: none;">Kandivali West Centre</a></li>
+          <li><a href="/centres/madh-malad" style="color: #cbd5e1; text-decoration: none;">Madh / Malad Outreach</a></li>
           <li><a href="/blog" style="color: #cbd5e1; text-decoration: none;">Orthopedic Health Blog</a></li>
           <li><a href="/contact" style="color: #cbd5e1; text-decoration: none;">Contact &amp; Appointments</a></li>
         </ul>
@@ -379,20 +381,20 @@ const prerenderFooterHtml = `
           <li><a href="/services/spine-care" style="color: #cbd5e1; text-decoration: none;">Spine Care &amp; Back Pain</a></li>
           <li><a href="/services/sports-injury" style="color: #cbd5e1; text-decoration: none;">Sports Injury Medicine</a></li>
           <li><a href="/services/pediatric-trauma" style="color: #cbd5e1; text-decoration: none;">Pediatric Trauma &amp; Fractures</a></li>
-          <li><a href="/x-ray-services-at-home" style="color: #cbd5e1; text-decoration: none;">24/7 Home X-Ray Diagnostics</a></li>
-          <li><a href="/physiotherapy" style="color: #cbd5e1; text-decoration: none;">Post-Op Physiotherapy &amp; Rehab</a></li>
+          <li><a href="/services/x-ray-services-at-home" style="color: #cbd5e1; text-decoration: none;">24/7 Home X-Ray Diagnostics</a></li>
+          <li><a href="/services/physiotherapy" style="color: #cbd5e1; text-decoration: none;">Post-Op Physiotherapy &amp; Rehab</a></li>
         </ul>
       </div>
       <div>
         <p class="footer-col-title" style="font-size: 0.95rem; font-weight: 800; color: #ffffff; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; margin-top: 0;">Mumbai Centres</p>
         <p style="color: #94a3b8; font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.75rem;">
-          Specialist OPD clinics and diagnostic outreach across Western Mumbai:
+          Specialist OPD clinics and 24/7 doorstep service coverage across Western Mumbai:
         </p>
         <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem; color: #cbd5e1;">
-          <li><strong>Kandivali:</strong> Modern OPD &amp; Diagnostic Centre</li>
-          <li><strong>Borivali:</strong> Bone &amp; Joint Consultation Clinic</li>
-          <li><strong>Malad:</strong> Joint Preservation &amp; Rehab Outreach</li>
-          <li><strong>Goregaon:</strong> Sports Medicine &amp; Spine Unit</li>
+          <li><strong>Kandivali West:</strong> Mahavir Majesty, Ground Floor</li>
+          <li><strong>Madh, Malad:</strong> Raheja Exotica, Pascal Wadi (Outreach)</li>
+          <li><strong>Borivali:</strong> 24/7 Home Care (Facility Opening Soon)</li>
+          <li><strong>Goregaon:</strong> 24/7 Home Care (Facility Opening Soon)</li>
         </ul>
         <div style="margin-top: 1.25rem;">
           <a href="/centres" style="color: #38bdf8; font-size: 0.88rem; font-weight: 600; text-decoration: none;">View Centre Addresses &amp; Maps &rarr;</a>
@@ -487,7 +489,7 @@ function getPrerenderSidebarHtml(relatedSlug, relatedTitle, isSpineOrCategory = 
                   </a>
                 </li>
                 <li>
-                  <a href="/x-ray-services-at-home" class="sidebar-nav-link">
+                  <a href="/services/x-ray-services-at-home" class="sidebar-nav-link">
                     <span>Doorstep Home Digital X-Ray</span>
                   </a>
                 </li>
@@ -497,7 +499,7 @@ function getPrerenderSidebarHtml(relatedSlug, relatedTitle, isSpineOrCategory = 
                   </a>
                 </li>
                 <li>
-                  <a href="/physiotherapy" class="sidebar-nav-link">
+                  <a href="/services/physiotherapy" class="sidebar-nav-link">
                     <span>Physiotherapy &amp; Rehabilitation</span>
                   </a>
                 </li>
@@ -631,7 +633,7 @@ ${prerenderNavbarHtml}
               <div class="blog-subsection">
                 <h3 class="blog-h3">The Role of Physiotherapy</h3>
                 <p>Physiotherapy helps improve knee movement, strengthen surrounding muscles, support balance and gradually restore mobility. Rehabilitation may include knee-bending and straightening exercises, walking practice and progressive strengthening.</p>
-                <p>Exercises should follow the recommendations of the surgeon and physiotherapist. Patients can explore SOS's <a href="/physiotherapy" class="blog-internal-link">physiotherapy services</a> for information about the clinic's rehabilitation services.</p>
+                <p>Exercises should follow the recommendations of the surgeon and physiotherapist. Patients can explore SOS's <a href="/services/physiotherapy" class="blog-internal-link">physiotherapy services</a> for information about the clinic's rehabilitation services.</p>
               </div>
               <div class="blog-subsection">
                 <h3 class="blog-h3">Returning to Daily Activities</h3>
@@ -959,7 +961,7 @@ ${prerenderNavbarHtml}
             <section class="blog-content-section">
               <h2 class="blog-h2">Managing Pain, Swelling, and Physiotherapy</h2>
               <p>Pain and swelling are common during the first few weeks. Symptoms usually become more manageable, although progress can fluctuate. Take medication as prescribed and use ice or elevation if recommended. Balance exercise with rest, and seek advice if pain remains uncontrolled or worsens suddenly.</p>
-              <p><a href="/physiotherapy" class="blog-internal-link">Physiotherapy</a> helps improve movement, flexibility, and strength. Your programme may include knee bends, thigh strengthening, balance exercises, and walking practice. Follow your physiotherapist’s instructions. Avoid forcing the knee or adding strenuous activities without approval. Rehabilitation supports recovery but cannot guarantee a particular result.</p>
+              <p><a href="/services/physiotherapy" class="blog-internal-link">Physiotherapy</a> helps improve movement, flexibility, and strength. Your programme may include knee bends, thigh strengthening, balance exercises, and walking practice. Follow your physiotherapist’s instructions. Avoid forcing the knee or adding strenuous activities without approval. Rehabilitation supports recovery but cannot guarantee a particular result.</p>
             </section>
 
             <section class="blog-content-section">
@@ -1058,9 +1060,7 @@ renderPage({
   bodyHtml: prerenderedArticleContent2,
   targetFiles: [
     path.resolve(distDir, 'blog', post2.slug, 'index.html'),
-    path.resolve(distDir, 'blog', `${post2.slug}.html`),
-    path.resolve(distDir, post2.slug, 'index.html'),
-    path.resolve(distDir, `${post2.slug}.html`)
+    path.resolve(distDir, 'blog', `${post2.slug}.html`)
   ]
 });
 
@@ -1285,7 +1285,7 @@ ${prerenderNavbarHtml}
             <section class="blog-content-section">
               <h2 class="blog-h2">How Is Back Pain Diagnosed and Treated?</h2>
               <p>Assessment generally begins with a review of the patient's symptoms, medical history, daily activities, and any previous injuries. A physical examination may include checking movement, strength, sensation, and other findings relevant to the suspected cause.</p>
-              <p>Imaging tests are not required for every case. X-rays or other investigations may be recommended when the clinical assessment indicates that they are needed. When diagnostic imaging is recommended, <a href="/x-ray-services-at-home" class="blog-internal-link">X-ray services at home</a> may be an option, depending on clinical requirements and availability.</p>
+              <p>Imaging tests are not required for every case. X-rays or other investigations may be recommended when the clinical assessment indicates that they are needed. When diagnostic imaging is recommended, <a href="/services/x-ray-services-at-home" class="blog-internal-link">X-ray services at home</a> may be an option, depending on clinical requirements and availability.</p>
               <p>Treatment depends on the cause and severity of the symptoms. It may include activity modification, guided exercises, physiotherapy, medication when appropriate, or further specialist management. Surgery is considered only for selected conditions when the clinical findings and expected benefits justify it.</p>
               <p>People researching for the best orthopedic surgeon in Mumbai should understand that not every case of back pain requires surgery. The appropriate treatment depends on the underlying condition, symptoms, and clinical findings. A dr for orthopedic concerns can help determine which care options may be suitable following an assessment.</p>
             </section>
@@ -1377,9 +1377,7 @@ renderPage({
   bodyHtml: prerenderedArticleContent3,
   targetFiles: [
     path.resolve(distDir, 'blog', post3.slug, 'index.html'),
-    path.resolve(distDir, 'blog', `${post3.slug}.html`),
-    path.resolve(distDir, post3.slug, 'index.html'),
-    path.resolve(distDir, `${post3.slug}.html`)
+    path.resolve(distDir, 'blog', `${post3.slug}.html`)
   ]
 });
 
@@ -1595,7 +1593,7 @@ ${prerenderNavbarHtml}
             <section class="blog-content-section">
               <h2 class="blog-h2">How Are Ankle Sprains and Fractures Diagnosed?</h2>
               <p>A doctor examines the ankle, checks where it is tender, assesses movement, and asks how the injury happened. An X-ray may be recommended if a fracture is suspected. It can show whether an ankle bone is broken and help assess its position. Further imaging may be considered in selected cases.</p>
-              <p>If travelling to a clinic is difficult, patients can enquire about <a href="/x-ray-services-at-home" class="blog-internal-link">home-based X-ray facilities,</a> subject to availability and clinical suitability. Imaging should be guided by a healthcare professional.</p>
+              <p>If travelling to a clinic is difficult, patients can enquire about <a href="/services/x-ray-services-at-home" class="blog-internal-link">home-based X-ray facilities,</a> subject to availability and clinical suitability. Imaging should be guided by a healthcare professional.</p>
             </section>
 
             <section class="blog-content-section">
@@ -1605,7 +1603,7 @@ ${prerenderNavbarHtml}
               <div class="blog-subsection">
                 <h3 class="blog-h3">Ankle Sprain Treatment</h3>
                 <p>Initial care may include rest, ice, compression, and elevation (RICE) to help manage pain and swelling. A doctor may recommend support, medication, or limiting weight-bearing, depending on the injury. More significant ligament injuries may need a structured rehabilitation plan.</p>
-                <p>When appropriate, <a href="/physiotherapy" class="blog-internal-link">physiotherapy treatment</a> can help restore ankle movement, strength, balance, and stability. Exercises should be progressed according to the clinician's advice.</p>
+                <p>When appropriate, <a href="/services/physiotherapy" class="blog-internal-link">physiotherapy treatment</a> can help restore ankle movement, strength, balance, and stability. Exercises should be progressed according to the clinician's advice.</p>
                 <figure class="blog-body-figure">
                   <img src="/blog/ankle-sprain-vs-ankle-fracture/ankle-sprain-ligament-injury.webp" srcset="/blog/ankle-sprain-vs-ankle-fracture/ankle-sprain-ligament-injury-480w.webp 480w, /blog/ankle-sprain-vs-ankle-fracture/ankle-sprain-ligament-injury-800w.webp 800w, /blog/ankle-sprain-vs-ankle-fracture/ankle-sprain-ligament-injury-1200w.webp 1200w, /blog/ankle-sprain-vs-ankle-fracture/ankle-sprain-ligament-injury.webp 1800w" sizes="(max-width: 768px) 100vw, 820px" alt="Ankle sprain showing ligament injury and swelling around the ankle joint" width="1800" height="1193" loading="lazy" decoding="async" class="blog-body-img" />
                 </figure>
@@ -1717,9 +1715,7 @@ renderPage({
   bodyHtml: prerenderedArticleContent4,
   targetFiles: [
     path.resolve(distDir, 'blog', post4.slug, 'index.html'),
-    path.resolve(distDir, 'blog', `${post4.slug}.html`),
-    path.resolve(distDir, post4.slug, 'index.html'),
-    path.resolve(distDir, `${post4.slug}.html`)
+    path.resolve(distDir, 'blog', `${post4.slug}.html`)
   ]
 });
 
@@ -1739,64 +1735,60 @@ const sitePages = [
     subhead: 'Evidence-based advice, surgical recovery timelines, and practical musculoskeletal insights from consultant orthopedic surgeons at SOS Speciality Clinic Mumbai.',
     targetFiles: [
       path.resolve(distDir, 'blog', 'index.html'),
-      path.resolve(distDir, 'blog.html'),
-      path.resolve(distDir, 'blogs', 'index.html'),
-      path.resolve(distDir, 'blogs.html')
+      path.resolve(distDir, 'blog.html')
     ]
   },
   {
     name: 'physiotherapy',
-    canonicalUrl: 'https://www.sosorth.com/physiotherapy',
-    metaTitle: 'Orthopedic Physiotherapy in Mumbai | SOS Clinic',
-    metaDescription: 'Specialized orthopedic physical therapy in Mumbai for joint replacement recovery, sciatica, sports injuries, and post-fracture rehabilitation.',
-    keywords: 'Orthopedic physiotherapy Mumbai, Knee replacement rehabilitation, Sciatica physical therapy Borivali, Sports rehab Kandivali, Home physiotherapy Mumbai',
+    canonicalUrl: 'https://www.sosorth.com/services/physiotherapy',
+    metaTitle: 'Physiotherapy Care & Support in Mumbai | SOS Clinic',
+    metaDescription: 'Looking for a physiotherapy clinic in Mumbai? Explore SOS physiotherapy and rehabilitation support for mobility, strength, injury recovery and ongoing care.',
+    keywords: 'Physiotherapy Clinic, Orthopedic physiotherapy Mumbai, Knee replacement rehabilitation, Sciatica physical therapy Borivali, Sports rehab Kandivali',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
-    h1: 'Orthopedic Physiotherapy & Surgeon-Led Joint Rehabilitation',
+    h1: 'Precision Biomechanics & Surgeon-Led Joint Rehab',
     subhead: 'Evidence-based musculoskeletal rehabilitation, pre- and post-operative joint mobility protocols, and personalized physical therapy across our Mumbai clinics and at your doorstep.',
     targetFiles: [
-      path.resolve(distDir, 'physiotherapy', 'index.html'),
-      path.resolve(distDir, 'physiotherapy.html')
+      path.resolve(distDir, 'services', 'physiotherapy', 'index.html'),
+      path.resolve(distDir, 'services', 'physiotherapy.html')
     ]
   },
   {
     name: 'x-ray-services-at-home',
-    canonicalUrl: 'https://www.sosorth.com/x-ray-services-at-home',
-    metaTitle: '24/7 Home X-Ray Services in Mumbai | SOS Clinic',
-    metaDescription: 'Fast 20-30 min doorstep portable digital X-ray services in Mumbai (Kandivali, Malad, Borivali, Goregaon). Low radiation, instant radiologist reports.',
-    keywords: 'Home X-Ray Mumbai, Portable digital X-Ray at home, Bedside X-Ray Kandivali, Doorstep X-Ray Borivali, 24/7 Emergency X-Ray Malad',
+    canonicalUrl: 'https://www.sosorth.com/services/x-ray-services-at-home',
+    metaTitle: 'X-Ray at Home in Mumbai | 24/7 Portable X-Ray | SOS',
+    metaDescription: 'Get X-ray at home in Mumbai with SOS Speciality Orthopedic Clinic. Avail convenient portable X-ray services and doorstep diagnostic imaging at home.',
+    keywords: 'X Ray at Home Mumbai, X Ray at Home, Portable X Ray at Home, Bedside X-Ray Kandivali, Doorstep X-Ray Borivali, 24/7 Emergency X-Ray Malad',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
-    h1: '24/7 Portable Digital X-Ray Services at Your Doorstep in Mumbai',
+    h1: 'Hospital-Grade Digital X-Ray, Delivered to Your Bedside',
     subhead: 'Hospital-grade mobile digital radiography brought to the patient’s bedside. Zero painful transit, instant film capture, and direct review by senior orthopedic surgeons.',
     targetFiles: [
-      path.resolve(distDir, 'x-ray-services-at-home', 'index.html'),
-      path.resolve(distDir, 'x-ray-services-at-home.html'),
-      path.resolve(distDir, 'x-ray-at-home', 'index.html'),
-      path.resolve(distDir, 'x-ray-at-home.html')
+      path.resolve(distDir, 'services', 'x-ray-services-at-home', 'index.html'),
+      path.resolve(distDir, 'services', 'x-ray-services-at-home.html')
     ]
   },
   {
     name: 'home-services',
-    canonicalUrl: 'https://www.sosorth.com/home-services',
-    metaTitle: 'Orthopedic Home Care Services in Mumbai | SOS Clinic',
-    metaDescription: 'Hospital-grade orthopedic care at home in Mumbai: 24/7 digital X-rays, doctor visits, physiotherapy, and wound dressing across Western Suburbs.',
-    keywords: 'Orthopedic home care Mumbai, Doctor home visit Mumbai, Portable X-ray home service, Home physiotherapy Mumbai, Bedside blood test phlebotomy',
+    canonicalUrl: 'https://www.sosorth.com/services/home-services',
+    metaTitle: 'Orthopedic Home Care in Mumbai | Home Visits | SOS',
+    metaDescription: 'Explore orthopedic home care in Mumbai from SOS, including available home visits, wound dressing, rehabilitation and doorstep healthcare support.',
+    keywords: 'Wound Dressing at Home, Orthopedic home care Mumbai, Doctor home visit Mumbai, Portable X Ray at Home, Home physiotherapy Mumbai',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'Hospital-Grade Orthopedic Care Delivered Directly to Your Home',
     subhead: 'Specialized geriatric care, post-surgical recovery management, mobile diagnostics, and doctor home visits across Western Mumbai.',
     targetFiles: [
-      path.resolve(distDir, 'home-services', 'index.html'),
-      path.resolve(distDir, 'home-services.html')
+      path.resolve(distDir, 'services', 'home-services', 'index.html'),
+      path.resolve(distDir, 'services', 'home-services.html')
     ]
   },
   {
     name: 'services',
     canonicalUrl: 'https://www.sosorth.com/services',
     metaTitle: 'Orthopedic Treatments in Mumbai | SOS Clinic',
-    metaDescription: 'Explore orthopedic treatments in Mumbai at SOS Clinic, including joint replacement, ACL repair, spine care, sports injury and pediatric trauma.',
-    keywords: 'Orthopedic Specialities Mumbai, Joint Replacement, Keyhole ACL Repair, Spine Care Mumbai, Sports Injuries, Pediatric Trauma, Home X-Ray Diagnostics',
+    metaDescription: 'Explore orthopedic treatments in Mumbai at SOS Clinic, including joint replacement, ACL repair, spine care, sports injury, physiotherapy and home care.',
+    keywords: 'Orthopedic Specialities Mumbai, Joint Replacement, Keyhole ACL Repair, Spine Care Mumbai, Sports Injuries, Pediatric Trauma, Home X-Ray Diagnostics, Physiotherapy',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'Orthopedic Treatments & Specialities in Mumbai',
-    subhead: 'Specialized clinical units led by senior orthopedic surgeons offering advanced diagnosis, joint preservation, keyhole arthroscopy, and post-operative recovery across Mumbai.',
+    subhead: 'Specialized clinical units led by senior orthopedic surgeons offering advanced diagnosis, joint preservation, keyhole arthroscopy, physiotherapy, and 24/7 doorstep care across Mumbai.',
     targetFiles: [
       path.resolve(distDir, 'services', 'index.html'),
       path.resolve(distDir, 'services.html')
@@ -1848,22 +1840,50 @@ const sitePages = [
     name: 'centres',
     canonicalUrl: 'https://www.sosorth.com/centres',
     metaTitle: 'Orthopedic Clinics in Mumbai | Kandivali, Borivali, Malad',
-    metaDescription: 'Visit SOS Orthopedic Clinic centres in Kandivali, Borivali, Malad, and Goregaon for specialist consultations, digital X-rays, and trauma care.',
+    metaDescription: 'Visit SOS Orthopedic Clinic centres in Kandivali West and Madh, Malad for specialist consultations, digital X-rays, and 24/7 home care.',
     keywords: 'Orthopedic clinic Kandivali, Bone specialist Borivali, Spine clinic Malad, Joint doctor Goregaon',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'SOS Orthopedic Clinic Network & Centres Across Mumbai',
-    subhead: 'Modern consultation suites and diagnostic centres located conveniently across Western Mumbai.',
+    subhead: 'Modern consultation suites, outreach clinics, and 24/7 doorstep X-ray coverage located conveniently across Western Mumbai.',
     targetFiles: [
       path.resolve(distDir, 'centres', 'index.html'),
       path.resolve(distDir, 'centres.html')
     ]
   },
   {
+    name: 'centres-kandivali-west',
+    canonicalUrl: 'https://www.sosorth.com/centres/kandivali-west',
+    metaTitle: 'Orthopedic Clinic in Kandivali West, Mumbai | SOS',
+    metaDescription: 'Looking for an orthopedic clinic in Kandivali West? Contact SOS for specialist consultations, available treatments, clinic directions and appointments.',
+    keywords: 'Orthopaedic Doctor Kandivali West, Orthopaedic Clinic Kandivali West, Orthopedic Clinic in Kandivali West, Orthopedic Hospital Kandivali West',
+    ogImage: 'https://www.sosorth.com/assets/clinic-kandivali.jpg',
+    h1: 'Orthopaedic Doctor and Clinic in Kandivali West, Mumbai',
+    subhead: 'Primary operational orthopedic centre at Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West offering specialist consultations, fracture triage, and joint care.',
+    targetFiles: [
+      path.resolve(distDir, 'centres', 'kandivali-west', 'index.html'),
+      path.resolve(distDir, 'centres', 'kandivali-west.html')
+    ]
+  },
+  {
+    name: 'centres-madh-malad',
+    canonicalUrl: 'https://www.sosorth.com/centres/madh-malad',
+    metaTitle: 'Orthopedic Consultation in Madh, Malad Mumbai | SOS',
+    metaDescription: "Looking for orthopedic clinic in Madh, Malad? Contact SOS's outreach clinic for availability, care details, directions and appointments.",
+    keywords: 'Orthopedic Doctor in Madh, Orthopedic Surgeon in Madh, Orthopedic Treatment in Madh, Orthopedic Clinic in Madh, Orthopedic Doctor in Malad',
+    ogImage: 'https://www.sosorth.com/assets/clinic-madh-malad-outreach.webp',
+    h1: 'Orthopedic Doctor and Consultation in Madh, Malad – SOS',
+    subhead: 'Official SOS Orthopedic Outreach Clinic at Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061 for specialist orthopedic consultations and follow-ups.',
+    targetFiles: [
+      path.resolve(distDir, 'centres', 'madh-malad', 'index.html'),
+      path.resolve(distDir, 'centres', 'madh-malad.html')
+    ]
+  },
+  {
     name: 'contact',
     canonicalUrl: 'https://www.sosorth.com/contact',
-    metaTitle: 'Contact SOS Orthopedic Clinic Mumbai',
-    metaDescription: 'Contact SOS Orthopedic Clinic in Mumbai for orthopedic consultations and 24/7 home X-ray services. Call 093211 44580.',
-    keywords: 'Contact SOS Ortho Clinic, Book orthopedic appointment Mumbai, Emergency home X-Ray number Mumbai',
+    metaTitle: 'Contact SOS Orthopedic Clinic in Mumbai | Appointments',
+    metaDescription: 'Contact SOS Orthopedic Clinic in Mumbai for appointments, doctor consultations, clinic addresses, directions and home healthcare information.',
+    keywords: 'Orthopedic Consultation, Orthopedic Clinic, Orthopedic Doctor in Mumbai, Emergency home X-Ray number Mumbai',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'Contact SOS Orthopedic Clinic in Mumbai',
     subhead: '24/7 emergency response, doctor appointment scheduling, and doorstep clinical dispatch across Mumbai.',
@@ -1875,9 +1895,9 @@ const sitePages = [
   {
     name: 'services-joint-replacement',
     canonicalUrl: 'https://www.sosorth.com/services/joint-replacement',
-    metaTitle: 'Joint Replacement Surgery in Mumbai | SOS Clinic',
-    metaDescription: 'Specialized robotic knee and hip joint replacement in Mumbai. Evidence-based joint preservation, rapid recovery protocols, and senior orthopedic surgeons.',
-    keywords: 'Joint replacement Mumbai, Knee replacement Borivali, Hip replacement Kandivali, Total knee replacement Mumbai, Robotic knee replacement',
+    metaTitle: 'Joint Replacement & Robotic Knee Surgery Mumbai | SOS',
+    metaDescription: 'Explore knee and hip replacement surgery in Mumbai at SOS. Learn about treatment options, orthopedic consultations, surgical care and recovery support.',
+    keywords: 'Knee Replacement Surgery, Total Knee Replacement Surgery, Hip Replacement Surgery, Hip Replacement, Robotic knee replacement',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'Joint Replacement & Robotic Knee Surgery in Mumbai',
     subhead: 'Specialized robotic knee and hip joint replacements, joint preservation therapies, and structured rapid-recovery rehabilitation.',
@@ -1889,9 +1909,9 @@ const sitePages = [
   {
     name: 'services-acl-ligament',
     canonicalUrl: 'https://www.sosorth.com/services/acl-ligament',
-    metaTitle: 'ACL & Ligament Surgery in Mumbai | SOS Clinic',
-    metaDescription: 'Minimally invasive keyhole arthroscopic ACL reconstruction and ligament repair in Mumbai. Sports medicine rehabilitation and athlete return-to-play protocols.',
-    keywords: 'ACL surgery Mumbai, Ligament reconstruction Borivali, Meniscus tear repair Kandivali, Sports knee arthroscopy, Knee ligament surgery',
+    metaTitle: 'ACL & Ligament Surgery in Mumbai | Orthopedic Care | SOS',
+    metaDescription: 'Learn about ACL and ligament surgery in Mumbai at SOS. Explore injury assessment, treatment options and consultations with orthopedic specialists.',
+    keywords: 'ACL Ligament Surgery, Ligament Injury Treatment, Sports Injury, Meniscus tear repair Kandivali, Sports knee arthroscopy',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'ACL & Ligament Reconstruction in Mumbai',
     subhead: 'Minimally invasive keyhole arthroscopic ACL reconstruction, meniscus repairs, and ligament stabilization with return-to-play protocols.',
@@ -1903,9 +1923,9 @@ const sitePages = [
   {
     name: 'services-spine-care',
     canonicalUrl: 'https://www.sosorth.com/services/spine-care',
-    metaTitle: 'Spine Care & Treatment in Mumbai | SOS Orthopedic Clinic',
-    metaDescription: 'Expert non-surgical and surgical spine care in Mumbai: Sciatica relief, slipped disc decompression, postural correction, and rehabilitation at SOS Clinic.',
-    keywords: 'Spine specialist Mumbai, Back pain treatment Borivali, Sciatica doctor Kandivali, Slipped disc treatment Mumbai, Spine treatment Mumbai',
+    metaTitle: 'Spine Specialist in Mumbai | Back Pain & Slipped Disc | SOS',
+    metaDescription: 'Consult a spine specialist in Mumbai at SOS for back pain, slipped disc and sciatica assessment. Explore treatment options and specialist consultations.',
+    keywords: 'Spine Specialist Mumbai, Slipped Disc Treatment, Back Pain Treatment, Sciatica doctor Kandivali, Spine care Mumbai',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'Spine Care & Treatment in Mumbai',
     subhead: 'Comprehensive non-surgical decompression, precision sciatica relief, endoscopic micro-discectomy, and postural rehabilitation in Mumbai.',
@@ -1917,9 +1937,9 @@ const sitePages = [
   {
     name: 'services-sports-injury',
     canonicalUrl: 'https://www.sosorth.com/services/sports-injury',
-    metaTitle: 'Sports Injury & Arthroscopy in Mumbai | SOS Clinic',
-    metaDescription: 'Advanced sports medicine and arthroscopy in Mumbai for frozen shoulder, rotator cuff tears, dislocations, and tennis elbow with dedicated physiotherapy.',
-    keywords: 'Sports injury doctor Mumbai, Rotator cuff repair Borivali, Shoulder dislocation treatment Kandivali, Frozen shoulder Mumbai',
+    metaTitle: 'Sports Injury Treatment in Mumbai | ACL & Ligament Care',
+    metaDescription: 'Explore sports injury treatment in Mumbai at SOS, including care options for ACL injuries, ligament damage and other musculoskeletal conditions.',
+    keywords: 'Sports Injury, Ligament Injury Treatment, ACL Ligament Surgery, Frozen shoulder Mumbai, Rotator cuff repair',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'Sports Injury & Arthroscopy Care in Mumbai',
     subhead: 'Targeted arthroscopic repair and specialized rehabilitation for frozen shoulder, rotator cuff tears, and athletic joint injuries.',
@@ -1944,34 +1964,96 @@ const sitePages = [
   }
 ];
 
-// Clean 301 HTML redirects for duplicate home X-ray URLs
-const homeXRayRedirectHtml = `<!DOCTYPE html>
+// Clean 301 HTML redirect stubs for moved & legacy alias URLs (paired with vercel.json HTTP 301 redirects)
+const staticRedirects = [
+  { from: ['services', 'home-x-ray'], to: '/services/x-ray-services-at-home', label: 'X-Ray Services at Home' },
+  { from: ['x-ray-services-at-home'], to: '/services/x-ray-services-at-home', label: 'X-Ray Services at Home' },
+  { from: ['x-ray-at-home'], to: '/services/x-ray-services-at-home', label: 'X-Ray Services at Home' },
+  { from: ['physiotherapy'], to: '/services/physiotherapy', label: 'Physiotherapy & Rehab' },
+  { from: ['home-services'], to: '/services/home-services', label: 'Home Healthcare Services' },
+  { from: ['blogs'], to: '/blog', label: 'Orthopedic Health Blog' },
+  { from: ['robotic-knee-replacement-recovery-mumbai'], to: '/blog/robotic-knee-replacement-recovery-mumbai', label: 'Robotic Knee Replacement Recovery Guide' },
+  { from: ['robotic-knee-replacement-surgery'], to: '/blog/robotic-knee-replacement-surgery', label: 'Robotic Knee Replacement Surgery Guide' },
+  { from: ['back-pain-in-young-adults'], to: '/blog/back-pain-in-young-adults', label: 'Back Pain in Young Adults Guide' },
+  { from: ['ankle-sprain-vs-ankle-fracture'], to: '/blog/ankle-sprain-vs-ankle-fracture', label: 'Ankle Sprain vs Ankle Fracture Guide' },
+  { from: ['centres', 'kandivali'], to: '/centres/kandivali-west', label: 'SOS Kandivali West Centre' },
+  { from: ['centres', 'malad'], to: '/centres/madh-malad', label: 'SOS Madh / Malad Outreach Clinic' }
+];
+
+staticRedirects.forEach(r => {
+  const redirectHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0;url=/x-ray-services-at-home" />
-  <link rel="canonical" href="https://www.sosorth.com/x-ray-services-at-home" />
-  <title>Redirecting to 24/7 Home X-Ray Services in Mumbai...</title>
+  <meta http-equiv="refresh" content="0;url=${r.to}" />
+  <link rel="canonical" href="https://www.sosorth.com${r.to}" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Redirecting to ${r.label}...</title>
 </head>
 <body>
-  <p>Redirecting to <a href="/x-ray-services-at-home">24/7 Home X-Ray Services in Mumbai</a>...</p>
+  <p>Redirecting to <a href="${r.to}">${r.label}</a>...</p>
 </body>
 </html>`;
 
-[
-  path.resolve(distDir, 'services', 'home-x-ray', 'index.html'),
-  path.resolve(distDir, 'services', 'home-x-ray.html'),
-  path.resolve(distDir, 'x-ray-at-home', 'index.html'),
-  path.resolve(distDir, 'x-ray-at-home.html')
-].forEach(filePath => {
-  const dir = path.dirname(filePath);
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(filePath, homeXRayRedirectHtml, 'utf-8');
+  const targets = [
+    path.resolve(distDir, ...r.from, 'index.html'),
+    path.resolve(distDir, ...r.from.slice(0, -1), `${r.from[r.from.length - 1]}.html`)
+  ];
+  targets.forEach(filePath => {
+    const dir = path.dirname(filePath);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(filePath, redirectHtml, 'utf-8');
+  });
 });
-console.log('[Prerender] Generated 301 static redirects for /services/home-x-ray and /x-ray-at-home');
+console.log('[Prerender] Generated static 301 redirect stubs for legacy service, blog, and centre URLs');
 
 
 sitePages.forEach(p => {
+  const isCentreDetail = p.name === 'centres-kandivali-west' || p.name === 'centres-madh-malad';
+  const isServiceSubpage = p.canonicalUrl.includes('/services/');
+  const breadcrumbItems = [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.sosorth.com/"
+    }
+  ];
+  if (isCentreDetail) {
+    breadcrumbItems.push({
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Centres",
+      "item": "https://www.sosorth.com/centres"
+    });
+    breadcrumbItems.push({
+      "@type": "ListItem",
+      "position": 3,
+      "name": p.name === 'centres-kandivali-west' ? 'Kandivali West' : 'Madh, Malad',
+      "item": p.canonicalUrl
+    });
+  } else if (isServiceSubpage) {
+    breadcrumbItems.push({
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Services",
+      "item": "https://www.sosorth.com/services"
+    });
+    breadcrumbItems.push({
+      "@type": "ListItem",
+      "position": 3,
+      "name": p.h1,
+      "item": p.canonicalUrl
+    });
+  } else {
+    breadcrumbItems.push({
+      "@type": "ListItem",
+      "position": 2,
+      "name": p.h1,
+      "item": p.canonicalUrl
+    });
+  }
+
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -2000,22 +2082,53 @@ sitePages.forEach(p => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "@id": `${p.canonicalUrl}#breadcrumb`,
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.sosorth.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": p.h1,
-          "item": p.canonicalUrl
-        }
-      ]
+      "itemListElement": breadcrumbItems
     }
   ];
+
+  if (p.name === 'centres-kandivali-west') {
+    structuredData.push({
+      "@context": "https://schema.org",
+      "@type": "MedicalClinic",
+      "@id": "https://www.sosorth.com/centres/kandivali-west#clinic",
+      "name": "SOS Orthopedic Centre – Kandivali West",
+      "url": "https://www.sosorth.com/centres/kandivali-west",
+      "image": "https://www.sosorth.com/assets/clinic-kandivali.jpg",
+      "telephone": "+919321144580",
+      "email": "official.sosortho@gmail.com",
+      "medicalSpecialty": ["https://schema.org/Musculoskeletal", "https://schema.org/Surgical", "https://schema.org/Physiotherapy"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West, Mumbai",
+        "addressLocality": "Kandivali West, Mumbai",
+        "addressRegion": "Maharashtra",
+        "postalCode": "400067",
+        "addressCountry": "IN"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": 19.2064, "longitude": 72.8351 }
+    });
+  } else if (p.name === 'centres-madh-malad') {
+    structuredData.push({
+      "@context": "https://schema.org",
+      "@type": "MedicalClinic",
+      "@id": "https://www.sosorth.com/centres/madh-malad#clinic",
+      "name": "SOS Orthopedic Outreach Clinic – Madh / Malad",
+      "url": "https://www.sosorth.com/centres/madh-malad",
+      "image": "https://www.sosorth.com/assets/clinic-madh-malad-outreach.webp",
+      "telephone": "+919321144580",
+      "email": "official.sosortho@gmail.com",
+      "medicalSpecialty": ["https://schema.org/Musculoskeletal", "https://schema.org/Surgical", "https://schema.org/Physiotherapy"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061",
+        "addressLocality": "Madh, Malad, Mumbai",
+        "addressRegion": "Maharashtra",
+        "postalCode": "400061",
+        "addressCountry": "IN"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": 19.1432, "longitude": 72.7938 }
+    });
+  }
 
   let bodyHtml = '';
 
@@ -2221,8 +2334,8 @@ ${prerenderNavbarHtml}
           </div>
         </div>
         <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="/contact" style="display: inline-block; padding: 0.65rem 1.35rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">Book OPD at Kandivali</a>
-          <a href="tel:09321144580" style="display: inline-block; padding: 0.65rem 1.35rem; background: #f1f5f9; color: #07152e; text-decoration: none; border-radius: 6px; font-weight: 600;">Call Centre Desk</a>
+          <a href="/centres/kandivali-west" style="display: inline-block; padding: 0.65rem 1.35rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">Explore Kandivali West Centre &rarr;</a>
+          <a href="/contact" style="display: inline-block; padding: 0.65rem 1.35rem; background: #f1f5f9; color: #07152e; text-decoration: none; border-radius: 6px; font-weight: 600;">Book OPD at Kandivali</a>
         </div>
       </section>
 
@@ -2232,10 +2345,10 @@ ${prerenderNavbarHtml}
           Operational Outreach Clinic
         </div>
         <h2 style="font-size: 1.7rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.75rem;">
-          Orthopedic Specialist in Malad
+          Orthopedic Specialist in Madh / Malad
         </h2>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.25rem;">
-          Our operational Malad outreach clinic provides specialized orthopedic consultations, pre-operative joint evaluations, and post-operative surgical reviews for residents of Malad, Madh Island, and Link Road.
+          Our operational Madh / Malad outreach clinic provides specialized orthopedic consultations, pre-operative joint evaluations, and post-operative surgical reviews for residents of Malad, Madh Island, and Link Road.
         </p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; background: #f8fafc; padding: 1.25rem; border-radius: 8px;">
           <div>
@@ -2244,7 +2357,7 @@ ${prerenderNavbarHtml}
           </div>
           <div>
             <strong style="display: block; color: #07152e; font-size: 0.88rem;">Consultation Hours:</strong>
-            <span style="color: #64748b; font-size: 0.88rem;">Scheduled Outreach Days &amp; By Prior Appointment</span>
+            <span style="color: #64748b; font-size: 0.88rem;">Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available</span>
           </div>
           <div>
             <strong style="display: block; color: #07152e; font-size: 0.88rem;">Direct Contact:</strong>
@@ -2252,8 +2365,8 @@ ${prerenderNavbarHtml}
           </div>
         </div>
         <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="/contact" style="display: inline-block; padding: 0.65rem 1.35rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">Schedule Malad Visit</a>
-          <a href="/x-ray-services-at-home" style="display: inline-block; padding: 0.65rem 1.35rem; background: #f1f5f9; color: #07152e; text-decoration: none; border-radius: 6px; font-weight: 600;">Request Malad Home X-Ray</a>
+          <a href="/centres/madh-malad" style="display: inline-block; padding: 0.65rem 1.35rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">Explore Madh / Malad Outreach &rarr;</a>
+          <a href="/services/x-ray-services-at-home" style="display: inline-block; padding: 0.65rem 1.35rem; background: #f1f5f9; color: #07152e; text-decoration: none; border-radius: 6px; font-weight: 600;">Request Malad Home X-Ray</a>
         </div>
       </section>
 
@@ -2283,7 +2396,7 @@ ${prerenderNavbarHtml}
           </div>
         </div>
         <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="/x-ray-services-at-home" style="display: inline-block; padding: 0.65rem 1.35rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">Request Home X-Ray in Borivali</a>
+          <a href="/services/x-ray-services-at-home" style="display: inline-block; padding: 0.65rem 1.35rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">Request Home X-Ray in Borivali</a>
           <a href="/contact" style="display: inline-block; padding: 0.65rem 1.35rem; background: #f1f5f9; color: #07152e; text-decoration: none; border-radius: 6px; font-weight: 600;">Book Doctor Consultation</a>
         </div>
       </section>
@@ -2314,11 +2427,124 @@ ${prerenderNavbarHtml}
           </div>
         </div>
         <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="/x-ray-services-at-home" style="display: inline-block; padding: 0.65rem 1.35rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">Request Home X-Ray in Goregaon</a>
+          <a href="/services/x-ray-services-at-home" style="display: inline-block; padding: 0.65rem 1.35rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">Request Home X-Ray in Goregaon</a>
           <a href="/contact" style="display: inline-block; padding: 0.65rem 1.35rem; background: #f1f5f9; color: #07152e; text-decoration: none; border-radius: 6px; font-weight: 600;">Contact Orthopedic Desk</a>
         </div>
       </section>
     </div>
+  </div>
+</main>
+${prerenderFooterHtml}
+`;
+  } else if (p.name === 'centres-kandivali-west') {
+    bodyHtml = `
+${prerenderNavbarHtml}
+<main style="flex-grow: 1;">
+  <div class="static-prerender-content" style="padding: 2.5rem 1rem; max-width: 1200px; margin: 0 auto;">
+    <nav aria-label="Breadcrumb" style="font-size: 0.85rem; margin-bottom: 1.5rem; color: #64748b;">
+      <a href="/" style="color: #0369a1; text-decoration: none;">Home</a> / 
+      <a href="/centres" style="color: #0369a1; text-decoration: none;">Centres</a> / 
+      <span style="color: #0f172a; font-weight: 600;">Kandivali West</span>
+    </nav>
+    <header style="margin-bottom: 3rem;">
+      <h1 style="font-size: 2.35rem; font-weight: 800; color: #07152e; margin-bottom: 1rem; line-height: 1.2;">Orthopaedic Doctor and Clinic in Kandivali West, Mumbai</h1>
+      <p style="font-size: 1.1rem; color: #475569; line-height: 1.7; max-width: 820px;">SOS Speciality Orthopedic Clinic at Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West, Mumbai provides specialist orthopedic consultations, bone and joint care, spine evaluation, and emergency fracture triage.</p>
+      <p style="font-weight: 700; color: #07152e;">Timings: Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available | Helpline: 093211 44580</p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+        <a href="/contact" style="display: inline-block; padding: 0.75rem 1.5rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700;">Book Appointment</a>
+        <a href="tel:09321144580" style="display: inline-block; padding: 0.75rem 1.5rem; background: #f1f5f9; color: #07152e; text-decoration: none; border-radius: 8px; font-weight: 700;">Call 093211 44580</a>
+      </div>
+    </header>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Orthopedic Consultation and Treatment at SOS Kandivali West</h2>
+      <p style="color: #475569; line-height: 1.7;">As SOS's primary operational orthopedic centre in Mumbai, our Kandivali West clinic serves patients seeking conservative joint preservation, robotic knee &amp; hip evaluations, minimally invasive spine care, sports injury rehabilitation, and pediatric fracture care.</p>
+    </section>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Consult Experienced Orthopedic Doctors in Kandivali West</h2>
+      <p style="color: #475569; line-height: 1.7;">Consult Dr. Maulik A. Joshi (Trauma &amp; Joint Arthroplasty), Dr. Shobit Nitin Deshmukh (Robotic Joint Replacement), and Dr. Omkar Rashinkar (Spine &amp; Arthroscopy). <a href="/doctors" style="color: #0284c7; font-weight: 700;">View full doctor profiles &rarr;</a></p>
+    </section>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 1rem;">Orthopedic Treatments Available at SOS Kandivali</h2>
+      <ul style="line-height: 1.9; color: #334155;">
+        <li><h3 style="display: inline; font-size: 1.05rem;">Knee and Hip Replacement Surgery</h3> &ndash; <a href="/services/joint-replacement" style="color: #0284c7;">/services/joint-replacement</a></li>
+        <li><h3 style="display: inline; font-size: 1.05rem;">ACL and Ligament Injury Treatment</h3> &ndash; <a href="/services/acl-ligament" style="color: #0284c7;">/services/acl-ligament</a></li>
+        <li><h3 style="display: inline; font-size: 1.05rem;">Spine Care and Back Pain Treatment</h3> &ndash; <a href="/services/spine-care" style="color: #0284c7;">/services/spine-care</a></li>
+        <li><h3 style="display: inline; font-size: 1.05rem;">Sports Injury Treatment</h3> &ndash; <a href="/services/sports-injury" style="color: #0284c7;">/services/sports-injury</a></li>
+      </ul>
+    </section>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Facilities Available at SOS Kandivali Orthopedic Centre</h2>
+      <p style="color: #475569; line-height: 1.7;">Ground-floor clinic access at Mahavir Majesty, specialist orthopedic consultation suites, emergency fracture triage &amp; casting support, and 24/7 Home X-Ray coordination.</p>
+    </section>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Where Is SOS Orthopedic Clinic Located in Kandivali West?</h2>
+      <p style="color: #475569; line-height: 1.7;">Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West, Mumbai. Accessible from Link Road, S.V. Road, and Kandivali Railway Station. Call 093211 44580 for directions.</p>
+    </section>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Frequently Asked Questions</h2>
+      <p style="color: #475569; line-height: 1.7;"><strong>Where can I consult an orthopedic doctor in Kandivali West?</strong> At SOS Speciality Orthopedic Clinic, Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West, Mumbai (Mon–Sat 8 AM to 10 PM, Sunday OPD available).</p>
+    </section>
+    <section>
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Book an Orthopedic Consultation at SOS Kandivali West</h2>
+      <p><a href="/contact" style="color: #0284c7; font-weight: 700;">Schedule your visit online &rarr;</a> or call <strong>093211 44580</strong>.</p>
+    </section>
+  </div>
+</main>
+${prerenderFooterHtml}
+`;
+  } else if (p.name === 'centres-madh-malad') {
+    bodyHtml = `
+${prerenderNavbarHtml}
+<main style="flex-grow: 1;">
+  <div class="static-prerender-content" style="padding: 2.5rem 1rem; max-width: 1200px; margin: 0 auto;">
+    <nav aria-label="Breadcrumb" style="font-size: 0.85rem; margin-bottom: 1.5rem; color: #64748b;">
+      <a href="/" style="color: #0369a1; text-decoration: none;">Home</a> / 
+      <a href="/centres" style="color: #0369a1; text-decoration: none;">Centres</a> / 
+      <span style="color: #0f172a; font-weight: 600;">Madh, Malad</span>
+    </nav>
+    <header style="margin-bottom: 3rem;">
+      <h1 style="font-size: 2.35rem; font-weight: 800; color: #07152e; margin-bottom: 1rem; line-height: 1.2;">Orthopedic Doctor and Consultation in Madh, Malad – SOS</h1>
+      <p style="font-size: 1.1rem; color: #475569; line-height: 1.7; max-width: 820px;">SOS Orthopedic Outreach Clinic at Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061 offers specialist orthopedic doctor consultations for Madh Island and Malad West patients, supported by our full surgical centre in Kandivali West.</p>
+      <p style="font-weight: 700; color: #07152e;">Timings: Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available (Prior appointment recommended) | Helpline: 093211 44580</p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+        <a href="/contact" style="display: inline-block; padding: 0.75rem 1.5rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700;">Book Appointment</a>
+        <a href="tel:09321144580" style="display: inline-block; padding: 0.75rem 1.5rem; background: #f1f5f9; color: #07152e; text-decoration: none; border-radius: 8px; font-weight: 700;">Call 093211 44580</a>
+      </div>
+    </header>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Orthopedic Consultation at SOS Madh / Malad Outreach Clinic</h2>
+      <p style="color: #475569; line-height: 1.7;">Our Madh / Malad facility operates as an official outreach consultation clinic for outpatient evaluations, post-surgical follow-ups, and care planning, linked directly with our primary Kandivali West centre for full diagnostic and surgical infrastructure.</p>
+    </section>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Consult an Orthopedic Doctor or Surgeon in Madh</h2>
+      <p style="color: #475569; line-height: 1.7;">Specialist consultations by Dr. Maulik A. Joshi, Dr. Shobit Nitin Deshmukh, and Dr. Omkar Rashinkar. <a href="/doctors" style="color: #0284c7; font-weight: 700;">View doctor profiles &rarr;</a></p>
+    </section>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 1rem;">Orthopedic Treatment and Specialist Consultation in Madh</h2>
+      <ul style="line-height: 1.9; color: #334155;">
+        <li><h3 style="display: inline; font-size: 1.05rem;">Knee Pain and Knee Replacement Consultation</h3> &ndash; <a href="/services/joint-replacement" style="color: #0284c7;">/services/joint-replacement</a></li>
+        <li><h3 style="display: inline; font-size: 1.05rem;">Hip Pain and Hip Replacement Consultation</h3> &ndash; <a href="/services/joint-replacement" style="color: #0284c7;">/services/joint-replacement</a></li>
+        <li><h3 style="display: inline; font-size: 1.05rem;">ACL and Ligament Injuries</h3> &ndash; <a href="/services/acl-ligament" style="color: #0284c7;">/services/acl-ligament</a></li>
+        <li><h3 style="display: inline; font-size: 1.05rem;">Spine Care and Back Pain</h3> &ndash; <a href="/services/spine-care" style="color: #0284c7;">/services/spine-care</a></li>
+        <li><h3 style="display: inline; font-size: 1.05rem;">Sports Injury Consultation</h3> &ndash; <a href="/services/sports-injury" style="color: #0284c7;">/services/sports-injury</a></li>
+      </ul>
+    </section>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Consultation Timings and Appointment Information</h2>
+      <p style="color: #475569; line-height: 1.7;">Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available. Prior appointment confirmation via 093211 44580 or WhatsApp is recommended for outreach visits.</p>
+    </section>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Where Is SOS Orthopedic Outreach Clinic Located in Madh, Malad?</h2>
+      <p style="color: #475569; line-height: 1.7;">Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061, along the Madh–Marve coastal corridor in Malad West.</p>
+    </section>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Frequently Asked Questions</h2>
+      <p style="color: #475569; line-height: 1.7;"><strong>Where can I consult an orthopedic doctor in Madh?</strong> At SOS Orthopedic Outreach Clinic, Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061 by prior appointment via 093211 44580.</p>
+    </section>
+    <section>
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Book Your Orthopedic Consultation in Madh, Malad</h2>
+      <p><a href="/contact" style="color: #0284c7; font-weight: 700;">Book online &rarr;</a> or call <strong>093211 44580</strong>.</p>
+    </section>
   </div>
 </main>
 ${prerenderFooterHtml}
@@ -2377,28 +2603,28 @@ ${prerenderNavbarHtml}
       </p>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">
-          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;">Kandivali Centre</h3>
-          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.75rem;">Opp. Raghuleela Mall, Kandivali West, Mumbai - 400067</p>
-          <p style="color: #475569; font-size: 0.88rem; margin-bottom: 1rem;">OPD Timings: Mon - Sat: 9:00 AM - 9:00 PM</p>
-          <a href="/centres" style="color: #0284c7; font-weight: 600; text-decoration: none;">View Kandivali Centre &rarr;</a>
+          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;">Kandivali West Centre</h3>
+          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.75rem;">Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West, Mumbai</p>
+          <p style="color: #475569; font-size: 0.88rem; margin-bottom: 1rem;">OPD Timings: Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available</p>
+          <a href="/centres/kandivali-west" style="color: #0284c7; font-weight: 600; text-decoration: none;">View Kandivali West Centre &rarr;</a>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">
-          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;">Borivali Centre</h3>
-          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.75rem;">S.V. Road, Near Station, Borivali West, Mumbai - 400092</p>
-          <p style="color: #475569; font-size: 0.88rem; margin-bottom: 1rem;">OPD Timings: Mon - Sat: 10:00 AM - 8:30 PM</p>
-          <a href="/centres" style="color: #0284c7; font-weight: 600; text-decoration: none;">View Borivali Centre &rarr;</a>
+          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;">Madh, Malad Outreach Clinic</h3>
+          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.75rem;">Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061</p>
+          <p style="color: #475569; font-size: 0.88rem; margin-bottom: 1rem;">OPD Timings: Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available</p>
+          <a href="/centres/madh-malad" style="color: #0284c7; font-weight: 600; text-decoration: none;">View Madh / Malad Outreach &rarr;</a>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">
-          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;">Malad Outreach</h3>
-          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.75rem;">Link Road, Near Inorbit, Malad West, Mumbai - 400064</p>
-          <p style="color: #475569; font-size: 0.88rem; margin-bottom: 1rem;">OPD Timings: Mon - Sat: 10:00 AM - 8:00 PM</p>
-          <a href="/centres" style="color: #0284c7; font-weight: 600; text-decoration: none;">View Malad Centre &rarr;</a>
+          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;">Borivali Service Area</h3>
+          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.75rem;">24/7 Doorstep Home X-Ray &amp; Care (Facility Opening Soon)</p>
+          <p style="color: #475569; font-size: 0.88rem; margin-bottom: 1rem;">Active 24/7 Mobile Dispatch</p>
+          <a href="/centres" style="color: #0284c7; font-weight: 600; text-decoration: none;">View Borivali Coverage &rarr;</a>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">
-          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;">Goregaon Centre</h3>
-          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.75rem;">Near Railway Station, Goregaon West, Mumbai - 400062</p>
-          <p style="color: #475569; font-size: 0.88rem; margin-bottom: 1rem;">OPD Timings: Mon - Sat: 9:30 AM - 8:30 PM</p>
-          <a href="/centres" style="color: #0284c7; font-weight: 600; text-decoration: none;">View Goregaon Centre &rarr;</a>
+          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;">Goregaon Service Area</h3>
+          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.75rem;">24/7 Doorstep Home X-Ray &amp; Care (Facility Opening Soon)</p>
+          <p style="color: #475569; font-size: 0.88rem; margin-bottom: 1rem;">Active 24/7 Mobile Dispatch</p>
+          <a href="/centres" style="color: #0284c7; font-weight: 600; text-decoration: none;">View Goregaon Coverage &rarr;</a>
         </div>
       </div>
     </section>
@@ -2412,7 +2638,7 @@ ${prerenderNavbarHtml}
       </p>
       <div style="background: #f0f9ff; border-left: 4px solid #0284c7; padding: 1.25rem 1.5rem; border-radius: 6px;">
         <p style="margin: 0; color: #0369a1; font-weight: 600;">
-          To request an emergency at-home X-ray, call our 24/7 mobile dispatch desk at <a href="tel:09321144580" style="color: #0284c7; text-decoration: underline;">093211 44580</a>. Learn more about our <a href="/x-ray-services-at-home" style="color: #0284c7; text-decoration: underline;">doorstep X-ray services</a>.
+          To request an emergency at-home X-ray, call our 24/7 mobile dispatch desk at <a href="tel:09321144580" style="color: #0284c7; text-decoration: underline;">093211 44580</a>. Learn more about our <a href="/services/x-ray-services-at-home" style="color: #0284c7; text-decoration: underline;">doorstep X-ray services</a>.
         </p>
       </div>
     </section>
@@ -2528,7 +2754,31 @@ ${prerenderNavbarHtml}
         Hospital-grade mobile digital radiography dispatched directly to patient homes across Mumbai within 20–30 minutes. Eliminates painful transit for bedridden seniors and acute injury patients with immediate digital image transfer to orthopedic surgeons.
       </p>
       <div style="margin-top: 0.5rem; margin-bottom: 1.5rem;">
-        <a href="/x-ray-services-at-home" style="color: #0284c7; font-weight: 700; text-decoration: none;">Explore Home X-Ray Services &rarr;</a>
+        <a href="/services/x-ray-services-at-home" style="color: #0284c7; font-weight: 700; text-decoration: none;">Explore Home X-Ray Services &rarr;</a>
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.6rem; font-weight: 800; color: #07152e; margin-bottom: 1rem;">
+        Orthopedic Physiotherapy &amp; Joint Rehabilitation
+      </h2>
+      <p style="color: #475569; font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">
+        Surgeon-supervised physical therapy for knee replacement, hip replacement, ACL reconstruction, sciatica, and frozen shoulder across our Mumbai clinics and at your residence.
+      </p>
+      <div style="margin-top: 0.5rem; margin-bottom: 1.5rem;">
+        <a href="/services/physiotherapy" style="color: #0284c7; font-weight: 700; text-decoration: none;">Explore Physiotherapy &amp; Rehab &rarr;</a>
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.6rem; font-weight: 800; color: #07152e; margin-bottom: 1rem;">
+        Home Healthcare Services &amp; Doctor Visits
+      </h2>
+      <p style="color: #475569; font-size: 1.05rem; line-height: 1.7; margin-bottom: 1rem;">
+        Comprehensive geriatric and post-operative home care including orthopedic doctor bedside visits, sterile wound dressing, suture removal, and lab phlebotomy across Western Mumbai.
+      </p>
+      <div style="margin-top: 0.5rem; margin-bottom: 1.5rem;">
+        <a href="/services/home-services" style="color: #0284c7; font-weight: 700; text-decoration: none;">Explore Home Healthcare Services &rarr;</a>
       </div>
     </section>
 
@@ -2712,7 +2962,7 @@ ${prerenderNavbarHtml}
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.75rem; box-shadow: 0 2px 8px rgba(10,31,68,0.04);">
           <h3 style="font-size: 1.25rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;">24/7 Home Digital X-Ray</h3>
           <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">Hospital-grade mobile digital radiography brought to the bedside across Mumbai with instant digital reports.</p>
-          <a href="/x-ray-services-at-home" style="color: #0284c7; font-weight: 700; text-decoration: none;">Explore doorstep X-ray service &rarr;</a>
+          <a href="/services/x-ray-services-at-home" style="color: #0284c7; font-weight: 700; text-decoration: none;">Explore doorstep X-ray service &rarr;</a>
         </div>
       </div>
     </div>
@@ -2815,28 +3065,28 @@ ${prerenderNavbarHtml}
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc;">
-          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">Kandivali Centre</h3>
-          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">Opp. Raghuleela Mall, Kandivali West, Mumbai - 400067</p>
+          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">Kandivali West Centre</h3>
+          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West, Mumbai</p>
           <p style="color: #475569; font-size: 0.85rem; margin-bottom: 1rem;">Specialist OPD &bull; Digital Diagnostics &bull; Fracture Care</p>
-          <a href="/centres" style="color: #0284c7; font-weight: 700; text-decoration: none;">View Kandivali centre details &rarr;</a>
+          <a href="/centres/kandivali-west" style="color: #0284c7; font-weight: 700; text-decoration: none;">View Kandivali West centre details &rarr;</a>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc;">
-          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">Borivali Centre</h3>
-          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">S.V. Road, Near Station, Borivali West, Mumbai - 400092</p>
-          <p style="color: #475569; font-size: 0.85rem; margin-bottom: 1rem;">Joint Preservation &bull; Arthritis Clinic &bull; Physio</p>
-          <a href="/centres" style="color: #0284c7; font-weight: 700; text-decoration: none;">View Borivali centre details &rarr;</a>
+          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">Madh, Malad Outreach</h3>
+          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061</p>
+          <p style="color: #475569; font-size: 0.85rem; margin-bottom: 1rem;">Outreach Orthopedic OPD &bull; Knee &amp; Spine Consultations</p>
+          <a href="/centres/madh-malad" style="color: #0284c7; font-weight: 700; text-decoration: none;">View Madh / Malad outreach details &rarr;</a>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc;">
-          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">Malad Outreach</h3>
-          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">Link Road, Near Inorbit, Malad West, Mumbai - 400064</p>
-          <p style="color: #475569; font-size: 0.85rem; margin-bottom: 1rem;">Sports Injury OPD &bull; Knee &amp; Spine Consultations</p>
-          <a href="/centres" style="color: #0284c7; font-weight: 700; text-decoration: none;">View Malad outreach details &rarr;</a>
+          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">Borivali Service Area</h3>
+          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">24/7 Doorstep Home X-Ray &amp; Physio (Clinic Opening Soon)</p>
+          <p style="color: #475569; font-size: 0.85rem; margin-bottom: 1rem;">20–30 Min Rapid Dispatch &bull; Doctor Home Visits</p>
+          <a href="/centres" style="color: #0284c7; font-weight: 700; text-decoration: none;">View Borivali service coverage &rarr;</a>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc;">
-          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">Goregaon Centre</h3>
-          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">Near Railway Station, Goregaon West, Mumbai - 400062</p>
-          <p style="color: #475569; font-size: 0.85rem; margin-bottom: 1rem;">Trauma Management &bull; Post-Surgical Rehabilitation</p>
-          <a href="/centres" style="color: #0284c7; font-weight: 700; text-decoration: none;">View Goregaon centre details &rarr;</a>
+          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">Goregaon Service Area</h3>
+          <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">24/7 Doorstep Home X-Ray &amp; Physio (Clinic Opening Soon)</p>
+          <p style="color: #475569; font-size: 0.85rem; margin-bottom: 1rem;">Trauma Triage &bull; Post-Surgical Home Care</p>
+          <a href="/centres" style="color: #0284c7; font-weight: 700; text-decoration: none;">View Goregaon service coverage &rarr;</a>
         </div>
       </div>
     </div>

@@ -7,9 +7,11 @@ const pendingUrls = [
   { file: 'blog/index.html', canonical: 'https://www.sosorth.com/blog', title: 'Orthopedic Health Blog & Recovery Guides | SOS Clinic Mumbai' },
   { file: 'mentors/index.html', canonical: 'https://www.sosorth.com/mentors', title: 'Surgical Faculty & Mentors | SOS Orthopedic Clinic' },
   { file: 'services/index.html', canonical: 'https://www.sosorth.com/services', title: 'Orthopedic Treatments in Mumbai | SOS Clinic' },
-  { file: 'home-services/index.html', canonical: 'https://www.sosorth.com/home-services', title: 'Orthopedic Home Care Services in Mumbai | SOS Clinic' },
-  { file: 'physiotherapy/index.html', canonical: 'https://www.sosorth.com/physiotherapy', title: 'Orthopedic Physiotherapy in Mumbai | SOS Clinic' },
-  { file: 'x-ray-services-at-home/index.html', canonical: 'https://www.sosorth.com/x-ray-services-at-home', title: '24/7 Home X-Ray Services in Mumbai | SOS Clinic' }
+  { file: 'services/home-services/index.html', canonical: 'https://www.sosorth.com/services/home-services', title: 'Orthopedic Home Care in Mumbai | Home Visits | SOS' },
+  { file: 'services/physiotherapy/index.html', canonical: 'https://www.sosorth.com/services/physiotherapy', title: 'Physiotherapy Care & Support in Mumbai | SOS Clinic' },
+  { file: 'services/x-ray-services-at-home/index.html', canonical: 'https://www.sosorth.com/services/x-ray-services-at-home', title: 'X-Ray at Home in Mumbai | 24/7 Portable X-Ray | SOS' },
+  { file: 'centres/kandivali-west/index.html', canonical: 'https://www.sosorth.com/centres/kandivali-west', title: 'Orthopedic Clinic in Kandivali West, Mumbai | SOS' },
+  { file: 'centres/madh-malad/index.html', canonical: 'https://www.sosorth.com/centres/madh-malad', title: 'Orthopedic Consultation in Madh, Malad Mumbai | SOS' }
 ];
 
 console.log('--- Validating 6 Google Search Console Pending Pages in dist/ ---');

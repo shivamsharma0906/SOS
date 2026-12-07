@@ -115,7 +115,7 @@ export const ServicesCards: React.FC<ServicesCardsProps> = ({ limit, showTitle =
                     {/* Action Buttons: Clean inside card */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: 'auto', paddingBottom: '0.25rem' }}>
                       <Link
-                        to={`/services/${service.slug}`}
+                        to={service.redirectUrl || `/services/${service.slug}`}
                         className="btn btn-primary btn-sm"
                         style={{ flexGrow: 1, gap: '0.35rem', fontSize: '0.82rem', padding: '0.55rem 0.75rem', justifyContent: 'center' }}
                       >
@@ -227,7 +227,7 @@ export const ServicesCards: React.FC<ServicesCardsProps> = ({ limit, showTitle =
                     {/* Single Dedicated Pathway Button */}
                     <div style={{ marginTop: 'auto', paddingTop: '0.5rem', display: 'flex', paddingBottom: '0.25rem' }}>
                       <Link
-                        to={`/services/${service.slug}`}
+                        to={service.redirectUrl || `/services/${service.slug}`}
                         className="btn btn-primary btn-sm"
                         style={{ width: '100%', justifyContent: 'center', gap: '0.35rem', fontSize: '0.84rem', padding: '0.55rem 0.85rem' }}
                       >

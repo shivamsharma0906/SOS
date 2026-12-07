@@ -103,8 +103,10 @@ export const Footer: React.FC = () => {
                 { name: 'Our Speciality Units', path: '/services' },
                 { name: 'Orthopedic Doctors', path: '/doctors' },
                 { name: 'Surgical Mentors', path: '/mentors' },
-                { name: 'Doorstep Home Services', path: '/home-services' },
+                { name: 'Doorstep Home Services', path: '/services/home-services' },
                 { name: 'Centres & Outreach', path: '/centres' },
+                { name: 'Kandivali West Centre', path: '/centres/kandivali-west' },
+                { name: 'Madh / Malad Outreach', path: '/centres/madh-malad' },
                 { name: 'Orthopedic Health Blog', path: '/blog' },
                 { name: 'Book Priority OPD', path: '/contact' }
               ].map(link => (
@@ -151,9 +153,9 @@ export const Footer: React.FC = () => {
                 { name: 'ACL & Ligament Repair', path: '/services/acl-ligament' },
                 { name: 'Spine Care & Sciatica', path: '/services/spine-care' },
                 { name: 'Sports Injury & Arthroscopy', path: '/services/sports-injury' },
-                { name: 'X-Ray Services at Home', path: '/x-ray-services-at-home' },
-                { name: 'Physiotherapy & Rehab', path: '/physiotherapy' },
-                { name: 'Home Healthcare Services', path: '/home-services' }
+                { name: 'X-Ray Services at Home', path: '/services/x-ray-services-at-home' },
+                { name: 'Physiotherapy & Rehab', path: '/services/physiotherapy' },
+                { name: 'Home Healthcare Services', path: '/services/home-services' }
               ].map(spec => (
                 <li key={spec.path}>
                   <Link 
@@ -248,7 +250,7 @@ export const Footer: React.FC = () => {
                   { name: 'Services', path: '/services' },
                   { name: 'Doctors', path: '/doctors' },
                   { name: 'Mentors', path: '/mentors' },
-                  { name: 'Home Services', path: '/home-services' },
+                  { name: 'Home Services', path: '/services/home-services' },
                   { name: 'Centres', path: '/centres' },
                   { name: 'Health Blog', path: '/blog' }
                 ].map(item => (
@@ -271,9 +273,9 @@ export const Footer: React.FC = () => {
                   { name: 'Joint Replacement', path: '/services/joint-replacement' },
                   { name: 'ACL & Ligament', path: '/services/acl-ligament' },
                   { name: 'Spine & Sciatica', path: '/services/spine-care' },
-                  { name: 'Home X-Ray (24/7)', path: '/x-ray-services-at-home' },
-                  { name: 'Physiotherapy', path: '/physiotherapy' },
-                  { name: 'Home Care', path: '/home-services' }
+                  { name: 'Home X-Ray (24/7)', path: '/services/x-ray-services-at-home' },
+                  { name: 'Physiotherapy', path: '/services/physiotherapy' },
+                  { name: 'Home Care', path: '/services/home-services' }
                 ].map(item => (
                   <li key={item.path}>
                     <Link to={item.path} style={{ color: '#cbd5e1', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', transition: 'color 0.2s ease' }}>
@@ -295,7 +297,7 @@ export const Footer: React.FC = () => {
               {centresData.map(c => (
                 <Link
                   key={c.id}
-                  to="/centres"
+                  to={c.hasDetailPage ? `/centres/${c.slug}` : '/centres'}
                   style={{
                     fontSize: '0.75rem',
                     fontWeight: 700,

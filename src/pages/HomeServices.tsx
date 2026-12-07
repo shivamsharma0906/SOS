@@ -17,6 +17,7 @@ import {
   Home as HomeIcon,
   ChevronDown,
   ChevronUp,
+  ChevronRight,
   Cross,
   TestTube,
   Truck,
@@ -147,7 +148,7 @@ export const HomeServices: React.FC = () => {
         'Direct emergency escalation to SOS orthopedic surgeons'
       ],
       linkText: 'Explore Home X-Ray Details',
-      linkUrl: '/x-ray-services-at-home',
+      linkUrl: '/services/x-ray-services-at-home',
       cta: 'Book Doorstep X-Ray'
     },
     {
@@ -179,7 +180,7 @@ export const HomeServices: React.FC = () => {
         'Weekly progress reports reviewed with your orthopedic surgeon'
       ],
       linkText: 'View Physiotherapy Protocols',
-      linkUrl: '/physiotherapy',
+      linkUrl: '/services/physiotherapy',
       cta: 'Schedule Home Physio'
     },
     {
@@ -279,10 +280,21 @@ export const HomeServices: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Comprehensive Orthopedic Home Care & Doorstep Services Mumbai | SOS Clinic"
-        description="Hospital-grade orthopedic healthcare delivered to your doorstep in Mumbai: 24/7 Portable Digital X-Ray, Orthopedic Surgeon Home Visits, Post-Op Physiotherapy, Sterile Wound Care & Lab Phlebotomy."
-        canonicalUrl={`${BUSINESS_INFO.website}/home-services`}
+        title="Orthopedic Home Care in Mumbai | Home Visits | SOS"
+        description="Explore orthopedic home care in Mumbai from SOS, including available home visits, wound dressing, rehabilitation and doorstep healthcare support."
+        canonicalUrl={`${BUSINESS_INFO.website}/services/home-services`}
       />
+
+      {/* Breadcrumb Bar */}
+      <div style={{ backgroundColor: 'var(--bg-subtle)', borderBottom: '1px solid var(--border-color)', padding: '0.6rem 0', fontSize: '0.82rem' }}>
+        <div className="container" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)' }}>
+          <Link to="/" style={{ color: 'var(--navy-primary)', fontWeight: 600 }}>Home</Link>
+          <ChevronRight size={14} />
+          <Link to="/services" style={{ color: 'var(--navy-primary)', fontWeight: 600 }}>Services</Link>
+          <ChevronRight size={14} />
+          <span style={{ color: 'var(--blue-brand)', fontWeight: 700 }}>Home Healthcare Services</span>
+        </div>
+      </div>
 
       {/* ── 1. Concierge Editorial Hero ── */}
       <section className="page-hero-section" style={{ padding: '3.5rem 0 3rem 0', position: 'relative', overflow: 'hidden' }}>

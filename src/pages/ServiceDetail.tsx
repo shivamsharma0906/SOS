@@ -21,7 +21,7 @@ export const ServiceDetail: React.FC = () => {
 
   // If slug is home-x-ray, redirect to primary URL
   if (slug === 'home-x-ray') {
-    return <Navigate to="/x-ray-services-at-home" replace />;
+    return <Navigate to="/services/x-ray-services-at-home" replace />;
   }
 
   // Match by slug or id
@@ -644,10 +644,10 @@ export const ServiceDetail: React.FC = () => {
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '0.85rem' }}>
-            {servicesData.filter(s => s.id !== service.id && s.id !== 'home-x-ray').map(other => (
+            {servicesData.filter(s => s.id !== service.id).map(other => (
               <Link
                 key={other.id}
-                to={`/services/${other.slug}`}
+                to={other.redirectUrl || `/services/${other.slug}`}
                 style={{
                   backgroundColor: '#ffffff',
                   borderRadius: 'var(--radius-md)',

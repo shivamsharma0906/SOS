@@ -82,7 +82,7 @@ assert(html.includes('<ul class="blog-benefits-ul">'), 'Semantic unordered list 
 
 // 10. Internal links
 assert(html.includes('href="/services/joint-replacement"') && html.includes('joint replacement services</a>'), 'Internal link to /services/joint-replacement');
-assert(html.includes('href="/physiotherapy"') && html.includes('physiotherapy services</a>'), 'Internal link to /physiotherapy');
+assert(html.includes('href="/services/physiotherapy"') && html.includes('physiotherapy services</a>'), 'Internal link to /services/physiotherapy');
 assert(html.includes('href="/contact"') && html.includes('contact SOS Speciality Orthopedic Clinic</a>'), 'Internal link to /contact');
 
 // 11. Hero Image

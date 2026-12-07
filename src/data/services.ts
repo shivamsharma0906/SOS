@@ -56,8 +56,8 @@ export const servicesData: Service[] = [
     slug: 'joint-replacement',
     iconName: 'joint',
     targetKeyword: 'Joint replacement in Mumbai',
-    metaTitle: 'Joint Replacement Surgery in Mumbai | SOS Clinic',
-    metaDescription: 'Specialized robotic knee and hip joint replacement in Mumbai. Evidence-based joint preservation, rapid recovery protocols, and senior orthopedic surgeons.',
+    metaTitle: 'Joint Replacement & Robotic Knee Surgery Mumbai | SOS',
+    metaDescription: 'Explore knee and hip replacement surgery in Mumbai at SOS. Learn about treatment options, orthopedic consultations, surgical care and recovery support.',
     h1: 'Joint Replacement & Robotic Knee Surgery in Mumbai',
     shortDesc: 'Precision knee and hip joint replacements, joint preservation therapies, and rapid-recovery rehabilitation.',
     fullDesc: 'SOS delivers advanced total and partial joint replacement care for knee and hip osteoarthritis, severe cartilage wear, and joint degeneration. Our surgeons emphasize joint preservation therapies first and utilize precision surgical techniques designed for swift post-operative mobility.',
@@ -174,8 +174,8 @@ export const servicesData: Service[] = [
     slug: 'acl-ligament',
     iconName: 'sports',
     targetKeyword: 'ACL surgery in Mumbai',
-    metaTitle: 'ACL & Ligament Surgery in Mumbai | SOS Clinic',
-    metaDescription: 'Minimally invasive keyhole arthroscopic ACL reconstruction and ligament repair in Mumbai. Sports medicine rehabilitation and athlete return-to-play protocols.',
+    metaTitle: 'ACL & Ligament Surgery in Mumbai | Orthopedic Care | SOS',
+    metaDescription: 'Learn about ACL and ligament surgery in Mumbai at SOS. Explore injury assessment, treatment options and consultations with orthopedic specialists.',
     h1: 'ACL & Ligament Reconstruction in Mumbai',
     shortDesc: 'Minimally invasive keyhole arthroscopic repair and anatomical reconstruction for ACL, PCL, and knee ligament tears.',
     fullDesc: 'Ligament injuries demand exact anatomical reconstruction and progressive, biomechanically sound rehabilitation. SOS provides specialized keyhole arthroscopic repair for anterior cruciate ligament (ACL), posterior cruciate ligament (PCL), collateral ligaments, and meniscus tears.',
@@ -291,8 +291,8 @@ export const servicesData: Service[] = [
     slug: 'spine-care',
     iconName: 'spine',
     targetKeyword: 'Spine doctor in Mumbai',
-    metaTitle: 'Spine Care & Treatment in Mumbai | SOS Orthopedic Clinic',
-    metaDescription: 'Expert non-surgical and surgical spine care in Mumbai: Sciatica relief, slipped disc decompression, postural correction, and rehabilitation at SOS Clinic.',
+    metaTitle: 'Spine Specialist in Mumbai | Back Pain & Slipped Disc | SOS',
+    metaDescription: 'Consult a spine specialist in Mumbai at SOS for back pain, slipped disc and sciatica assessment. Explore treatment options and specialist consultations.',
     h1: 'Spine Care & Treatment in Mumbai',
     shortDesc: 'Comprehensive care for herniated discs, sciatica nerve pain, cervical spondylosis, and minimally invasive spine decompression.',
     fullDesc: 'Back and neck pain can severely hinder everyday movement and sleep. SOS Spine Care focuses on precision diagnosis, conservative postural physical therapy, targeted spinal nerve blocks, and minimally invasive keyhole decompression when nerve impingement occurs.',
@@ -411,8 +411,8 @@ export const servicesData: Service[] = [
     slug: 'sports-injury',
     iconName: 'sports',
     targetKeyword: 'Sports injury clinic Mumbai',
-    metaTitle: 'Sports Injury & Arthroscopy in Mumbai | SOS Clinic',
-    metaDescription: 'Advanced sports medicine and arthroscopy in Mumbai for frozen shoulder, rotator cuff tears, dislocations, and tennis elbow with dedicated physiotherapy.',
+    metaTitle: 'Sports Injury Treatment in Mumbai | ACL & Ligament Care',
+    metaDescription: 'Explore sports injury treatment in Mumbai at SOS, including care options for ACL injuries, ligament damage and other musculoskeletal conditions.',
     h1: 'Sports Injury & Arthroscopy Care in Mumbai',
     shortDesc: 'Expert sports medicine for rotator cuff tears, shoulder dislocations, tennis elbow, and athletic joint injuries.',
     fullDesc: 'Active individuals and athletes require accurate anatomical restoration and aggressive, structured recovery regimens. We provide comprehensive sports medicine care, keyhole shoulder stabilization, tendon repairs, and biomechanical physical therapy.',
@@ -641,14 +641,14 @@ export const servicesData: Service[] = [
   },
   {
     id: 'home-x-ray',
-    title: 'Home X-Ray & At-Home Care',
-    slug: 'home-x-ray',
+    title: 'X-Ray Services at Home',
+    slug: 'x-ray-services-at-home',
     iconName: 'xray',
-    targetKeyword: 'Home X-ray in Mumbai',
-    metaTitle: '24/7 Home X-Ray Services in Mumbai | SOS Clinic',
-    metaDescription: 'Fast 20-30 min doorstep portable digital X-ray services in Mumbai (Kandivali, Malad, Borivali, Goregaon). Low radiation, instant radiologist reports.',
+    targetKeyword: 'X Ray at Home Mumbai',
+    metaTitle: 'X-Ray at Home in Mumbai | 24/7 Portable X-Ray | SOS',
+    metaDescription: 'Get X-ray at home in Mumbai with SOS Speciality Orthopedic Clinic. Avail convenient portable X-ray services and doorstep diagnostic imaging at home.',
     h1: '24/7 Home Digital X-Ray Services in Mumbai',
-    redirectUrl: '/x-ray-services-at-home',
+    redirectUrl: '/services/x-ray-services-at-home',
     shortDesc: '24/7 doorstep portable digital X-ray imaging, wound dressings, and at-home orthopedic consultations.',
     fullDesc: 'SOS Speciality Orthopedic Clinic brings certified digital radiograph equipment and trained technicians directly to your residence. Designed specifically for senior citizens, bedridden patients, and acute post-fall emergencies.',
     conditionOverview: 'Transporting an elderly or injured patient with an acute fracture to a diagnostic lab causes unnecessary suffering. Our doorstep medical division provides immediate imaging and reporting at home.',
@@ -698,6 +698,106 @@ export const servicesData: Service[] = [
       {
         question: 'Who reviews and reports the home X-ray images?',
         answer: 'Images are previewed instantly on-screen by certified radiographers, sent securely to MD Radiologists for formal diagnostic reporting, and reviewed by senior SOS orthopedic surgeons.'
+      }
+    ],
+    relevantDoctorIds: ['dr-maulik-joshi', 'dr-shobit-deshmukh', 'dr-omkar'],
+    isFeatured: true
+  },
+  {
+    id: 'physiotherapy',
+    title: 'Physiotherapy & Rehabilitation',
+    slug: 'physiotherapy',
+    iconName: 'spine',
+    targetKeyword: 'Physiotherapy Clinic',
+    metaTitle: 'Physiotherapy Care & Support in Mumbai | SOS Clinic',
+    metaDescription: 'Looking for a physiotherapy clinic in Mumbai? Explore SOS physiotherapy and rehabilitation support for mobility, strength, injury recovery and ongoing care.',
+    h1: 'Orthopedic Physiotherapy & Surgeon-Led Joint Rehab',
+    redirectUrl: '/services/physiotherapy',
+    shortDesc: 'Surgeon-supervised orthopedic physical therapy, joint mobilization, and structured in-clinic and home recovery programs.',
+    fullDesc: 'Post-operative joint recovery and non-surgical spine rehabilitation require precise biomechanics and direct orthopedic surgeon oversight. SOS offers 1-on-1 physiotherapy both at our Mumbai clinics and at your residence.',
+    conditionOverview: 'Structured phase-by-phase physical therapy helps restore pain-free range of motion, neuromuscular balance, and muscular endurance after knee/hip replacement, ACL surgery, fractures, or chronic back pain.',
+    keyHighlights: [
+      'Surgeon-monitored TKR, THR, ACL, and Spine rehab protocols',
+      'In-clinic decompression traction and doorstep home physiotherapy',
+      '1-on-1 biomechanical assessment and functional mobility milestones',
+      'Weekly progress reviews directly with SOS orthopedic consultants'
+    ],
+    symptoms: [
+      'Post-surgical joint stiffness after knee or hip replacement',
+      'Persistent lower back spasm, sciatica, or cervical stiffness',
+      'Shoulder restriction (frozen shoulder) or post-fracture weakness',
+      'Elderly balance instability and post-fall mobility decline'
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Biomechanics & Range Assessment',
+        desc: 'Detailed evaluation of joint angles, muscle firing, gait symmetry, and surgical precautions.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Pain Control & Joint Awakening',
+        desc: 'Swelling management, electro-analgesia, and gentle passive-to-active assisted joint mobilization.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Progressive Strength & Balance',
+        desc: 'Closed-chain strengthening, proprioception drills, and daily functional stair/transfer training.'
+      },
+      {
+        stepNumber: 4,
+        title: 'Surgeon-Cleared Functional Return',
+        desc: 'Objective limb symmetry verification and long-term joint preservation exercise guidance.'
+      }
+    ],
+    relevantDoctorIds: ['dr-maulik-joshi', 'dr-shobit-deshmukh', 'dr-omkar'],
+    isFeatured: true
+  },
+  {
+    id: 'home-services',
+    title: 'Home Healthcare Services',
+    slug: 'home-services',
+    iconName: 'bone',
+    targetKeyword: 'Wound Dressing at Home',
+    metaTitle: 'Orthopedic Home Care in Mumbai | Home Visits | SOS',
+    metaDescription: 'Explore orthopedic home care in Mumbai from SOS, including available home visits, wound dressing, rehabilitation and doorstep healthcare support.',
+    h1: 'Hospital-Grade Orthopedic Home Care in Mumbai',
+    redirectUrl: '/services/home-services',
+    shortDesc: 'Doctor bedside visits, sterile surgical wound dressing, cast checks, phlebotomy, and complete geriatric orthopedic care at home.',
+    fullDesc: 'SOS brings complete hospital-grade orthopedic support to your residence across Western Mumbai. Designed for senior citizens, post-operative joint patients, and immobilized fracture cases.',
+    conditionOverview: 'Avoid uncomfortable ambulance transfers or crowded waiting rooms after surgery or acute injury. Our clinical home care team coordinates doctor visits, sterile wound care, lab tests, and physiotherapy at your bedside.',
+    keyHighlights: [
+      'Orthopedic doctor & consultant home consultations across Mumbai',
+      'Sterile surgical wound dressing, suture and staple removal',
+      'Post-discharge plaster checks and bedside diagnostic phlebotomy',
+      '20–30 minute emergency triage synced with 24/7 Home X-Ray'
+    ],
+    symptoms: [
+      'Post-operative wound dressing or staple removal needs at home',
+      'Elderly or bedridden patients needing orthopedic doctor home visits',
+      'Plaster cast checks, tightness evaluation, or fracture follow-up',
+      'Home-based pre-operative blood panels and bone health tests'
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: '24/7 Clinical Triage Call',
+        desc: `Call ${BUSINESS_INFO.phone} or message via WhatsApp to specify patient condition and suburb.`
+      },
+      {
+        stepNumber: 2,
+        title: 'Matched Specialist Dispatch',
+        desc: 'Orthopedic doctor, surgical nurse, or physiotherapist assigned based on clinical need.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Sterile Bedside Procedure',
+        desc: 'Aseptic wound dressing, doctor exam, or blood draw performed safely in home comfort.'
+      },
+      {
+        stepNumber: 4,
+        title: 'Surgeon Follow-Up Sync',
+        desc: 'Clinical notes and wound updates shared directly with your treating SOS orthopedic surgeon.'
       }
     ],
     relevantDoctorIds: ['dr-maulik-joshi', 'dr-shobit-deshmukh', 'dr-omkar'],

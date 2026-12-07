@@ -16,6 +16,7 @@ import {
   MapPin, 
   ChevronDown, 
   ChevronUp, 
+  ChevronRight,
   Dumbbell,
   Target,
   Check,
@@ -308,10 +309,21 @@ export const Physiotherapy: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Orthopedic Physiotherapy & Surgeon-Led Joint Rehab Mumbai | SOS Clinic"
-        description="Comprehensive orthopedic physical therapy and joint rehabilitation in Mumbai. Specialized in-clinic & doorstep home physio for knee replacement, hip surgery, sciatica, and sports injuries."
-        canonicalUrl={`${BUSINESS_INFO.website}/physiotherapy`}
+        title="Physiotherapy Care & Support in Mumbai | SOS Clinic"
+        description="Looking for a physiotherapy clinic in Mumbai? Explore SOS physiotherapy and rehabilitation support for mobility, strength, injury recovery and ongoing care."
+        canonicalUrl={`${BUSINESS_INFO.website}/services/physiotherapy`}
       />
+
+      {/* Breadcrumb Bar */}
+      <div style={{ backgroundColor: 'var(--bg-subtle)', borderBottom: '1px solid var(--border-color)', padding: '0.6rem 0', fontSize: '0.82rem' }}>
+        <div className="container" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)' }}>
+          <Link to="/" style={{ color: 'var(--navy-primary)', fontWeight: 600 }}>Home</Link>
+          <ChevronRight size={14} />
+          <Link to="/services" style={{ color: 'var(--navy-primary)', fontWeight: 600 }}>Services</Link>
+          <ChevronRight size={14} />
+          <span style={{ color: 'var(--blue-brand)', fontWeight: 700 }}>Physiotherapy &amp; Rehab</span>
+        </div>
+      </div>
 
       {/* ── 1. Bespoke Editorial Hero Header ── */}
       <section className="page-hero-section" style={{ padding: '3.5rem 0 3rem 0', position: 'relative', overflow: 'hidden' }}>

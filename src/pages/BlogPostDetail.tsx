@@ -118,7 +118,7 @@ const RecoveryPostArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
           </h2>
           <p>{content.managingPainAndPhysio.paragraphs[0]}</p>
           <p>
-            <Link to="/physiotherapy" className="blog-internal-link">
+            <Link to="/services/physiotherapy" className="blog-internal-link">
               Physiotherapy
             </Link>{' '}
             helps improve movement, flexibility, and strength. Your programme may include knee bends, thigh strengthening, balance exercises, and walking practice. Follow your physiotherapist’s instructions. Avoid forcing the knee or adding strenuous activities without approval. Rehabilitation supports recovery but cannot guarantee a particular result.
@@ -541,7 +541,7 @@ const BackPainArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
           <p>{content.diagnosisAndTreatment.paragraphs[0]}</p>
           <p>
             Imaging tests are not required for every case. X-rays or other investigations may be recommended when the clinical assessment indicates that they are needed. When diagnostic imaging is recommended,{' '}
-            <Link to="/x-ray-services-at-home" className="blog-internal-link">
+            <Link to="/services/x-ray-services-at-home" className="blog-internal-link">
               X-ray services at home
             </Link>{' '}
             may be an option, depending on clinical requirements and availability.
@@ -643,7 +643,7 @@ const AnkleInjuryArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
         <p>{ankle.diagnosis.paragraphs[0]}</p>
         <p>
           If travelling to a clinic is difficult, patients can enquire about{' '}
-          <Link to="/x-ray-services-at-home" className="blog-internal-link">
+          <Link to="/services/x-ray-services-at-home" className="blog-internal-link">
             home-based X-ray facilities,
           </Link>{' '}
           subject to availability and clinical suitability. Imaging should be guided by a healthcare professional.
@@ -663,7 +663,7 @@ const AnkleInjuryArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
           <p>{ankle.treatment.sprain.paragraphs[0]}</p>
           <p>
             When appropriate,{' '}
-            <Link to="/physiotherapy" className="blog-internal-link">
+            <Link to="/services/physiotherapy" className="blog-internal-link">
               physiotherapy treatment
             </Link>{' '}
             can help restore ankle movement, strength, balance, and stability. Exercises should be progressed according to the clinician's advice.
@@ -1234,7 +1234,7 @@ export const BlogPostDetail: React.FC = () => {
                         </Link>
                       </li>
                       <li>
-                        <Link to="/physiotherapy" className="sidebar-nav-link">
+                        <Link to="/services/physiotherapy" className="sidebar-nav-link">
                           <span>Physiotherapy & Rehabilitation</span>
                           <ChevronRight size={14} aria-hidden="true" />
                         </Link>

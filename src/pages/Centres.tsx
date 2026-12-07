@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/SEOHead';
 import { CentreCard } from '../components/CentreCard';
 import { AppointmentModal } from '../components/AppointmentModal';
@@ -177,6 +178,26 @@ export const Centres: React.FC = () => {
             {filteredCentres.map(centre => (
               <CentreCard key={centre.id} centre={centre} />
             ))}
+          </div>
+
+          {/* Dedicated Location Landing Pages Directory */}
+          <div style={{ marginTop: '2.5rem', backgroundColor: '#f8fafc', borderRadius: '16px', padding: '1.5rem 1.75rem', border: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+            <div>
+              <strong style={{ display: 'block', fontSize: '1rem', color: 'var(--navy-primary)', marginBottom: '0.2rem' }}>
+                Dedicated Location Pages &amp; Clinic Directions
+              </strong>
+              <span style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                View specialist doctor availability, treatments, verified addresses, and Google Maps directions for our operational clinics:
+              </span>
+            </div>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <Link to="/centres/kandivali-west" className="btn btn-primary btn-sm">
+                Kandivali West Centre &rarr;
+              </Link>
+              <Link to="/centres/madh-malad" className="btn btn-secondary btn-sm">
+                Madh, Malad Outreach &rarr;
+              </Link>
+            </div>
           </div>
         </div>
       </section>

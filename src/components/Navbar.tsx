@@ -11,7 +11,7 @@ export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const [openDropdownPath, setOpenDropdownPath] = useState<string | null>(null);
 
   const navbarRef = useRef<HTMLDivElement>(null);
   const lastScrollY = useRef(0);
@@ -90,15 +90,27 @@ export const Navbar: React.FC = () => {
       name: 'Services', 
       path: '/services',
       subLinks: [
-        { name: 'Speciality Units', path: '/services', desc: 'Joint Replacement, Spine & Sports Care' },
-        { name: 'X-Ray Services at Home', path: '/x-ray-services-at-home', desc: '24/7 Rapid Doorstep Digital Radiography' },
-        { name: 'Physiotherapy & Rehab', path: '/physiotherapy', desc: 'Surgeon-Guided In-Clinic & Home Recovery' },
-        { name: 'Home Healthcare Services', path: '/home-services', desc: 'Doctor Bedside OPD, Nursing & Diagnostics' }
+        { name: 'Joint Replacement Surgery', path: '/services/joint-replacement', desc: 'Robotic knee & hip arthroplasty' },
+        { name: 'ACL & Ligament Surgery', path: '/services/acl-ligament', desc: 'Keyhole arthroscopic reconstruction' },
+        { name: 'Spine Care & Slipped Disc', path: '/services/spine-care', desc: 'Sciatica relief & spine decompression' },
+        { name: 'Sports Injury & Arthroscopy', path: '/services/sports-injury', desc: 'Shoulder, rotator cuff & ankle rehab' },
+        { name: 'Pediatric & Trauma Care', path: '/services/pediatric-trauma', desc: 'Growth plate protection & fractures' },
+        { name: 'X-Ray Services at Home', path: '/services/x-ray-services-at-home', desc: '24/7 doorstep portable digital X-ray' },
+        { name: 'Physiotherapy & Rehab', path: '/services/physiotherapy', desc: 'Surgeon-led clinic & home recovery' },
+        { name: 'Home Healthcare Services', path: '/services/home-services', desc: 'Doctor home visits & wound care' }
       ]
     },
     { name: 'Doctors', path: '/doctors' },
     { name: 'Mentors', path: '/mentors' },
-    { name: 'Centres', path: '/centres' },
+    {
+      name: 'Centres',
+      path: '/centres',
+      subLinks: [
+        { name: 'All Mumbai Centres', path: '/centres', desc: 'Compare centres & service coverage' },
+        { name: 'Kandivali West Centre', path: '/centres/kandivali-west', desc: 'Mahavir Majesty • Primary OPD Centre' },
+        { name: 'Madh / Malad Outreach', path: '/centres/madh-malad', desc: 'Raheja Exotica • Outreach Clinic' }
+      ]
+    },
     { name: 'Blog', path: '/blog' },
     { name: 'Contact Us', path: '/contact' }
   ];
@@ -219,19 +231,21 @@ export const Navbar: React.FC = () => {
             <nav style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }} className="desktop-nav">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path || (link.subLinks && link.subLinks.some(s => location.pathname === s.path));
+                const isDropdownOpen = openDropdownPath === link.path;
+                const isServicesDropdown = link.path === '/services';
                 
                 if (link.subLinks) {
                   return (
                     <div 
                       key={link.path}
                       style={{ position: 'relative' }}
-                      onMouseEnter={() => setServicesDropdownOpen(true)}
-                      onMouseLeave={() => setServicesDropdownOpen(false)}
+                      onMouseEnter={() => setOpenDropdownPath(link.path)}
+                      onMouseLeave={() => setOpenDropdownPath(null)}
                     >
                       <Link
                         to={link.path}
                         aria-haspopup="true"
-                        aria-expanded={servicesDropdownOpen}
+                        aria-expanded={isDropdownOpen}
                         style={{
                           fontSize: '0.88rem',
                           fontWeight: isActive ? 700 : 600,
@@ -246,7 +260,7 @@ export const Navbar: React.FC = () => {
                         }}
                       >
                         <span>{link.name}</span>
-                        <ChevronDown size={13} style={{ opacity: 0.7, transition: 'transform 0.2s', transform: servicesDropdownOpen ? 'rotate(180deg)' : 'rotate(0)' }} />
+                        <ChevronDown size={13} style={{ opacity: 0.7, transition: 'transform 0.2s', transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0)' }} />
                         {isActive && (
                           <span 
                             style={{
@@ -263,45 +277,75 @@ export const Navbar: React.FC = () => {
                       </Link>
 
                       {/* Dropdown Card */}
-                      {servicesDropdownOpen && (
+                      {isDropdownOpen && (
                         <div 
                           style={{
                             position: 'absolute',
                             top: '100%',
-                            left: '-15px',
+                            left: isServicesDropdown ? '-120px' : '-15px',
                             backgroundColor: '#ffffff',
                             borderRadius: '16px',
-                            boxShadow: '0 16px 36px rgba(10, 31, 68, 0.12)',
+                            boxShadow: '0 16px 36px rgba(10, 31, 68, 0.14)',
                             border: '1px solid rgba(10, 31, 68, 0.08)',
-                            padding: '0.65rem',
-                            minWidth: '290px',
+                            padding: '0.75rem',
+                            minWidth: isServicesDropdown ? '560px' : '290px',
                             zIndex: 1050,
                             display: 'flex',
                             flexDirection: 'column',
-                            gap: '0.25rem'
+                            gap: '0.5rem'
                           }}
                         >
-                          {link.subLinks.map(sub => (
-                            <Link 
-                              key={sub.path} 
-                              to={sub.path}
-                              onClick={() => setServicesDropdownOpen(false)}
+                          {isServicesDropdown && (
+                            <Link
+                              to="/services"
+                              onClick={() => setOpenDropdownPath(null)}
                               style={{
-                                padding: '0.6rem 0.85rem',
+                                padding: '0.55rem 0.85rem',
                                 borderRadius: '10px',
+                                backgroundColor: 'var(--blue-soft)',
                                 textDecoration: 'none',
                                 display: 'flex',
-                                flexDirection: 'column',
-                                gap: '0.15rem',
-                                transition: 'all 0.15s ease'
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                fontSize: '0.82rem',
+                                fontWeight: 800,
+                                color: 'var(--blue-brand)'
                               }}
-                              onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--blue-soft)'}
-                              onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}
                             >
-                              <span style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--navy-primary)' }}>{sub.name}</span>
-                              <span style={{ fontSize: '0.73rem', color: 'var(--text-secondary)' }}>{sub.desc}</span>
+                              <span>All Orthopedic Treatments &amp; Services (/services)</span>
+                              <span>&rarr;</span>
                             </Link>
-                          ))}
+                          )}
+                          <div
+                            style={{
+                              display: 'grid',
+                              gridTemplateColumns: isServicesDropdown ? 'repeat(2, minmax(0, 1fr))' : '1fr',
+                              gap: '0.25rem'
+                            }}
+                          >
+                            {link.subLinks.map(sub => (
+                              <Link 
+                                key={sub.path} 
+                                to={sub.path}
+                                onClick={() => setOpenDropdownPath(null)}
+                                style={{
+                                  padding: '0.55rem 0.75rem',
+                                  borderRadius: '10px',
+                                  textDecoration: 'none',
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: '0.12rem',
+                                  backgroundColor: location.pathname === sub.path ? '#f0f9ff' : 'transparent',
+                                  transition: 'all 0.15s ease'
+                                }}
+                                onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--blue-soft)'}
+                                onMouseLeave={e => e.currentTarget.style.backgroundColor = location.pathname === sub.path ? '#f0f9ff' : 'transparent'}
+                              >
+                                <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--navy-primary)' }}>{sub.name}</span>
+                                <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{sub.desc}</span>
+                              </Link>
+                            ))}
+                          </div>
                         </div>
                       )}
                     </div>

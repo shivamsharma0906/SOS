@@ -18,7 +18,9 @@ const serviceImages: Record<string, string> = {
   'spine-care': 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=80&w=800',
   'sports-injury': 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=800',
   'pediatric-trauma': 'https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&q=80&w=800',
-  'home-x-ray': 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=800'
+  'home-x-ray': 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=800',
+  'physiotherapy': '/assets/clinic-consultation-suite.webp',
+  'home-services': '/assets/clinic-lounge-reception.webp'
 };
 
 export const Services: React.FC = () => {
@@ -32,7 +34,8 @@ export const Services: React.FC = () => {
     if (filterCategory === 'sports') return service.id === 'acl-ligament' || service.id === 'sports-injury';
     if (filterCategory === 'spine') return service.id === 'spine-care';
     if (filterCategory === 'pediatric') return service.id === 'pediatric-trauma';
-    if (filterCategory === 'xray') return service.id === 'home-x-ray';
+    if (filterCategory === 'rehab') return service.id === 'physiotherapy';
+    if (filterCategory === 'xray') return service.id === 'home-x-ray' || service.id === 'home-services';
     return true;
   });
 
@@ -102,7 +105,7 @@ export const Services: React.FC = () => {
                 <Stethoscope size={20} />
               </div>
               <div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--navy-primary)', lineHeight: 1 }}>6 Units</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--navy-primary)', lineHeight: 1 }}>{servicesData.length} Units</div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 600, marginTop: '0.15rem' }}>Clinical Specialities</div>
               </div>
             </div>
@@ -237,6 +240,24 @@ export const Services: React.FC = () => {
             </button>
 
             <button
+              onClick={() => setFilterCategory('rehab')}
+              style={{
+                padding: '0.55rem 1.15rem',
+                borderRadius: 'var(--radius-pill)',
+                fontSize: '0.82rem',
+                fontWeight: 700,
+                border: '1.5px solid',
+                borderColor: filterCategory === 'rehab' ? 'var(--navy-primary)' : 'var(--border-color)',
+                cursor: 'pointer',
+                backgroundColor: filterCategory === 'rehab' ? 'var(--navy-primary)' : '#ffffff',
+                color: filterCategory === 'rehab' ? '#ffffff' : 'var(--navy-primary)',
+                transition: 'all 0.2s ease'
+              }}
+            >
+              Physiotherapy &amp; Rehab
+            </button>
+
+            <button
               onClick={() => setFilterCategory('xray')}
               style={{
                 padding: '0.55rem 1.15rem',
@@ -251,7 +272,7 @@ export const Services: React.FC = () => {
                 transition: 'all 0.2s ease'
               }}
             >
-              24/7 Home X-Ray
+              Home Care &amp; X-Ray
             </button>
           </div>
 
@@ -359,7 +380,7 @@ export const Services: React.FC = () => {
                     {/* Dual Action Buttons */}
                     <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '0.5rem', marginTop: 'auto' }}>
                       <Link
-                        to={`/services/${service.slug}`}
+                        to={service.redirectUrl || `/services/${service.slug}`}
                         className="btn btn-secondary btn-sm"
                         style={{ width: '100%', justifyContent: 'center', gap: '0.35rem', fontSize: '0.8rem', padding: '0.55rem 0.65rem' }}
                       >

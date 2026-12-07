@@ -79,7 +79,7 @@ assert(html.includes('class="blog-timeline-badge">Weeks 1–2</span>'), 'Timelin
 // 10. Internal links
 assert(html.includes('href="https://www.sosorth.com/"') && html.includes('SOS Speciality Orthopedic Clinic</a>'), 'Link to SOS Clinic homepage');
 assert(html.includes('href="/doctors"') && html.includes('robotic knee replacement surgeons</a>'), 'Internal link to /doctors');
-assert(html.includes('href="/physiotherapy"') && html.includes('Physiotherapy</a>'), 'Internal link to /physiotherapy');
+assert(html.includes('href="/services/physiotherapy"') && html.includes('Physiotherapy</a>'), 'Internal link to /services/physiotherapy');
 assert(html.includes('href="/contact"') && html.includes('our team</a>'), 'Internal link to /contact');
 assert(html.includes('href="/blog/robotic-knee-replacement-surgery"') && html.includes('robotic knee replacement procedure</a>'), 'Internal link to robotic surgery blog');
 

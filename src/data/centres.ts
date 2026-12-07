@@ -21,6 +21,10 @@ export interface Centre {
   slug: string;
   type: CentreType;
   status: CentreStatus;
+  hasDetailPage?: boolean;
+  metaTitle?: string;
+  metaDescription?: string;
+  h1?: string;
   address: string;
   landmark: string;
   phone: string;
@@ -29,11 +33,13 @@ export interface Centre {
   timings: string;
   mapEmbedUrl: string;
   photoUrl: string;
+  facilityPhotos?: { url: string; alt: string; label: string }[];
   googleRating: string;
   features: string[];
   imagePosition?: string;
   targetKeyword: string;
   localOverview: string;
+  directionsInfo?: string;
   localDoctors: string[];
   localFaqs: LocalFAQ[];
   geo: {
@@ -45,37 +51,67 @@ export interface Centre {
 export const centresData: Centre[] = [
   {
     id: 'kandivali',
-    name: 'SOS Orthopedic Centre - Kandivali',
+    name: 'SOS Orthopedic Centre – Kandivali West',
     area: 'Kandivali',
-    slug: 'kandivali',
+    slug: 'kandivali-west',
     type: 'centre',
     status: 'operational',
+    hasDetailPage: true,
+    metaTitle: 'Orthopedic Clinic in Kandivali West, Mumbai | SOS',
+    metaDescription: 'Looking for an orthopedic clinic in Kandivali West? Contact SOS for specialist consultations, available treatments, clinic directions and appointments.',
+    h1: 'Orthopaedic Doctor and Clinic in Kandivali West, Mumbai',
     address: 'Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West, Mumbai',
-    landmark: 'Mahavir Majesty, Kandivali West',
+    landmark: 'Mahavir Majesty, Kandivali West (Near Link Road & SV Road)',
     phone: BUSINESS_INFO.phone,
     whatsapp: `91${BUSINESS_INFO.phone}`,
     email: BUSINESS_INFO.email,
     timings: 'Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available',
     mapEmbedUrl: 'https://maps.google.com/maps?q=Mahavir+Majesty+Kandivali+West+Mumbai&t=&z=16&ie=UTF8&iwloc=&output=embed',
     photoUrl: '/assets/clinic-kandivali.jpg',
+    facilityPhotos: [
+      {
+        url: '/assets/clinic-kandivali.jpg',
+        alt: 'SOS Speciality Orthopedic Clinic exterior and entrance in Kandivali West, Mumbai',
+        label: 'Clinic Exterior & Entrance – Kandivali West'
+      },
+      {
+        url: '/assets/clinic-kandivali-reception.webp',
+        alt: 'Reception desk and patient waiting lounge at SOS Orthopedic Clinic Kandivali West',
+        label: 'Reception & Patient Waiting Area'
+      },
+      {
+        url: '/assets/clinic-consultation-suite.webp',
+        alt: 'Senior orthopedic surgeon consultation room at SOS Kandivali West clinic',
+        label: 'Specialist Consultation Suite'
+      }
+    ],
     imagePosition: 'center 15%',
     googleRating: '4.5+',
-    targetKeyword: 'Orthopedic Clinic in Kandivali',
-    localOverview: 'Our primary operational orthopedic centre in Kandivali West is equipped with dedicated surgical consultation suites, digital radiography support, physiotherapy assessment, and emergency fracture triage. Open 6 days a week with priority Sunday clinics.',
+    targetKeyword: 'Orthopaedic Doctor Kandivali West',
+    localOverview: 'SOS Speciality Orthopedic Clinic in Kandivali West is our primary operational orthopedic centre serving patients across Western Mumbai. Equipped with dedicated consultation suites, digital radiography support, physiotherapy evaluation, and emergency fracture triage, the centre provides evidence-based conservative and surgical care for knee arthritis, spine disorders, ligament injuries, and acute trauma.',
+    directionsInfo: 'Located at Shop No. 3, Ground Floor, Mahavir Majesty in Kandivali West, easily reachable within minutes from Kandivali Railway Station, Link Road, and S.V. Road. Ground-floor entry supports wheelchair and senior-citizen access.',
     localDoctors: ['dr-maulik-joshi', 'dr-shobit-deshmukh', 'dr-omkar'],
-    features: ['Orthopedic OPD Clinic', 'Emergency Fracture Triage', '24/7 Home X-Ray Dispatch Desk', 'Post-Op Physiotherapy'],
+    features: ['Ground-Floor Clinic Access', 'Specialist Orthopedic OPD', 'Emergency Fracture Triage', '24/7 Home X-Ray Dispatch', 'Post-Op Physiotherapy'],
     localFaqs: [
       {
-        question: 'Where is the SOS Orthopedic Clinic located in Kandivali?',
-        answer: 'Our Kandivali centre is located at Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West, easily accessible from Link Road and SV Road.'
+        question: 'Where can I consult an orthopedic doctor in Kandivali West?',
+        answer: 'You can consult our experienced orthopedic surgeons at SOS Speciality Orthopedic Clinic, Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West, Mumbai. The clinic operates Monday to Saturday from 8:00 AM to 10:00 PM with Sunday OPD slots also available.'
       },
       {
-        question: 'Are walk-in consultations accepted at the Kandivali clinic?',
-        answer: 'Walk-ins are accommodated for acute fractures and trauma triage. For joint replacement and spine consultations, we recommend booking in advance to minimize waiting time.'
+        question: 'How can I book an appointment at SOS Kandivali?',
+        answer: `You can schedule a priority OPD consultation by calling our 24/7 helpline at ${BUSINESS_INFO.phone}, messaging us on WhatsApp, or booking online through our Contact & Appointment form.`
       },
       {
-        question: 'Can I book a doorstep X-ray from the Kandivali branch?',
-        answer: 'Yes. Our 24/7 mobile radiography dispatch unit is stationed locally and reaches residences across Kandivali East and West within 20 to 30 minutes.'
+        question: 'Which orthopedic treatments are available at SOS Kandivali?',
+        answer: 'SOS Kandivali provides consultations and clinical pathways for robotic knee and hip replacement surgery, ACL & ligament reconstruction, spine care and slipped disc treatment, sports injury rehabilitation, pediatric orthopedics, fracture casting, and 24/7 Home X-Ray dispatch.'
+      },
+      {
+        question: 'Can I consult a surgeon for knee pain in Kandivali West?',
+        answer: 'Yes. Senior joint replacement and arthroscopy specialists Dr. Maulik A. Joshi and Dr. Shobit Nitin Deshmukh consult regularly at the Kandivali West centre for knee osteoarthritis, meniscus tears, ACL injuries, and joint preservation guidance.'
+      },
+      {
+        question: 'How can I reach SOS Orthopedic Clinic in Kandivali West?',
+        answer: 'Our clinic is situated on the Ground Floor of Mahavir Majesty in Kandivali West, close to Link Road and S.V. Road, making it convenient by cab, auto-rickshaw, or local train via Kandivali Station.'
       }
     ],
     geo: {
@@ -85,33 +121,62 @@ export const centresData: Centre[] = [
   },
   {
     id: 'malad',
-    name: 'SOS Outreach Clinic - Malad',
+    name: 'SOS Orthopedic Outreach Clinic – Madh / Malad',
     area: 'Malad',
-    slug: 'malad',
+    slug: 'madh-malad',
     type: 'outreach-clinic',
     status: 'operational',
+    hasDetailPage: true,
+    metaTitle: 'Orthopedic Consultation in Madh, Malad Mumbai | SOS',
+    metaDescription: "Looking for orthopedic clinic in Madh, Malad? Contact SOS's outreach clinic for availability, care details, directions and appointments.",
+    h1: 'Orthopedic Doctor and Consultation in Madh, Malad – SOS',
     address: 'Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061',
-    landmark: 'Raheja Exotica, Madh',
+    landmark: 'Raheja Exotica, Pascal Wadi, Madh Island, Malad West',
     phone: BUSINESS_INFO.phone,
     whatsapp: `91${BUSINESS_INFO.phone}`,
     email: BUSINESS_INFO.email,
-    timings: 'Scheduled Outreach Days & By Appointment',
+    timings: 'Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available',
     mapEmbedUrl: 'https://maps.google.com/maps?q=Raheja+Exotica+Pascal+Wadi+Madh+Mumbai+400061&t=&z=16&ie=UTF8&iwloc=&output=embed',
-    photoUrl: '/assets/clinic-consultation-suite.jpg',
-    imagePosition: 'center center',
-    googleRating: '4.5+',
-    targetKeyword: 'Orthopedic Specialist in Malad',
-    localOverview: 'Our operational Malad outreach clinic provides specialized orthopedic consultations, pre-operative joint evaluations, and post-operative surgical reviews for residents of Malad, Madh Island, and Link Road.',
-    localDoctors: ['dr-maulik-joshi', 'dr-shobit-deshmukh'],
-    features: ['Outreach Orthopedic OPD', 'Consultation & Triage', 'Referral & Follow-up Support', '24/7 Home X-Ray Dispatch'],
-    localFaqs: [
+    photoUrl: '/assets/clinic-madh-malad-outreach.webp',
+    facilityPhotos: [
       {
-        question: 'How do I book an appointment at the Malad outreach clinic?',
-        answer: 'Consultations at the Malad outreach clinic are scheduled by prior appointment. You can book by calling 093211 44580 or through our central WhatsApp desk.'
+        url: '/assets/clinic-madh-malad-outreach.webp',
+        alt: 'Orthopedic doctor consultation and X-ray review suite at SOS Madh Malad outreach clinic',
+        label: 'Outreach Consultation Room – Madh, Malad'
       },
       {
-        question: 'Is doorstep X-ray available in Malad West and East?',
-        answer: 'Yes. Our portable digital X-ray vans serve all residential areas of Malad, Chincholi Bunder, Marve Road, and Madh with 20–30 minute emergency dispatch.'
+        url: '/assets/clinic-consultation-suite.webp',
+        alt: 'Patient examination and orthopedic follow-up desk for Malad and Madh residents',
+        label: 'Clinical Evaluation & Follow-up Desk'
+      }
+    ],
+    imagePosition: 'center center',
+    googleRating: '4.5+',
+    targetKeyword: 'Orthopedic Doctor in Madh',
+    localOverview: 'SOS Orthopedic Outreach Clinic in Madh, Malad brings specialist orthopedic doctor consultations closer to residents of Madh Island, Pascal Wadi, Marve Road, and Malad West. Operating as a dedicated consultation outreach unit, it offers specialist clinical assessments, fracture reviews, knee and spine pain evaluations, and follow-ups—while connecting seamlessly to our flagship Kandivali West centre for full diagnostic suites and surgical procedures.',
+    directionsInfo: 'Conveniently situated at Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061, along the Madh–Marve Road coastal corridor in Malad West. Prior appointment confirmation helps minimize wait times.',
+    localDoctors: ['dr-maulik-joshi', 'dr-shobit-deshmukh', 'dr-omkar'],
+    features: ['Outreach Orthopedic Consultation', 'Pre & Post-Op Follow-ups', 'Prior Appointment Scheduling', '24/7 Home X-Ray Dispatch', 'Kandivali Surgical Link'],
+    localFaqs: [
+      {
+        question: 'Where can I consult an orthopedic doctor in Madh?',
+        answer: 'You can consult an SOS orthopedic doctor at our outreach clinic located at Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061. Prior booking via our helpline ensures confirmed specialist availability.'
+      },
+      {
+        question: 'Is SOS Orthopedic Clinic available in Madh, Malad?',
+        answer: 'Yes. SOS operates an official Orthopedic Outreach Clinic in Madh, Malad specifically for local specialist consultations, treatment planning, and post-operative follow-ups, supported by our full multi-facility centre in Kandivali West.'
+      },
+      {
+        question: 'How can I book an appointment at SOS Malad?',
+        answer: `Appointments for the Madh / Malad outreach clinic can be scheduled by calling ${BUSINESS_INFO.phone}, messaging on WhatsApp, or submitting a booking request online.`
+      },
+      {
+        question: 'What orthopedic conditions can I consult a doctor for in Madh, Malad?',
+        answer: 'Patients can consult for knee arthritis and joint replacement evaluation, hip pain, ACL and ligament injuries, slipped disc, sciatica, back pain, sports injuries, and fracture follow-up care.'
+      },
+      {
+        question: 'What are the consultation days and timings at Madh, Malad?',
+        answer: 'Consultation support runs Monday to Saturday from 8:00 AM to 10:00 PM with Sunday OPD scheduling available by prior appointment. Please call our helpline to confirm your specialist slot before visiting.'
       }
     ],
     geo: {

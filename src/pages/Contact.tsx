@@ -18,8 +18,8 @@ export const Contact: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Contact SOS Orthopedic Clinic Mumbai"
-        description="Contact SOS Orthopedic Clinic in Mumbai for orthopedic consultations and 24/7 home X-ray services. Call 093211 44580."
+        title="Contact SOS Orthopedic Clinic in Mumbai | Appointments"
+        description="Contact SOS Orthopedic Clinic in Mumbai for appointments, doctor consultations, clinic addresses, directions and home healthcare information."
         canonicalUrl={`${BUSINESS_INFO.website}/contact`}
       />
 

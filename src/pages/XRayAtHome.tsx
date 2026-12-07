@@ -20,6 +20,7 @@ import {
   HelpCircle,
   ChevronDown,
   ChevronUp,
+  ChevronRight,
   Radio,
   FileCheck,
   Check,
@@ -215,10 +216,21 @@ export const XRayAtHome: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="24/7 Digital X-Ray Services at Home in Mumbai | SOS Orthopedic Clinic"
-        description="Fast 20-30 min doorstep portable digital X-ray services across Mumbai (Kandivali, Malad, Borivali, Goregaon). Low-dose high-frequency imaging, instant radiologist reports, certified technicians."
-        canonicalUrl={`${BUSINESS_INFO.website}/x-ray-services-at-home`}
+        title="X-Ray at Home in Mumbai | 24/7 Portable X-Ray | SOS"
+        description="Get X-ray at home in Mumbai with SOS Speciality Orthopedic Clinic. Avail convenient portable X-ray services and doorstep diagnostic imaging at home."
+        canonicalUrl={`${BUSINESS_INFO.website}/services/x-ray-services-at-home`}
       />
+
+      {/* Breadcrumb Bar */}
+      <div style={{ backgroundColor: 'var(--bg-subtle)', borderBottom: '1px solid var(--border-color)', padding: '0.6rem 0', fontSize: '0.82rem' }}>
+        <div className="container" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)' }}>
+          <Link to="/" style={{ color: 'var(--navy-primary)', fontWeight: 600 }}>Home</Link>
+          <ChevronRight size={14} />
+          <Link to="/services" style={{ color: 'var(--navy-primary)', fontWeight: 600 }}>Services</Link>
+          <ChevronRight size={14} />
+          <span style={{ color: 'var(--blue-brand)', fontWeight: 700 }}>X-Ray Services at Home</span>
+        </div>
+      </div>
 
       {/* ── 1. Page Hero Section (Brand Consistent with SOS Orthopedic Design System) ── */}
       <section className="page-hero-section" style={{ padding: '3.5rem 0 3rem 0', position: 'relative', overflow: 'hidden' }}>
