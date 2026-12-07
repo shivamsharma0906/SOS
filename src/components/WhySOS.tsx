@@ -145,8 +145,8 @@ export const WhySOS: React.FC = () => {
                 }}
               >
                 {/* Metric Strip */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                  <div style={{
+                <div className="why-sos-metric-strip" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', gap: '0.5rem' }}>
+                  <div className="why-sos-icon-box" style={{
                     width: '46px',
                     height: '46px',
                     borderRadius: '12px',
@@ -159,14 +159,14 @@ export const WhySOS: React.FC = () => {
                     {item.icon}
                   </div>
 
-                  <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--navy-primary)', lineHeight: 1.1 }}>{item.metric}</div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{item.metricLabel}</div>
+                  <div className="why-sos-metric-box" style={{ textAlign: 'right' }}>
+                    <div className="why-sos-metric" style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--navy-primary)', lineHeight: 1.1 }}>{item.metric}</div>
+                    <div className="why-sos-metric-label" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{item.metricLabel}</div>
                   </div>
                 </div>
 
                 {/* Tag */}
-                <div style={{
+                <div className="why-sos-tag" style={{
                   display: 'inline-block',
                   alignSelf: 'flex-start',
                   fontSize: '0.72rem',
@@ -183,12 +183,12 @@ export const WhySOS: React.FC = () => {
                 </div>
 
                 {/* Title */}
-                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.65rem' }}>
+                <h3 className="why-sos-card-title" style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.65rem' }}>
                   {item.title}
                 </h3>
 
                 {/* Description */}
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+                <p className="why-sos-card-desc" style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
                   {item.description}
                 </p>
 
@@ -324,14 +324,68 @@ export const WhySOS: React.FC = () => {
           }
 
           .why-sos-grid {
-            grid-template-columns: 1fr !important;
-            gap: 1rem !important;
-            margin-bottom: 2rem !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.75rem !important;
+            margin-bottom: 1.75rem !important;
           }
 
           .why-sos-card {
-            padding: 1.4rem 1.25rem !important;
-            border-radius: 16px !important;
+            padding: 0.95rem 0.8rem !important;
+            border-radius: 14px !important;
+          }
+
+          .why-sos-metric-strip {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 0.45rem !important;
+            margin-bottom: 0.65rem !important;
+          }
+
+          .why-sos-icon-box {
+            width: 34px !important;
+            height: 34px !important;
+            border-radius: 9px !important;
+          }
+
+          .why-sos-icon-box svg {
+            width: 17px !important;
+            height: 17px !important;
+          }
+
+          .why-sos-metric-box {
+            text-align: left !important;
+          }
+
+          .why-sos-metric {
+            font-size: 0.88rem !important;
+            line-height: 1.15 !important;
+          }
+
+          .why-sos-metric-label {
+            font-size: 0.66rem !important;
+            line-height: 1.25 !important;
+          }
+
+          .why-sos-tag {
+            font-size: 0.6rem !important;
+            padding: 0.16rem 0.45rem !important;
+            margin-bottom: 0.45rem !important;
+          }
+
+          .why-sos-card-title {
+            font-size: 0.92rem !important;
+            line-height: 1.28 !important;
+            margin-bottom: 0.4rem !important;
+          }
+
+          .why-sos-card-desc {
+            font-size: 0.74rem !important;
+            line-height: 1.45 !important;
+            margin-bottom: 0.75rem !important;
+          }
+
+          .why-sos-mobile-toggle {
+            font-size: 0.72rem !important;
           }
 
           .emergency-access-banner {
