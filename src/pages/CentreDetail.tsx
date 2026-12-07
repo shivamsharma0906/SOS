@@ -3,7 +3,8 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import {
   MapPin, Phone, Clock, ShieldCheck, CheckCircle2, Calendar,
   ArrowRight, ChevronRight, ChevronDown, ChevronUp, ExternalLink,
-  Stethoscope, Building2, Navigation, HelpCircle, Users, Activity
+  Stethoscope, Building2, Navigation, HelpCircle, Users, Activity,
+  Star, Layers, Award, HeartPulse, Zap, Camera, Copy, Check
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { SEOHead } from '../components/SEOHead';
@@ -14,11 +15,21 @@ import { centresData } from '../data/centres';
 import { doctorsData } from '../data/doctors';
 import { BUSINESS_INFO } from '../config/business';
 
+interface TreatmentItem {
+  title: string;
+  desc: string;
+  path: string;
+  cta: string;
+  icon: 'joint' | 'acl' | 'spine' | 'sports';
+  tag: string;
+}
+
 export const CentreDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedDoctor, setSelectedDoctor] = useState<string>('');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const [copiedAddress, setCopiedAddress] = useState(false);
 
   if (slug === 'kandivali') {
     return <Navigate to="/centres/kandivali-west" replace />;
@@ -37,6 +48,7 @@ export const CentreDetail: React.FC = () => {
   const isKandivali = centre.id === 'kandivali';
   const consultingDoctors = doctorsData.filter(d => centre.localDoctors.includes(d.id));
   const googleMapsDirectionsUrl = `https://maps.google.com/?q=${encodeURIComponent(`${centre.name} ${centre.address}`)}`;
+  const whatsappUrl = `https://wa.me/${centre.whatsapp}?text=${encodeURIComponent(`Hello SOS ${centre.name}, I would like to book an orthopedic consultation.`)}`;
 
   const pageTitle = centre.metaTitle || `${centre.name} | SOS`;
   const pageDescription = centre.metaDescription || centre.localOverview;
@@ -161,31 +173,39 @@ export const CentreDetail: React.FC = () => {
     };
   }, [centre, canonicalUrl, pageTitle, pageH1, pageDescription, isKandivali]);
 
-  const treatmentLinks = isKandivali
+  const treatmentLinks: TreatmentItem[] = isKandivali
     ? [
         {
           title: 'Knee and Hip Replacement Surgery',
           desc: 'Consultant evaluation for osteoarthritis, joint preservation therapies, total knee replacement surgery, and hip replacement care with precision surgical planning.',
           path: '/services/joint-replacement',
-          cta: 'Explore Joint Replacement Surgery'
+          cta: 'Explore Joint Replacement Surgery',
+          icon: 'joint',
+          tag: 'Arthroplasty'
         },
         {
           title: 'ACL and Ligament Injury Treatment',
           desc: 'Dedicated knee stability assessment and keyhole arthroscopic ACL ligament surgery and meniscus repair for sports and everyday twisting injuries.',
           path: '/services/acl-ligament',
-          cta: 'Explore ACL & Ligament Treatment'
+          cta: 'Explore ACL & Ligament Treatment',
+          icon: 'acl',
+          tag: 'Keyhole Surgery'
         },
         {
           title: 'Spine Care and Back Pain Treatment',
           desc: 'Consult a spine specialist in Mumbai for slipped disc treatment, sciatica relief, postural back pain management, and targeted spinal decompression.',
           path: '/services/spine-care',
-          cta: 'Explore Spine Care & Back Pain'
+          cta: 'Explore Spine Care & Back Pain',
+          icon: 'spine',
+          tag: 'Spine Unit'
         },
         {
           title: 'Sports Injury Treatment',
           desc: 'Structured evaluation and ligament injury treatment for frozen shoulder, rotator cuff tears, ankle sprains, and athletic overuse conditions.',
           path: '/services/sports-injury',
-          cta: 'Explore Sports Injury Care'
+          cta: 'Explore Sports Injury Care',
+          icon: 'sports',
+          tag: 'Rehab & Sports'
         }
       ]
     : [
@@ -193,33 +213,64 @@ export const CentreDetail: React.FC = () => {
           title: 'Knee Pain and Knee Replacement Consultation',
           desc: 'Specialist assessment for persistent knee arthritis, total knee replacement surgery planning, and non-surgical joint preservation options in Madh.',
           path: '/services/joint-replacement',
-          cta: 'View Knee Replacement Options'
+          cta: 'View Knee Replacement Options',
+          icon: 'joint',
+          tag: 'Knee Care'
         },
         {
           title: 'Hip Pain and Hip Replacement Consultation',
           desc: 'Clinical evaluation for groin stiffness, avascular necrosis (AVN), and hip replacement surgery consultations close to home in Madh, Malad.',
           path: '/services/joint-replacement',
-          cta: 'View Hip Care & Replacement'
+          cta: 'View Hip Care & Replacement',
+          icon: 'joint',
+          tag: 'Hip Care'
         },
         {
           title: 'ACL and Ligament Injuries',
           desc: 'Initial assessment for knee instability, ligament injury treatment, meniscus tears, and minimally invasive ACL ligament surgery pathways.',
           path: '/services/acl-ligament',
-          cta: 'View ACL & Ligament Care'
+          cta: 'View ACL & Ligament Care',
+          icon: 'acl',
+          tag: 'Ligaments'
         },
         {
           title: 'Spine Care and Back Pain',
           desc: 'Consultations with a spine specialist for slipped disc treatment, radiating leg sciatica, and conservative back pain treatment protocols.',
           path: '/services/spine-care',
-          cta: 'View Spine Care Services'
+          cta: 'View Spine Care Services',
+          icon: 'spine',
+          tag: 'Spine OPD'
         },
         {
           title: 'Sports Injury Consultation',
           desc: 'Targeted orthopedic treatment in Madh for shoulder pain, ankle sprains, tendonitis, and sports rehabilitation follow-ups.',
           path: '/services/sports-injury',
-          cta: 'View Sports Injury Care'
+          cta: 'View Sports Injury Care',
+          icon: 'sports',
+          tag: 'Sports Med'
         }
       ];
+
+  const renderTreatmentIcon = (icon: TreatmentItem['icon']) => {
+    switch (icon) {
+      case 'acl':
+        return <Activity size={20} />;
+      case 'spine':
+        return <Layers size={20} />;
+      case 'sports':
+        return <Award size={20} />;
+      default:
+        return <Stethoscope size={20} />;
+    }
+  };
+
+  const handleCopyAddress = () => {
+    if (navigator?.clipboard?.writeText) {
+      navigator.clipboard.writeText(`${centre.name}, ${centre.address}`);
+      setCopiedAddress(true);
+      setTimeout(() => setCopiedAddress(false), 2400);
+    }
+  };
 
   return (
     <>
@@ -230,13 +281,22 @@ export const CentreDetail: React.FC = () => {
       />
 
       {/* Breadcrumbs */}
-      <div style={{ backgroundColor: 'var(--bg-subtle)', borderBottom: '1px solid var(--border-color)', padding: '0.65rem 0', fontSize: '0.82rem' }}>
-        <div className="container" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', flexWrap: 'wrap' }}>
-          <Link to="/" style={{ color: 'var(--navy-primary)', fontWeight: 600 }}>Home</Link>
-          <ChevronRight size={14} />
-          <Link to="/centres" style={{ color: 'var(--navy-primary)', fontWeight: 600 }}>Centres</Link>
-          <ChevronRight size={14} />
-          <span style={{ color: 'var(--blue-brand)', fontWeight: 700 }}>{isKandivali ? 'Kandivali West' : 'Madh, Malad'}</span>
+      <div style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', padding: '0.7rem 0', fontSize: '0.82rem' }}>
+        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'var(--text-secondary)', flexWrap: 'wrap' }}>
+            <Link to="/" style={{ color: 'var(--navy-primary)', fontWeight: 600, textDecoration: 'none' }}>Home</Link>
+            <ChevronRight size={14} color="#94a3b8" />
+            <Link to="/centres" style={{ color: 'var(--navy-primary)', fontWeight: 600, textDecoration: 'none' }}>Mumbai Centres</Link>
+            <ChevronRight size={14} color="#94a3b8" />
+            <span style={{ color: 'var(--blue-brand)', fontWeight: 700 }}>{isKandivali ? 'Kandivali West Centre' : 'Madh, Malad Outreach'}</span>
+          </div>
+          <Link
+            to={isKandivali ? '/centres/madh-malad' : '/centres/kandivali-west'}
+            style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
+          >
+            <span>Switch to {isKandivali ? 'Madh / Malad Outreach' : 'Kandivali West Centre'}</span>
+            <ArrowRight size={13} color="var(--blue-brand)" />
+          </Link>
         </div>
       </div>
 
@@ -244,71 +304,127 @@ export const CentreDetail: React.FC = () => {
       <section
         style={{
           position: 'relative',
-          background: 'linear-gradient(180deg, #ffffff 0%, var(--bg-subtle) 100%)',
-          padding: '3rem 0 3.25rem 0',
+          background: 'radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 45%), linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%)',
+          padding: '3.25rem 0 3.75rem 0',
           overflow: 'hidden',
-          borderBottom: '1px solid var(--border-color)'
+          borderBottom: '1px solid #e2e8f0',
+          textAlign: 'left'
         }}
-        className="page-hero-section"
       >
-        <MedicalCrossMotif size={60} top="8%" left="4%" opacity={0.04} />
-        <MedicalCrossMotif size={75} bottom="10%" right="5%" opacity={0.03} />
+        <MedicalCrossMotif size={64} top="8%" left="3%" opacity={0.04} />
+        <MedicalCrossMotif size={80} bottom="10%" right="4%" opacity={0.03} />
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '2.75rem', alignItems: 'center' }} className="centre-detail-hero-grid">
-            <div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1.12fr 0.88fr', gap: '3rem', alignItems: 'center' }} className="centre-detail-hero-grid">
+            {/* Left Copy & Verified NAP */}
+            <div style={{ textAlign: 'left' }}>
               <div
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.45rem',
-                  padding: '0.35rem 0.9rem',
-                  backgroundColor: isOutreach ? '#fef3c7' : 'var(--blue-soft)',
-                  color: isOutreach ? '#b45309' : 'var(--blue-brand)',
+                  gap: '0.5rem',
+                  padding: '0.38rem 0.95rem',
+                  backgroundColor: isOutreach ? '#fef3c7' : '#e0f2fe',
+                  color: isOutreach ? '#92400e' : '#0369a1',
                   fontWeight: 800,
-                  fontSize: '0.78rem',
-                  borderRadius: 'var(--radius-pill)',
+                  fontSize: '0.75rem',
+                  borderRadius: '999px',
                   border: isOutreach ? '1px solid #fde68a' : '1px solid rgba(2, 132, 199, 0.25)',
                   textTransform: 'uppercase',
-                  letterSpacing: '0.05em',
-                  marginBottom: '1rem'
+                  letterSpacing: '0.06em',
+                  marginBottom: '1.1rem'
                 }}
               >
-                <MapPin size={14} />
+                <span
+                  style={{
+                    width: '7px',
+                    height: '7px',
+                    borderRadius: '50%',
+                    backgroundColor: isOutreach ? '#d97706' : '#10b981'
+                  }}
+                />
                 <span>{isOutreach ? 'Official Orthopedic Outreach Clinic • Madh, Malad' : 'Primary Operational Orthopedic Centre • Kandivali West'}</span>
               </div>
 
-              <h1 className="heading-xl" style={{ color: 'var(--navy-primary)', marginBottom: '1rem', lineHeight: 1.15 }}>
+              <h1
+                className="heading-xl"
+                style={{
+                  color: 'var(--navy-primary)',
+                  marginBottom: '1rem',
+                  lineHeight: 1.14,
+                  letterSpacing: '-0.02em'
+                }}
+              >
                 {pageH1}
               </h1>
 
-              <p className="subhead" style={{ color: 'var(--text-secondary)', fontSize: '1.04rem', lineHeight: 1.65, marginBottom: '1.35rem', maxWidth: '640px' }}>
+              <p style={{ color: '#475569', fontSize: '1.04rem', lineHeight: 1.68, marginBottom: '1.5rem', maxWidth: '610px' }}>
                 {isKandivali
                   ? 'Welcome to SOS Speciality Orthopedic Clinic in Kandivali West — our primary orthopedic centre in Mumbai offering specialist bone, joint, spine, and sports injury consultations alongside diagnostic evaluation and post-surgical rehabilitation.'
                   : 'Welcome to the SOS Speciality Orthopedic Outreach Clinic in Madh, Malad — providing convenient local consultations with experienced orthopedic doctors for residents across Madh Island and Malad West.'}
               </p>
 
-              {/* Verified NAP Strip */}
-              <div style={{ backgroundColor: '#ffffff', border: '1px solid rgba(10, 31, 68, 0.1)', borderRadius: '14px', padding: '1rem 1.25rem', marginBottom: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', boxShadow: '0 4px 14px rgba(10, 31, 68, 0.04)' }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.9rem', color: 'var(--navy-primary)', fontWeight: 700 }}>
-                  <MapPin size={16} color="var(--blue-brand)" style={{ marginTop: '2px', flexShrink: 0 }} />
-                  <span>{centre.address}</span>
+              {/* Verified Clinic Info Card */}
+              <div
+                style={{
+                  backgroundColor: '#ffffff',
+                  border: '1px solid rgba(15, 23, 42, 0.08)',
+                  borderRadius: '16px',
+                  padding: '1.1rem 1.25rem',
+                  marginBottom: '1.65rem',
+                  boxShadow: '0 10px 28px -8px rgba(10, 31, 68, 0.08)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.75rem'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.7rem' }}>
+                  <span style={{ width: '32px', height: '32px', borderRadius: '9px', backgroundColor: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <MapPin size={16} color="var(--blue-brand)" />
+                  </span>
+                  <div>
+                    <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748b', marginBottom: '0.1rem' }}>
+                      Verified Clinic Address
+                    </div>
+                    <div style={{ fontSize: '0.92rem', color: 'var(--navy-primary)', fontWeight: 700, lineHeight: 1.4 }}>
+                      {centre.address}
+                    </div>
+                  </div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', fontSize: '0.86rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-                  <Clock size={15} color="var(--blue-brand)" style={{ flexShrink: 0 }} />
-                  <span>{centre.timings}</span>
+
+                <div style={{ height: '1px', backgroundColor: '#f1f5f9' }} />
+
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+                    <span style={{ width: '32px', height: '32px', borderRadius: '9px', backgroundColor: '#f0fdfa', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <Clock size={16} color="#0f766e" />
+                    </span>
+                    <div>
+                      <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748b' }}>
+                        OPD Consultation Hours
+                      </div>
+                      <div style={{ fontSize: '0.86rem', color: 'var(--navy-primary)', fontWeight: 700 }}>
+                        {centre.timings}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.3rem 0.65rem', borderRadius: '999px', backgroundColor: '#fffbeb', border: '1px solid #fde68a', fontSize: '0.76rem', fontWeight: 800, color: '#b45309' }}>
+                    <Star size={13} fill="#f59e0b" color="#f59e0b" />
+                    <span>{centre.googleRating} Google Rating</span>
+                  </div>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
                 <button
                   onClick={() => {
                     setSelectedDoctor('');
                     setIsModalOpen(true);
                   }}
                   className="btn btn-primary btn-md"
-                  style={{ gap: '0.45rem', fontWeight: 800 }}
+                  style={{ gap: '0.5rem', fontWeight: 800, padding: '0.85rem 1.55rem' }}
                 >
                   <Calendar size={17} /> Book Appointment
                 </button>
@@ -316,33 +432,91 @@ export const CentreDetail: React.FC = () => {
                 <a
                   href={`tel:${centre.phone}`}
                   className="btn btn-secondary btn-md"
-                  style={{ gap: '0.45rem', fontWeight: 700 }}
+                  style={{ gap: '0.45rem', fontWeight: 700, padding: '0.85rem 1.35rem' }}
                 >
                   <Phone size={16} /> Call {centre.phone}
                 </a>
 
                 <a
-                  href={`https://wa.me/${centre.whatsapp}?text=${encodeURIComponent(`Hello SOS ${centre.name}, I would like to book an orthopedic consultation.`)}`}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-whatsapp btn-md"
-                  style={{ gap: '0.45rem', fontWeight: 700 }}
+                  style={{ gap: '0.45rem', fontWeight: 700, padding: '0.85rem 1.35rem' }}
                 >
                   <FaWhatsapp size={17} /> WhatsApp
                 </a>
               </div>
             </div>
 
-            {/* Hero Clinic Image */}
+            {/* Right Framed Clinic Visual Card */}
             <div style={{ position: 'relative' }}>
-              <div style={{ borderRadius: '22px', overflow: 'hidden', border: '4px solid #ffffff', boxShadow: '0 20px 50px rgba(10, 31, 68, 0.14)', backgroundColor: 'var(--navy-dark)' }}>
+              <div
+                style={{
+                  borderRadius: '24px',
+                  overflow: 'hidden',
+                  border: '1px solid rgba(15, 23, 42, 0.08)',
+                  boxShadow: '0 24px 60px -12px rgba(10, 31, 68, 0.2)',
+                  backgroundColor: '#0f172a',
+                  position: 'relative'
+                }}
+              >
                 <img
                   src={centre.photoUrl}
                   alt={isKandivali
                     ? 'SOS Speciality Orthopedic Clinic exterior and consultation centre in Kandivali West, Mumbai'
                     : 'SOS Orthopedic Outreach Clinic consultation room in Madh, Malad, Mumbai'}
-                  style={{ width: '100%', height: '380px', objectFit: 'cover', objectPosition: centre.imagePosition || 'center center', display: 'block' }}
+                  style={{ width: '100%', height: '410px', objectFit: 'cover', objectPosition: centre.imagePosition || 'center center', display: 'block' }}
                 />
+
+                {/* Bottom Overlay Info Bar */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: '1rem',
+                    right: '1rem',
+                    bottom: '1rem',
+                    backgroundColor: 'rgba(10, 25, 55, 0.86)',
+                    backdropFilter: 'blur(10px)',
+                    WebkitBackdropFilter: 'blur(10px)',
+                    borderRadius: '14px',
+                    padding: '0.85rem 1rem',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.75rem',
+                    color: '#ffffff'
+                  }}
+                >
+                  <div>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#38bdf8' }}>
+                      {isKandivali ? 'Ground Floor Clinic • Wheelchair Friendly' : 'Coastal Outreach Clinic • Prior Booking'}
+                    </div>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#ffffff', marginTop: '0.12rem' }}>
+                      {centre.landmark}
+                    </div>
+                  </div>
+                  <a
+                    href="#location-directions"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.3rem',
+                      padding: '0.45rem 0.8rem',
+                      borderRadius: '999px',
+                      backgroundColor: 'rgba(255, 255, 255, 0.14)',
+                      color: '#ffffff',
+                      fontSize: '0.74rem',
+                      fontWeight: 700,
+                      textDecoration: 'none',
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0
+                    }}
+                  >
+                    <Navigation size={12} /> Directions
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -350,34 +524,61 @@ export const CentreDetail: React.FC = () => {
       </section>
 
       {/* Section 2: About the Centre / Outreach Clinic */}
-      <section style={{ padding: '4rem 0', backgroundColor: '#ffffff' }}>
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#ffffff' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '2.5rem', alignItems: 'start' }} className="centre-detail-about-grid">
+          <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '3rem', alignItems: 'start' }} className="centre-detail-about-grid">
             <div>
-              <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
+              <div className="badge-tag" style={{ marginBottom: '0.85rem' }}>
                 {isKandivali ? 'Centre Overview' : 'Outreach Consultation Model'}
               </div>
-              <h2 className="heading-lg" style={{ color: 'var(--navy-primary)', marginBottom: '1rem' }}>
+              <h2 className="heading-lg" style={{ color: 'var(--navy-primary)', marginBottom: '1.1rem' }}>
                 {isKandivali
                   ? 'Orthopedic Consultation and Treatment at SOS Kandivali West'
                   : 'Orthopedic Consultation at SOS Madh / Malad Outreach Clinic'}
               </h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.75, marginBottom: '1.25rem' }}>
+              <p style={{ color: '#475569', fontSize: '1.02rem', lineHeight: 1.78, marginBottom: '1.2rem' }}>
                 {centre.localOverview}
               </p>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
+              <p style={{ color: '#475569', fontSize: '0.97rem', lineHeight: 1.75, marginBottom: '1.6rem' }}>
                 {isKandivali
                   ? 'Patients visit our Kandivali West orthopedic clinic for chronic knee and hip pain, lumbar disc and sciatica evaluation, sports ligament tears, pediatric bone injuries, and fracture management. Our orthopedic surgeons prioritize evidence-based conservative care before advising surgical intervention.'
                   : 'As a dedicated outreach clinic, the Madh, Malad facility focuses on scheduled outpatient orthopedic consultations, clinical exams, second opinions, and post-operative follow-ups. When comprehensive hospital procedures, advanced imaging workflows, or surgical facilities are required, care is seamlessly coordinated with our primary SOS centre in Kandivali West.'}
               </p>
 
+              {/* Quick Trust Metric Pills */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.85rem', marginBottom: isOutreach ? '1.5rem' : 0 }} className="centre-detail-mini-stats">
+                <div style={{ padding: '0.9rem 1rem', borderRadius: '14px', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0' }}>
+                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-primary)' }}>3 Surgeons</div>
+                  <div style={{ fontSize: '0.76rem', color: '#64748b', fontWeight: 600 }}>Specialist Orthopedic OPD</div>
+                </div>
+                <div style={{ padding: '0.9rem 1rem', borderRadius: '14px', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0' }}>
+                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-primary)' }}>8 AM – 10 PM</div>
+                  <div style={{ fontSize: '0.76rem', color: '#64748b', fontWeight: 600 }}>Mon – Sat &amp; Sun OPD</div>
+                </div>
+                <div style={{ padding: '0.9rem 1rem', borderRadius: '14px', backgroundColor: '#f0f9ff', border: '1px solid #bae6fd' }}>
+                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0369a1' }}>20–30 min</div>
+                  <div style={{ fontSize: '0.76rem', color: '#0369a1', fontWeight: 600 }}>24/7 Home X-Ray Dispatch</div>
+                </div>
+              </div>
+
               {isOutreach && (
-                <div style={{ backgroundColor: '#fffbeb', border: '1px solid #fde68a', borderLeft: '4px solid #d97706', borderRadius: '10px', padding: '1rem 1.25rem', marginBottom: '1rem' }}>
-                  <strong style={{ display: 'block', color: '#92400e', fontSize: '0.9rem', marginBottom: '0.3rem' }}>
+                <div
+                  style={{
+                    backgroundColor: '#fffbeb',
+                    border: '1px solid #fde68a',
+                    borderLeft: '4px solid #d97706',
+                    borderRadius: '14px',
+                    padding: '1.15rem 1.35rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.45rem'
+                  }}
+                >
+                  <strong style={{ color: '#92400e', fontSize: '0.94rem' }}>
                     Outreach Clinic vs. Primary Kandivali Centre
                   </strong>
-                  <p style={{ margin: 0, fontSize: '0.86rem', color: '#78350f', lineHeight: 1.55 }}>
-                    Madh / Malad serves as an outreach consultation unit for local OPD assessments and follow-ups. For full multi-specialty diagnostic suites and primary centre services, visit our{' '}
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: '#78350f', lineHeight: 1.6 }}>
+                    Madh / Malad serves as a neighborhood outreach unit for specialist OPD assessments, X-ray reviews, and post-operative follow-ups. For primary surgical planning and multi-room clinical suites, care connects seamlessly to our{' '}
                     <Link to="/centres/kandivali-west" style={{ color: '#0369a1', fontWeight: 700, textDecoration: 'underline' }}>
                       Kandivali West Orthopedic Centre
                     </Link>.
@@ -386,29 +587,98 @@ export const CentreDetail: React.FC = () => {
               )}
             </div>
 
-            {/* Key Capabilities Card */}
-            <div style={{ backgroundColor: 'var(--bg-subtle)', borderRadius: '20px', padding: '2rem', border: '1px solid var(--border-color)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '1.25rem' }}>
-                <Building2 size={20} color="var(--blue-brand)" />
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-primary)', margin: 0 }}>
-                  {isKandivali ? 'Clinical Services at Kandivali West' : 'Consultation Scope at Madh, Malad'}
-                </h3>
+            {/* Key Capabilities Elevated Card */}
+            <div
+              style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '22px',
+                border: '1px solid rgba(15, 23, 42, 0.08)',
+                boxShadow: '0 16px 40px -12px rgba(10, 31, 68, 0.1)',
+                overflow: 'hidden'
+              }}
+            >
+              <div
+                style={{
+                  background: 'linear-gradient(135deg, #0a1f44 0%, #0f3460 100%)',
+                  padding: '1.35rem 1.75rem',
+                  color: '#ffffff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.75rem'
+                }}
+              >
+                <span style={{ width: '38px', height: '38px', borderRadius: '10px', backgroundColor: 'rgba(56, 189, 248, 0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Building2 size={20} color="#38bdf8" />
+                </span>
+                <div>
+                  <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.07em', color: '#93c5fd', fontWeight: 700 }}>
+                    {isKandivali ? 'Primary Centre Scope' : 'Outreach Care Scope'}
+                  </div>
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+                    {isKandivali ? 'Clinical Services at Kandivali West' : 'Consultation Scope at Madh, Malad'}
+                  </h3>
+                </div>
               </div>
-              <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.5rem 0', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                {centre.features.map((feat, idx) => (
-                  <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.92rem', color: 'var(--navy-primary)', fontWeight: 600 }}>
-                    <CheckCircle2 size={17} color="var(--blue-brand)" style={{ flexShrink: 0 }} />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-              <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <Link to="/services" style={{ color: 'var(--blue-brand)', fontWeight: 700, fontSize: '0.88rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                  Explore All Orthopedic Services <ArrowRight size={14} />
-                </Link>
-                <Link to="/services/x-ray-services-at-home" style={{ color: 'var(--navy-primary)', fontWeight: 700, fontSize: '0.88rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                  24/7 Home Digital X-Ray Dispatch <ArrowRight size={14} />
-                </Link>
+
+              <div style={{ padding: '1.6rem 1.75rem' }}>
+                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.5rem 0', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                  {centre.features.map((feat, idx) => (
+                    <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', fontSize: '0.93rem', color: 'var(--navy-primary)', fontWeight: 600 }}>
+                      <CheckCircle2 size={18} color="var(--blue-brand)" style={{ flexShrink: 0 }} />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', borderTop: '1px solid #f1f5f9', paddingTop: '1.15rem' }}>
+                  <Link
+                    to="/services"
+                    className="centre-quick-link"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '0.72rem 0.95rem',
+                      borderRadius: '12px',
+                      backgroundColor: '#f8fafc',
+                      border: '1px solid #e2e8f0',
+                      color: 'var(--navy-primary)',
+                      fontWeight: 700,
+                      fontSize: '0.86rem',
+                      textDecoration: 'none'
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <HeartPulse size={16} color="var(--blue-brand)" />
+                      Explore All Orthopedic Services
+                    </span>
+                    <ArrowRight size={15} color="var(--blue-brand)" />
+                  </Link>
+
+                  <Link
+                    to="/services/x-ray-services-at-home"
+                    className="centre-quick-link"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '0.72rem 0.95rem',
+                      borderRadius: '12px',
+                      backgroundColor: '#f0f9ff',
+                      border: '1px solid #bae6fd',
+                      color: '#0369a1',
+                      fontWeight: 700,
+                      fontSize: '0.86rem',
+                      textDecoration: 'none'
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <Zap size={16} color="#0284c7" />
+                      24/7 Home Digital X-Ray Dispatch
+                    </span>
+                    <ArrowRight size={15} color="#0284c7" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -416,9 +686,9 @@ export const CentreDetail: React.FC = () => {
       </section>
 
       {/* Section 3: Orthopedic Doctors and Specialists */}
-      <section style={{ padding: '4rem 0', backgroundColor: 'var(--bg-subtle)', borderTop: '1px solid var(--border-color)' }}>
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
         <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginBottom: '2.5rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '2.5rem' }}>
             <div>
               <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
                 Specialist Medical Team
@@ -437,7 +707,10 @@ export const CentreDetail: React.FC = () => {
             </Link>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
+          <div
+            className="centre-detail-doctors-grid"
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '1.5rem' }}
+          >
             {consultingDoctors.map(doctor => (
               <DoctorCard
                 key={doctor.id}
@@ -453,9 +726,9 @@ export const CentreDetail: React.FC = () => {
       </section>
 
       {/* Section 4: Treatments & Orthopedic Services */}
-      <section style={{ padding: '4rem 0', backgroundColor: '#ffffff', borderTop: '1px solid var(--border-color)' }}>
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
         <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 2.75rem auto' }}>
+          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3rem auto' }}>
             <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
               Clinical Pathways &amp; Specialities
             </div>
@@ -469,50 +742,106 @@ export const CentreDetail: React.FC = () => {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
-            {treatmentLinks.map((item, idx) => (
-              <div
-                key={idx}
-                style={{
-                  backgroundColor: '#f8fafc',
-                  border: '1px solid var(--border-color)',
-                  borderRadius: '16px',
-                  padding: '1.75rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between'
-                }}
-              >
-                <div>
-                  <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: 'var(--blue-soft)', color: 'var(--blue-brand)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
-                    <Stethoscope size={20} />
-                  </div>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.6rem' }}>
-                    {item.title}
-                  </h3>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                    {item.desc}
-                  </p>
-                </div>
-                <Link
-                  to={item.path}
-                  style={{ color: 'var(--blue-brand)', fontWeight: 700, fontSize: '0.88rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', textDecoration: 'none' }}
+          <div
+            className={isKandivali ? 'centre-detail-treatments-4' : 'centre-detail-treatments-5'}
+            style={{
+              display: 'grid',
+              gridTemplateColumns: isKandivali ? 'repeat(2, minmax(0, 1fr))' : 'repeat(6, minmax(0, 1fr))',
+              gap: '1.5rem'
+            }}
+          >
+            {treatmentLinks.map((item, idx) => {
+              const spanStyle = !isKandivali
+                ? { gridColumn: idx < 3 ? 'span 2' : 'span 3' }
+                : undefined;
+
+              return (
+                <div
+                  key={idx}
+                  className="centre-card-hover"
+                  style={{
+                    ...spanStyle,
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #e2e8f0',
+                    borderRadius: '18px',
+                    padding: '1.85rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    boxShadow: '0 6px 20px -8px rgba(10, 31, 68, 0.08)',
+                    transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease'
+                  }}
                 >
-                  <span>{item.cta}</span>
-                  <ArrowRight size={14} />
-                </Link>
-              </div>
-            ))}
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.1rem' }}>
+                      <span
+                        style={{
+                          width: '44px',
+                          height: '44px',
+                          borderRadius: '12px',
+                          backgroundColor: '#eff6ff',
+                          color: 'var(--blue-brand)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center'
+                        }}
+                      >
+                        {renderTreatmentIcon(item.icon)}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: '0.68rem',
+                          fontWeight: 800,
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.06em',
+                          padding: '0.25rem 0.65rem',
+                          borderRadius: '999px',
+                          backgroundColor: '#f1f5f9',
+                          color: '#475569'
+                        }}
+                      >
+                        {item.tag}
+                      </span>
+                    </div>
+
+                    <h3 style={{ fontSize: '1.16rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.65rem', lineHeight: 1.3 }}>
+                      {item.title}
+                    </h3>
+                    <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: 1.65, marginBottom: '1.4rem' }}>
+                      {item.desc}
+                    </p>
+                  </div>
+
+                  <Link
+                    to={item.path}
+                    style={{
+                      color: 'var(--blue-brand)',
+                      fontWeight: 700,
+                      fontSize: '0.88rem',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.4rem',
+                      textDecoration: 'none',
+                      paddingTop: '0.9rem',
+                      borderTop: '1px solid #f1f5f9'
+                    }}
+                  >
+                    <span>{item.cta}</span>
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Section 5: Facilities (Kandivali) OR Consultation Timings & Info (Madh/Malad) */}
-      <section style={{ padding: '4rem 0', backgroundColor: 'var(--bg-subtle)', borderTop: '1px solid var(--border-color)' }}>
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
         <div className="container">
           {isKandivali ? (
             <>
-              <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 2.75rem auto' }}>
+              <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3rem auto' }}>
                 <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
                   Verified Clinic Environment
                 </div>
@@ -525,16 +854,50 @@ export const CentreDetail: React.FC = () => {
               </div>
 
               {centre.facilityPhotos && (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', marginBottom: '2.25rem' }}>
+                <div
+                  className="centre-detail-gallery-3"
+                  style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '1.5rem', marginBottom: '2.25rem' }}
+                >
                   {centre.facilityPhotos.map((photo, idx) => (
-                    <div key={idx} style={{ backgroundColor: '#ffffff', borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--border-color)', boxShadow: '0 4px 16px rgba(10, 31, 68, 0.05)' }}>
-                      <img
-                        src={photo.url}
-                        alt={photo.alt}
-                        style={{ width: '100%', height: '220px', objectFit: 'cover', display: 'block' }}
-                        loading="lazy"
-                      />
-                      <div style={{ padding: '0.85rem 1rem', fontWeight: 700, fontSize: '0.86rem', color: 'var(--navy-primary)' }}>
+                    <div
+                      key={idx}
+                      className="centre-card-hover"
+                      style={{
+                        backgroundColor: '#ffffff',
+                        borderRadius: '18px',
+                        overflow: 'hidden',
+                        border: '1px solid #e2e8f0',
+                        boxShadow: '0 8px 24px -8px rgba(10, 31, 68, 0.08)',
+                        transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+                      }}
+                    >
+                      <div style={{ overflow: 'hidden', position: 'relative' }}>
+                        <img
+                          src={photo.url}
+                          alt={photo.alt}
+                          style={{ width: '100%', height: '225px', objectFit: 'cover', display: 'block' }}
+                          loading="lazy"
+                        />
+                        <span
+                          style={{
+                            position: 'absolute',
+                            top: '0.75rem',
+                            left: '0.75rem',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.3rem',
+                            backgroundColor: 'rgba(10, 25, 55, 0.78)',
+                            color: '#ffffff',
+                            padding: '0.24rem 0.6rem',
+                            borderRadius: '999px',
+                            fontSize: '0.68rem',
+                            fontWeight: 700
+                          }}
+                        >
+                          <Camera size={11} /> Clinic Space
+                        </span>
+                      </div>
+                      <div style={{ padding: '0.95rem 1.15rem', fontWeight: 700, fontSize: '0.88rem', color: 'var(--navy-primary)' }}>
                         {photo.label}
                       </div>
                     </div>
@@ -542,23 +905,32 @@ export const CentreDetail: React.FC = () => {
                 </div>
               )}
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem' }}>
+              <div
+                className="centre-detail-facilities-4"
+                style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '1.25rem' }}
+              >
                 {[
-                  { title: 'Ground-Floor Patient Entry', desc: 'Located at Shop No. 3, Ground Floor, Mahavir Majesty for easy entry without climbing stairs.' },
-                  { title: 'Specialist Consultation Suites', desc: 'Dedicated examination rooms equipped for joint, spine, and ligament assessment.' },
-                  { title: 'Fracture & Cast Support', desc: 'Emergency trauma evaluation, splinting, dressing changes, and cast follow-ups.' },
-                  { title: 'Home Diagnostic Coordination', desc: 'Direct dispatch desk for 24/7 Home X-Ray, physiotherapy, and bedside nursing across Mumbai.' }
-                ].map((fac, idx) => (
-                  <div key={idx} style={{ backgroundColor: '#ffffff', borderRadius: '14px', padding: '1.35rem', border: '1px solid var(--border-color)' }}>
-                    <h3 style={{ fontSize: '1.02rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.4rem' }}>{fac.title}</h3>
-                    <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>{fac.desc}</p>
-                  </div>
-                ))}
+                  { title: 'Ground-Floor Patient Entry', desc: 'Located at Shop No. 3, Ground Floor, Mahavir Majesty for easy entry without climbing stairs.', icon: Building2 },
+                  { title: 'Specialist Consultation Suites', desc: 'Dedicated examination rooms equipped for joint, spine, and ligament assessment.', icon: Stethoscope },
+                  { title: 'Fracture & Cast Support', desc: 'Emergency trauma evaluation, splinting, dressing changes, and cast follow-ups.', icon: ShieldCheck },
+                  { title: 'Home Diagnostic Coordination', desc: 'Direct dispatch desk for 24/7 Home X-Ray, physiotherapy, and bedside nursing across Mumbai.', icon: Navigation }
+                ].map((fac, idx) => {
+                  const IconComp = fac.icon;
+                  return (
+                    <div key={idx} style={{ backgroundColor: '#ffffff', borderRadius: '16px', padding: '1.45rem', border: '1px solid #e2e8f0', boxShadow: '0 4px 14px rgba(10, 31, 68, 0.04)' }}>
+                      <span style={{ width: '38px', height: '38px', borderRadius: '10px', backgroundColor: '#eff6ff', color: 'var(--blue-brand)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem' }}>
+                        <IconComp size={18} />
+                      </span>
+                      <h3 style={{ fontSize: '1.02rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.4rem' }}>{fac.title}</h3>
+                      <p style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.58, margin: 0 }}>{fac.desc}</p>
+                    </div>
+                  );
+                })}
               </div>
             </>
           ) : (
             <>
-              <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 2.5rem auto' }}>
+              <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3rem auto' }}>
                 <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
                   Outreach Clinic Schedule &amp; Booking
                 </div>
@@ -570,102 +942,200 @@ export const CentreDetail: React.FC = () => {
                 </p>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem', maxWidth: '1040px', margin: '0 auto' }}>
-                <div style={{ backgroundColor: '#ffffff', borderRadius: '16px', padding: '1.5rem', border: '1px solid var(--border-color)' }}>
-                  <Clock size={22} color="var(--blue-brand)" style={{ marginBottom: '0.75rem' }} />
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.4rem' }}>Consultation Hours</h3>
-                  <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>
-                    {centre.timings}. Same-day appointment slots coordinated via central desk.
+              <div
+                className="centre-detail-doctors-grid"
+                style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '1.5rem', maxWidth: '1080px', margin: '0 auto 1.75rem auto' }}
+              >
+                <div style={{ backgroundColor: '#ffffff', borderRadius: '18px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 6px 20px -8px rgba(10, 31, 68, 0.07)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                    <span style={{ width: '42px', height: '42px', borderRadius: '11px', backgroundColor: '#eff6ff', color: 'var(--blue-brand)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Clock size={20} />
+                    </span>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8' }}>STEP 01</span>
+                  </div>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.45rem' }}>Consultation Hours</h3>
+                  <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>
+                    {centre.timings}. Same-day appointment slots coordinated via our central clinic desk.
                   </p>
                 </div>
 
-                <div style={{ backgroundColor: '#ffffff', borderRadius: '16px', padding: '1.5rem', border: '1px solid var(--border-color)' }}>
-                  <Users size={22} color="var(--blue-brand)" style={{ marginBottom: '0.75rem' }} />
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.4rem' }}>Consulting Surgeons</h3>
-                  <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>
+                <div style={{ backgroundColor: '#ffffff', borderRadius: '18px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 6px 20px -8px rgba(10, 31, 68, 0.07)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                    <span style={{ width: '42px', height: '42px', borderRadius: '11px', backgroundColor: '#f0fdfa', color: '#0f766e', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Users size={20} />
+                    </span>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8' }}>STEP 02</span>
+                  </div>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.45rem' }}>Consulting Surgeons</h3>
+                  <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>
                     Consultations led by Dr. Maulik A. Joshi, Dr. Shobit Nitin Deshmukh, and Dr. Omkar Rashinkar by scheduled booking.
                   </p>
                 </div>
 
-                <div style={{ backgroundColor: '#ffffff', borderRadius: '16px', padding: '1.5rem', border: '1px solid var(--border-color)' }}>
-                  <Calendar size={22} color="var(--blue-brand)" style={{ marginBottom: '0.75rem' }} />
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.4rem' }}>Prior Appointment Recommended</h3>
-                  <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>
-                    Because Madh / Malad operates as a specialist outreach clinic, please call {centre.phone} or book via WhatsApp beforehand.
+                <div style={{ backgroundColor: '#ffffff', borderRadius: '18px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 6px 20px -8px rgba(10, 31, 68, 0.07)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                    <span style={{ width: '42px', height: '42px', borderRadius: '11px', backgroundColor: '#fffbeb', color: '#b45309', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Calendar size={20} />
+                    </span>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8' }}>STEP 03</span>
+                  </div>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.45rem' }}>Prior Appointment Recommended</h3>
+                  <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, marginBottom: '0.85rem' }}>
+                    Because Madh / Malad operates as an outreach OPD unit, confirm your slot before visiting via call or WhatsApp.
                   </p>
+                  <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                    <a href={`tel:${centre.phone}`} style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--blue-brand)', textDecoration: 'none' }}>
+                      Call {centre.phone}
+                    </a>
+                    <span style={{ color: '#cbd5e1' }}>|</span>
+                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#128c7e', textDecoration: 'none' }}>
+                      WhatsApp Booking
+                    </a>
+                  </div>
                 </div>
               </div>
+
+              {centre.facilityPhotos && (
+                <div
+                  className="centre-detail-treatments-4"
+                  style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.5rem', maxWidth: '1080px', margin: '0 auto' }}
+                >
+                  {centre.facilityPhotos.map((photo, idx) => (
+                    <div key={idx} style={{ backgroundColor: '#ffffff', borderRadius: '18px', overflow: 'hidden', border: '1px solid #e2e8f0', boxShadow: '0 6px 20px -8px rgba(10, 31, 68, 0.08)' }}>
+                      <img
+                        src={photo.url}
+                        alt={photo.alt}
+                        style={{ width: '100%', height: '240px', objectFit: 'cover', display: 'block' }}
+                        loading="lazy"
+                      />
+                      <div style={{ padding: '0.9rem 1.15rem', fontWeight: 700, fontSize: '0.88rem', color: 'var(--navy-primary)' }}>
+                        {photo.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </>
           )}
         </div>
       </section>
 
       {/* Section 6: Location & Directions */}
-      <section style={{ padding: '4rem 0', backgroundColor: '#ffffff', borderTop: '1px solid var(--border-color)' }}>
+      <section id="location-directions" style={{ padding: '4.5rem 0', backgroundColor: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2.5rem', alignItems: 'center' }} className="centre-detail-map-grid">
-            <div>
-              <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
-                Verified Location &amp; Directions
-              </div>
-              <h2 className="heading-lg" style={{ color: 'var(--navy-primary)', marginBottom: '1rem' }}>
-                {isKandivali
-                  ? 'Where Is SOS Orthopedic Clinic Located in Kandivali West?'
-                  : 'Where Is SOS Orthopedic Outreach Clinic Located in Madh, Malad?'}
-              </h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem', lineHeight: 1.65, marginBottom: '1.5rem' }}>
-                {centre.directionsInfo}
-              </p>
+          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 2.75rem auto' }}>
+            <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
+              Verified Location &amp; Directions
+            </div>
+            <h2 className="heading-lg" style={{ color: 'var(--navy-primary)', marginBottom: '0.65rem' }}>
+              {isKandivali
+                ? 'Where Is SOS Orthopedic Clinic Located in Kandivali West?'
+                : 'Where Is SOS Orthopedic Outreach Clinic Located in Madh, Malad?'}
+            </h2>
+            <p className="subhead" style={{ margin: '0 auto', fontSize: '1rem' }}>
+              {centre.directionsInfo}
+            </p>
+          </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.75rem' }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
-                  <MapPin size={18} color="var(--blue-brand)" style={{ marginTop: '2px', flexShrink: 0 }} />
+          <div
+            className="centre-detail-map-grid"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr 1.05fr',
+              borderRadius: '22px',
+              overflow: 'hidden',
+              backgroundColor: '#ffffff',
+              border: '1px solid rgba(15, 23, 42, 0.09)',
+              boxShadow: '0 18px 46px -14px rgba(10, 31, 68, 0.12)'
+            }}
+          >
+            {/* Left Details Panel */}
+            <div style={{ padding: '2.25rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.75rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.8rem' }}>
+                  <span style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <MapPin size={18} color="var(--blue-brand)" />
+                  </span>
                   <div>
-                    <strong style={{ display: 'block', fontSize: '0.85rem', color: 'var(--navy-primary)' }}>Full Clinic Address</strong>
-                    <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>{centre.address}</span>
+                    <strong style={{ display: 'block', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b', marginBottom: '0.15rem' }}>
+                      Full Clinic Address
+                    </strong>
+                    <span style={{ fontSize: '0.95rem', color: 'var(--navy-primary)', fontWeight: 700, lineHeight: 1.45 }}>
+                      {centre.address}
+                    </span>
                   </div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
-                  <Navigation size={18} color="var(--blue-brand)" style={{ marginTop: '2px', flexShrink: 0 }} />
+
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.8rem' }}>
+                  <span style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <Navigation size={17} color="var(--blue-brand)" />
+                  </span>
                   <div>
-                    <strong style={{ display: 'block', fontSize: '0.85rem', color: 'var(--navy-primary)' }}>Landmark</strong>
-                    <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>{centre.landmark}</span>
+                    <strong style={{ display: 'block', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b', marginBottom: '0.15rem' }}>
+                      Nearby Landmark
+                    </strong>
+                    <span style={{ fontSize: '0.92rem', color: '#475569', fontWeight: 600 }}>{centre.landmark}</span>
                   </div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
-                  <Clock size={18} color="var(--blue-brand)" style={{ marginTop: '2px', flexShrink: 0 }} />
+
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.8rem' }}>
+                  <span style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: '#f0fdfa', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <Clock size={17} color="#0f766e" />
+                  </span>
                   <div>
-                    <strong style={{ display: 'block', fontSize: '0.85rem', color: 'var(--navy-primary)' }}>Consultation Timings</strong>
-                    <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>{centre.timings}</span>
+                    <strong style={{ display: 'block', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b', marginBottom: '0.15rem' }}>
+                      Consultation Timings
+                    </strong>
+                    <span style={{ fontSize: '0.92rem', color: '#475569', fontWeight: 600 }}>{centre.timings}</span>
                   </div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
-                  <Phone size={18} color="var(--blue-brand)" style={{ marginTop: '2px', flexShrink: 0 }} />
+
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.8rem' }}>
+                  <span style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <Phone size={17} color="var(--blue-brand)" />
+                  </span>
                   <div>
-                    <strong style={{ display: 'block', fontSize: '0.85rem', color: 'var(--navy-primary)' }}>Helpline &amp; Appointments</strong>
-                    <a href={`tel:${centre.phone}`} style={{ fontSize: '0.95rem', color: 'var(--blue-brand)', fontWeight: 800, textDecoration: 'none' }}>{centre.phone}</a>
+                    <strong style={{ display: 'block', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b', marginBottom: '0.15rem' }}>
+                      Helpline &amp; Appointments
+                    </strong>
+                    <a href={`tel:${centre.phone}`} style={{ fontSize: '1.02rem', color: 'var(--blue-brand)', fontWeight: 800, textDecoration: 'none' }}>
+                      {centre.phone}
+                    </a>
                   </div>
                 </div>
               </div>
 
-              <a
-                href={googleMapsDirectionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary btn-md"
-                style={{ gap: '0.45rem', display: 'inline-flex' }}
-              >
-                <span>Open in Google Maps</span>
-                <ExternalLink size={15} />
-              </a>
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', paddingTop: '1rem', borderTop: '1px solid #f1f5f9' }}>
+                <a
+                  href={googleMapsDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-md"
+                  style={{ gap: '0.45rem', display: 'inline-flex', padding: '0.8rem 1.4rem' }}
+                >
+                  <span>Open in Google Maps</span>
+                  <ExternalLink size={15} />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyAddress}
+                  className="btn btn-secondary btn-md"
+                  style={{ gap: '0.45rem', display: 'inline-flex', padding: '0.8rem 1.2rem' }}
+                >
+                  {copiedAddress ? <Check size={15} color="#15803d" /> : <Copy size={15} />}
+                  <span>{copiedAddress ? 'Address Copied' : 'Copy Address'}</span>
+                </button>
+              </div>
             </div>
 
-            <div style={{ borderRadius: '20px', overflow: 'hidden', border: '1px solid var(--border-color)', boxShadow: '0 10px 30px rgba(10, 31, 68, 0.08)', height: '380px' }}>
+            {/* Right Interactive Map Embed */}
+            <div style={{ minHeight: '420px', backgroundColor: '#e2e8f0' }}>
               <iframe
                 src={centre.mapEmbedUrl}
                 width="100%"
                 height="100%"
-                style={{ border: 0 }}
+                style={{ border: 0, display: 'block', minHeight: '420px' }}
                 allowFullScreen={false}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -677,7 +1147,7 @@ export const CentreDetail: React.FC = () => {
       </section>
 
       {/* Section 7: FAQs */}
-      <section style={{ padding: '4rem 0', backgroundColor: 'var(--bg-subtle)', borderTop: '1px solid var(--border-color)' }}>
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
         <div className="container" style={{ maxWidth: '860px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
@@ -699,9 +1169,11 @@ export const CentreDetail: React.FC = () => {
                   key={idx}
                   style={{
                     backgroundColor: '#ffffff',
-                    border: '1px solid var(--border-color)',
-                    borderRadius: '14px',
-                    overflow: 'hidden'
+                    border: isOpen ? '1px solid rgba(2, 132, 199, 0.35)' : '1px solid #e2e8f0',
+                    borderRadius: '16px',
+                    overflow: 'hidden',
+                    boxShadow: isOpen ? '0 8px 22px -8px rgba(2, 132, 199, 0.14)' : 'none',
+                    transition: 'border-color 0.18s ease, box-shadow 0.18s ease'
                   }}
                 >
                   <button
@@ -710,12 +1182,12 @@ export const CentreDetail: React.FC = () => {
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                     style={{
                       width: '100%',
-                      padding: '1.2rem 1.4rem',
+                      padding: '1.25rem 1.45rem',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       gap: '1rem',
-                      background: isOpen ? '#f8fafc' : '#ffffff',
+                      background: isOpen ? '#f0f9ff' : '#ffffff',
                       border: 'none',
                       cursor: 'pointer',
                       textAlign: 'left',
@@ -723,10 +1195,24 @@ export const CentreDetail: React.FC = () => {
                     }}
                   >
                     <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--navy-primary)' }}>{faq.question}</span>
-                    {isOpen ? <ChevronUp size={18} color="var(--blue-brand)" /> : <ChevronDown size={18} color="var(--text-secondary)" />}
+                    <span
+                      style={{
+                        width: '30px',
+                        height: '30px',
+                        borderRadius: '50%',
+                        backgroundColor: isOpen ? 'var(--blue-brand)' : '#f1f5f9',
+                        color: isOpen ? '#ffffff' : '#475569',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0
+                      }}
+                    >
+                      {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                    </span>
                   </button>
                   {isOpen && (
-                    <div style={{ padding: '0 1.4rem 1.25rem 1.4rem', backgroundColor: '#f8fafc', fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
+                    <div style={{ padding: '0.9rem 1.45rem 1.3rem 1.45rem', backgroundColor: '#ffffff', fontSize: '0.93rem', color: '#475569', lineHeight: 1.68, borderTop: '1px solid #e0f2fe' }}>
                       {faq.answer}
                     </div>
                   )}
@@ -738,7 +1224,13 @@ export const CentreDetail: React.FC = () => {
       </section>
 
       {/* Section 8: Final CTA */}
-      <section style={{ padding: '4rem 0', background: 'linear-gradient(135deg, #07152e 0%, #0a2550 100%)', color: '#ffffff' }}>
+      <section
+        style={{
+          padding: '4.5rem 0',
+          background: 'radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 45%), linear-gradient(135deg, #07152e 0%, #0a2550 100%)',
+          color: '#ffffff'
+        }}
+      >
         <div className="container" style={{ maxWidth: '920px', margin: '0 auto', textAlign: 'center' }}>
           <div className="badge-tag" style={{ marginBottom: '1rem', backgroundColor: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.3)' }}>
             <Activity size={13} style={{ marginRight: '4px' }} /> Priority Appointments
@@ -748,17 +1240,17 @@ export const CentreDetail: React.FC = () => {
               ? 'Book an Orthopedic Consultation at SOS Kandivali West'
               : 'Book Your Orthopedic Consultation in Madh, Malad'}
           </h2>
-          <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.65, maxWidth: '680px', margin: '0 auto 1.25rem auto' }}>
+          <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.68, maxWidth: '700px', margin: '0 auto 1.75rem auto' }}>
             {centre.address} &bull; {centre.timings}
           </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.75rem' }}>
             <button
               onClick={() => {
                 setSelectedDoctor('');
                 setIsModalOpen(true);
               }}
               className="btn btn-primary btn-lg"
-              style={{ gap: '0.5rem' }}
+              style={{ gap: '0.5rem', backgroundColor: '#0284c7', borderColor: '#0284c7' }}
             >
               <Calendar size={18} /> Book Appointment
             </button>
@@ -770,15 +1262,39 @@ export const CentreDetail: React.FC = () => {
               <Phone size={18} /> Call {centre.phone}
             </a>
             <a
-              href={`https://wa.me/${centre.whatsapp}?text=${encodeURIComponent(`Hello SOS ${centre.name}, I would like to book an orthopedic consultation.`)}`}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp btn-lg"
-              style={{ gap: '0.5rem' }}
+              style={{ gap: '0.5rem', backgroundColor: '#128c7e', color: '#ffffff', borderColor: '#128c7e' }}
             >
               <FaWhatsapp size={18} /> Chat on WhatsApp
             </a>
           </div>
+
+          <Link
+            to={isKandivali ? '/centres/madh-malad' : '/centres/kandivali-west'}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              padding: '0.5rem 1.1rem',
+              borderRadius: '999px',
+              backgroundColor: 'rgba(255, 255, 255, 0.08)',
+              border: '1px solid rgba(255, 255, 255, 0.16)',
+              color: '#e2e8f0',
+              fontSize: '0.84rem',
+              fontWeight: 600,
+              textDecoration: 'none'
+            }}
+          >
+            <span>
+              {isKandivali
+                ? 'Closer to Malad? Visit SOS Madh / Malad Outreach Clinic'
+                : 'Looking for full diagnostic & surgical suites? Visit SOS Kandivali West Centre'}
+            </span>
+            <ArrowRight size={14} color="#38bdf8" />
+          </Link>
         </div>
       </section>
 
@@ -790,12 +1306,45 @@ export const CentreDetail: React.FC = () => {
       />
 
       <style>{`
+        .centre-card-hover:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 18px 36px -12px rgba(10, 31, 68, 0.14) !important;
+          border-color: rgba(2, 132, 199, 0.25) !important;
+        }
+        .centre-quick-link:hover {
+          filter: brightness(0.98);
+        }
+        @media (max-width: 1024px) {
+          .centre-detail-doctors-grid,
+          .centre-detail-gallery-3 {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          }
+          .centre-detail-facilities-4 {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          }
+          .centre-detail-treatments-5 {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          }
+          .centre-detail-treatments-5 > div {
+            grid-column: span 1 !important;
+          }
+        }
         @media (max-width: 900px) {
           .centre-detail-hero-grid,
           .centre-detail-about-grid,
           .centre-detail-map-grid {
             grid-template-columns: 1fr !important;
-            gap: 1.75rem !important;
+            gap: 2rem !important;
+          }
+        }
+        @media (max-width: 640px) {
+          .centre-detail-doctors-grid,
+          .centre-detail-gallery-3,
+          .centre-detail-facilities-4,
+          .centre-detail-treatments-4,
+          .centre-detail-treatments-5,
+          .centre-detail-mini-stats {
+            grid-template-columns: 1fr !important;
           }
         }
       `}</style>
