@@ -246,7 +246,7 @@ export const CentreCard: React.FC<CentreCardProps> = ({ centre }) => {
               <ArrowRight size={13} />
             </Link>
           )}
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '0.45rem' }}>
+          <div className="centre-card-action-row" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '0.45rem' }}>
             <a
               href={`tel:${centre.phone}`}
               className="btn btn-primary btn-sm"
@@ -288,7 +288,12 @@ export const CentreCard: React.FC<CentreCardProps> = ({ centre }) => {
             padding: 1.15rem 1rem !important;
           }
           .centre-media-box {
-            height: 165px !important;
+            height: 180px !important;
+          }
+        }
+        @media (max-width: 360px) {
+          .centre-card-action-row {
+            grid-template-columns: 1fr !important;
           }
         }
       `}</style>

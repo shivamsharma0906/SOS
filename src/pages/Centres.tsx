@@ -121,11 +121,11 @@ export const Centres: React.FC = () => {
       </section>
 
       {/* ── 2. Filter & Centres Grid ── */}
-      <section style={{ padding: '3.5rem 0', backgroundColor: '#ffffff' }}>
+      <section className="centres-main-section" style={{ padding: '3.5rem 0', backgroundColor: '#ffffff' }}>
         <div className="container">
 
           {/* Location Filter Pills */}
-          <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '2.5rem' }}>
+          <div className="centres-filter-strip" style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '2.5rem' }}>
             <button
               onClick={() => setFilterArea('all')}
               style={{
@@ -182,7 +182,7 @@ export const Centres: React.FC = () => {
           </div>
 
           {/* Dedicated Location Landing Pages Directory */}
-          <div style={{ marginTop: '2.5rem', backgroundColor: '#f8fafc', borderRadius: '16px', padding: '1.5rem 1.75rem', border: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+          <div className="centres-cta-banner" style={{ marginTop: '2.5rem', backgroundColor: '#f8fafc', borderRadius: '16px', padding: '1.5rem 1.75rem', border: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
               <strong style={{ display: 'block', fontSize: '1rem', color: 'var(--navy-primary)', marginBottom: '0.2rem' }}>
                 Dedicated Location Pages &amp; Clinic Directions
@@ -191,7 +191,7 @@ export const Centres: React.FC = () => {
                 View specialist doctor availability, treatments, verified addresses, and Google Maps directions for our operational clinics:
               </span>
             </div>
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div className="centres-cta-buttons" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <Link to="/centres/kandivali-west" className="btn btn-primary btn-sm">
                 Kandivali West Centre &rarr;
               </Link>
@@ -204,7 +204,7 @@ export const Centres: React.FC = () => {
       </section>
 
       {/* ── 3. Centre Facility Standards & Infrastructure ── */}
-      <section style={{ padding: '4.5rem 0', backgroundColor: 'var(--bg-subtle)', borderTop: '1px solid var(--border-color)' }}>
+      <section className="centres-standards-section" style={{ padding: '4.5rem 0', backgroundColor: 'var(--bg-subtle)', borderTop: '1px solid var(--border-color)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3.5rem auto' }}>
             <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
@@ -293,8 +293,21 @@ export const Centres: React.FC = () => {
           }
         }
         @media (max-width: 768px) {
+          .centres-main-section,
+          .centres-standards-section {
+            padding: 2.5rem 0 !important;
+          }
+          .centres-filter-strip {
+            gap: 0.45rem !important;
+            margin-bottom: 1.75rem !important;
+          }
+          .centres-filter-strip button {
+            padding: 0.48rem 0.9rem !important;
+            font-size: 0.78rem !important;
+          }
           .centres-cta-banner {
-            padding: 1.75rem 1.25rem !important;
+            margin-top: 1.75rem !important;
+            padding: 1.35rem 1.15rem !important;
             border-radius: 16px !important;
           }
           .centres-cta-buttons {

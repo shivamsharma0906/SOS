@@ -30,6 +30,7 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [openDropdownPath, setOpenDropdownPath] = useState<string | null>(null);
+  const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
 
   const navbarRef = useRef<HTMLDivElement>(null);
   const lastScrollY = useRef(0);
@@ -759,7 +760,15 @@ export const Navbar: React.FC = () => {
 
             {/* Mobile Menu Toggle Button */}
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              onClick={() => {
+                const nextOpen = !mobileMenuOpen;
+                setMobileMenuOpen(nextOpen);
+                if (nextOpen) {
+                  if (location.pathname.startsWith('/services')) setOpenMobileSection('/services');
+                  else if (location.pathname.startsWith('/centres')) setOpenMobileSection('/centres');
+                  else setOpenMobileSection(null);
+                }
+              }}
               aria-label="Toggle Mobile Menu"
               style={{
                 display: 'none',
@@ -799,11 +808,12 @@ export const Navbar: React.FC = () => {
             backgroundColor: '#ffffff',
             display: 'flex',
             flexDirection: 'column',
-            padding: '1.5rem',
-            overflowY: 'auto'
+            padding: '1.15rem 1.25rem 1.5rem',
+            overflowY: 'auto',
+            WebkitOverflowScrolling: 'touch'
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.35rem', paddingBottom: '0.85rem', borderBottom: '1px solid #f1f5f9' }}>
             <Link 
               to="/" 
               onClick={() => {
@@ -816,65 +826,234 @@ export const Navbar: React.FC = () => {
             <button 
               onClick={() => setMobileMenuOpen(false)} 
               aria-label="Close menu"
-              style={{ background: 'none', border: 'none', padding: '0.5rem', color: 'var(--navy-primary)' }}
+              style={{
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
+                borderRadius: '10px',
+                padding: '0.45rem',
+                color: 'var(--navy-primary)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer'
+              }}
             >
-              <X size={28} />
+              <X size={22} />
             </button>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '2rem' }}>
-            {navLinks.map((link) => (
-              <React.Fragment key={link.path}>
-                <Link
-                  to={link.path}
-                  onClick={() => setMobileMenuOpen(false)}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginBottom: '1.5rem' }}>
+            {navLinks.map((link) => {
+              const isParentActive = location.pathname === link.path || (link.subLinks && link.subLinks.some(s => location.pathname === s.path));
+              const isExpanded = openMobileSection === link.path;
+              const isServicesGroup = link.path === '/services';
+
+              if (!link.subLinks) {
+                return (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={{
+                      fontSize: '1rem',
+                      fontWeight: 700,
+                      color: isParentActive ? 'var(--blue-brand)' : 'var(--navy-primary)',
+                      padding: '0.78rem 0.9rem',
+                      borderRadius: '12px',
+                      backgroundColor: isParentActive ? '#f0f9ff' : '#f8fafc',
+                      border: isParentActive ? '1px solid rgba(2, 132, 199, 0.2)' : '1px solid #f1f5f9',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      textDecoration: 'none'
+                    }}
+                  >
+                    <span>{link.name}</span>
+                    {isParentActive && <span style={{ color: 'var(--blue-brand)', fontSize: '0.75rem' }}>●</span>}
+                  </Link>
+                );
+              }
+
+              return (
+                <div
+                  key={link.path}
                   style={{
-                    fontSize: '1.05rem',
-                    fontWeight: 700,
-                    color: location.pathname === link.path ? 'var(--navy-primary)' : 'var(--text-secondary)',
-                    paddingBottom: '0.4rem',
-                    borderBottom: '1px solid var(--border-color)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between'
+                    borderRadius: '14px',
+                    border: isExpanded ? '1px solid rgba(2, 132, 199, 0.25)' : '1px solid #e2e8f0',
+                    backgroundColor: isExpanded ? '#ffffff' : '#f8fafc',
+                    overflow: 'hidden'
                   }}
                 >
-                  <span>{link.name}</span>
-                  {location.pathname === link.path && <span style={{ color: 'var(--blue-brand)', fontSize: '0.8rem' }}>●</span>}
-                </Link>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '0.5rem 0.65rem 0.5rem 0.9rem'
+                    }}
+                  >
+                    <Link
+                      to={link.path}
+                      onClick={() => setMobileMenuOpen(false)}
+                      style={{
+                        flex: 1,
+                        fontSize: '1rem',
+                        fontWeight: 700,
+                        color: isParentActive ? 'var(--blue-brand)' : 'var(--navy-primary)',
+                        textDecoration: 'none',
+                        padding: '0.3rem 0'
+                      }}
+                    >
+                      {link.name}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      aria-label={`Toggle ${link.name} submenu`}
+                      onClick={() => setOpenMobileSection(isExpanded ? null : link.path)}
+                      style={{
+                        width: '36px',
+                        height: '36px',
+                        borderRadius: '9px',
+                        border: '1px solid #e2e8f0',
+                        backgroundColor: isExpanded ? 'var(--blue-soft)' : '#ffffff',
+                        color: isExpanded ? 'var(--blue-brand)' : 'var(--navy-primary)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <ChevronDown size={17} style={{ transition: 'transform 0.2s ease', transform: isExpanded ? 'rotate(180deg)' : 'rotate(0)' }} />
+                    </button>
+                  </div>
 
-                {link.subLinks && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', paddingLeft: '0.85rem', marginBottom: '0.5rem' }}>
-                    {link.subLinks.map(sub => (
+                  {isExpanded && (
+                    <div style={{ padding: '0.35rem 0.75rem 0.85rem', borderTop: '1px solid #f1f5f9', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                      {isServicesGroup ? (
+                        (['clinical', 'home'] as const).map(groupKey => (
+                          <div key={groupKey} style={{ display: 'flex', flexDirection: 'column', gap: '0.32rem', marginTop: '0.25rem' }}>
+                            <div style={{ fontSize: '0.66rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#64748b', padding: '0.25rem 0.25rem 0.1rem' }}>
+                              {groupKey === 'clinical' ? 'Surgical & Clinical Units' : 'Diagnostics & Home Care'}
+                            </div>
+                            {link.subLinks!.filter(s => s.group === groupKey).map(sub => {
+                              const activeSub = location.pathname === sub.path;
+                              return (
+                                <Link
+                                  key={sub.path}
+                                  to={sub.path}
+                                  onClick={() => setMobileMenuOpen(false)}
+                                  style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '0.65rem',
+                                    padding: '0.5rem 0.6rem',
+                                    borderRadius: '10px',
+                                    backgroundColor: activeSub ? '#f0f9ff' : '#f8fafc',
+                                    border: activeSub ? '1px solid rgba(2, 132, 199, 0.22)' : '1px solid #f1f5f9',
+                                    textDecoration: 'none'
+                                  }}
+                                >
+                                  <span style={{ width: '30px', height: '30px', borderRadius: '8px', backgroundColor: activeSub ? 'var(--blue-brand)' : '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                    {renderDropdownIcon(sub.icon, activeSub)}
+                                  </span>
+                                  <div style={{ flex: 1, minWidth: 0 }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                                      <span style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--navy-primary)' }}>{sub.name}</span>
+                                      {sub.badge && (
+                                        <span style={{ fontSize: '0.6rem', fontWeight: 800, padding: '0.08rem 0.38rem', borderRadius: '999px', backgroundColor: '#dcfce7', color: '#15803d' }}>
+                                          {sub.badge}
+                                        </span>
+                                      )}
+                                    </div>
+                                    <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{sub.desc}</div>
+                                  </div>
+                                  <ArrowRight size={14} color="#94a3b8" style={{ flexShrink: 0 }} />
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        ))
+                      ) : (
+                        <>
+                          {link.subLinks.filter(s => s.group === 'clinic').map(sub => {
+                            const activeSub = location.pathname === sub.path;
+                            const isOutreach = sub.badge === 'Outreach';
+                            return (
+                              <Link
+                                key={sub.path}
+                                to={sub.path}
+                                onClick={() => setMobileMenuOpen(false)}
+                                style={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  gap: '0.68rem',
+                                  padding: '0.58rem 0.65rem',
+                                  borderRadius: '11px',
+                                  backgroundColor: activeSub ? '#f0f9ff' : '#f8fafc',
+                                  border: activeSub ? '1px solid rgba(2, 132, 199, 0.22)' : '1px solid #f1f5f9',
+                                  textDecoration: 'none',
+                                  marginTop: '0.2rem'
+                                }}
+                              >
+                                <span style={{ width: '34px', height: '34px', borderRadius: '9px', backgroundColor: activeSub ? 'var(--blue-brand)' : isOutreach ? '#f0fdfa' : '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                  {renderDropdownIcon(sub.icon, activeSub)}
+                                </span>
+                                <div style={{ flex: 1, minWidth: 0 }}>
+                                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                                    <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--navy-primary)' }}>{sub.name}</span>
+                                    {sub.badge && (
+                                      <span style={{ fontSize: '0.62rem', fontWeight: 800, padding: '0.1rem 0.42rem', borderRadius: '999px', backgroundColor: isOutreach ? '#ccfbf1' : '#e0f2fe', color: isOutreach ? '#0f766e' : '#0369a1' }}>
+                                        {sub.badge}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.08rem' }}>{sub.desc}</div>
+                                </div>
+                                <ArrowRight size={14} color="#94a3b8" style={{ flexShrink: 0 }} />
+                              </Link>
+                            );
+                          })}
+                          <div style={{ marginTop: '0.25rem', padding: '0.5rem 0.65rem', borderRadius: '9px', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.4rem', flexWrap: 'wrap' }}>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.76rem', fontWeight: 700, color: 'var(--navy-primary)' }}>
+                              <Navigation size={13} color="var(--blue-brand)" /> Borivali &amp; Goregaon
+                            </span>
+                            <span style={{ fontSize: '0.66rem', fontWeight: 700, color: '#0369a1', backgroundColor: '#e0f2fe', padding: '0.14rem 0.45rem', borderRadius: '999px' }}>
+                              24/7 Home X-Ray &amp; Physio
+                            </span>
+                          </div>
+                        </>
+                      )}
+
                       <Link
-                        key={sub.path}
-                        to={sub.path}
+                        to={link.path}
                         onClick={() => setMobileMenuOpen(false)}
                         style={{
-                          fontSize: '0.9rem',
-                          fontWeight: location.pathname === sub.path ? 700 : 500,
-                          color: location.pathname === sub.path ? 'var(--blue-brand)' : 'var(--text-secondary)',
-                          padding: '0.45rem 0.75rem',
-                          borderRadius: '8px',
-                          backgroundColor: location.pathname === sub.path ? 'var(--blue-soft)' : '#f8fafc',
-                          border: '1px solid rgba(10, 31, 68, 0.05)',
+                          marginTop: '0.25rem',
+                          padding: '0.58rem 0.75rem',
+                          borderRadius: '10px',
+                          backgroundColor: '#eff6ff',
+                          color: 'var(--blue-brand)',
+                          fontSize: '0.82rem',
+                          fontWeight: 800,
+                          textDecoration: 'none',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between'
                         }}
                       >
-                        <span>{sub.name}</span>
-                        <span style={{ fontSize: '0.78rem', color: 'var(--blue-brand)' }}>&rarr;</span>
+                        <span>{isServicesGroup ? 'View All 8 Services' : 'All Mumbai Centres & Coverage'}</span>
+                        <ArrowRight size={14} />
                       </Link>
-                    ))}
-                  </div>
-                )}
-              </React.Fragment>
-            ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
           {/* Clean Pair of Actions for Mobile Drawer */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: 'auto' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9' }}>
             <button 
               onClick={() => { setMobileMenuOpen(false); setIsModalOpen(true); }}
               className="btn btn-primary btn-md"

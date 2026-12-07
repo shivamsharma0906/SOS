@@ -302,6 +302,7 @@ export const CentreDetail: React.FC = () => {
 
       {/* Section 1: Hero Section */}
       <section
+        className="cd-hero-section"
         style={{
           position: 'relative',
           background: 'radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 45%), linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%)',
@@ -417,7 +418,7 @@ export const CentreDetail: React.FC = () => {
               </div>
 
               {/* Action Buttons */}
-              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+              <div className="cd-hero-actions" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
                 <button
                   onClick={() => {
                     setSelectedDoctor('');
@@ -462,6 +463,7 @@ export const CentreDetail: React.FC = () => {
                 }}
               >
                 <img
+                  className="cd-hero-img"
                   src={centre.photoUrl}
                   alt={isKandivali
                     ? 'SOS Speciality Orthopedic Clinic exterior and consultation centre in Kandivali West, Mumbai'
@@ -471,6 +473,7 @@ export const CentreDetail: React.FC = () => {
 
                 {/* Bottom Overlay Info Bar */}
                 <div
+                  className="cd-hero-overlay"
                   style={{
                     position: 'absolute',
                     left: '1rem',
@@ -524,7 +527,7 @@ export const CentreDetail: React.FC = () => {
       </section>
 
       {/* Section 2: About the Centre / Outreach Clinic */}
-      <section style={{ padding: '4.5rem 0', backgroundColor: '#ffffff' }}>
+      <section className="cd-section" style={{ padding: '4.5rem 0', backgroundColor: '#ffffff' }}>
         <div className="container">
           <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '3rem', alignItems: 'start' }} className="centre-detail-about-grid">
             <div>
@@ -598,6 +601,7 @@ export const CentreDetail: React.FC = () => {
               }}
             >
               <div
+                className="cd-cap-header"
                 style={{
                   background: 'linear-gradient(135deg, #0a1f44 0%, #0f3460 100%)',
                   padding: '1.35rem 1.75rem',
@@ -620,7 +624,7 @@ export const CentreDetail: React.FC = () => {
                 </div>
               </div>
 
-              <div style={{ padding: '1.6rem 1.75rem' }}>
+              <div className="cd-cap-body" style={{ padding: '1.6rem 1.75rem' }}>
                 <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.5rem 0', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                   {centre.features.map((feat, idx) => (
                     <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', fontSize: '0.93rem', color: 'var(--navy-primary)', fontWeight: 600 }}>
@@ -686,9 +690,9 @@ export const CentreDetail: React.FC = () => {
       </section>
 
       {/* Section 3: Orthopedic Doctors and Specialists */}
-      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
+      <section className="cd-section" style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
         <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '2.5rem' }}>
+          <div className="cd-doctors-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '2.5rem' }}>
             <div>
               <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
                 Specialist Medical Team
@@ -726,7 +730,7 @@ export const CentreDetail: React.FC = () => {
       </section>
 
       {/* Section 4: Treatments & Orthopedic Services */}
-      <section style={{ padding: '4.5rem 0', backgroundColor: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
+      <section className="cd-section" style={{ padding: '4.5rem 0', backgroundColor: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3rem auto' }}>
             <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
@@ -758,7 +762,7 @@ export const CentreDetail: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="centre-card-hover"
+                  className="centre-card-hover cd-treatment-card"
                   style={{
                     ...spanStyle,
                     backgroundColor: '#ffffff',
@@ -837,7 +841,7 @@ export const CentreDetail: React.FC = () => {
       </section>
 
       {/* Section 5: Facilities (Kandivali) OR Consultation Timings & Info (Madh/Malad) */}
-      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
+      <section className="cd-section" style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
         <div className="container">
           {isKandivali ? (
             <>
@@ -1021,7 +1025,7 @@ export const CentreDetail: React.FC = () => {
       </section>
 
       {/* Section 6: Location & Directions */}
-      <section id="location-directions" style={{ padding: '4.5rem 0', backgroundColor: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
+      <section id="location-directions" className="cd-section" style={{ padding: '4.5rem 0', backgroundColor: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 2.75rem auto' }}>
             <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
@@ -1050,7 +1054,7 @@ export const CentreDetail: React.FC = () => {
             }}
           >
             {/* Left Details Panel */}
-            <div style={{ padding: '2.25rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.75rem' }}>
+            <div className="cd-map-info" style={{ padding: '2.25rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.75rem' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.8rem' }}>
                   <span style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -1105,7 +1109,7 @@ export const CentreDetail: React.FC = () => {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', paddingTop: '1rem', borderTop: '1px solid #f1f5f9' }}>
+              <div className="cd-map-actions" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', paddingTop: '1rem', borderTop: '1px solid #f1f5f9' }}>
                 <a
                   href={googleMapsDirectionsUrl}
                   target="_blank"
@@ -1130,8 +1134,9 @@ export const CentreDetail: React.FC = () => {
             </div>
 
             {/* Right Interactive Map Embed */}
-            <div style={{ minHeight: '420px', backgroundColor: '#e2e8f0' }}>
+            <div className="cd-map-frame-wrap" style={{ minHeight: '420px', backgroundColor: '#e2e8f0' }}>
               <iframe
+                className="cd-map-iframe"
                 src={centre.mapEmbedUrl}
                 width="100%"
                 height="100%"
@@ -1147,7 +1152,7 @@ export const CentreDetail: React.FC = () => {
       </section>
 
       {/* Section 7: FAQs */}
-      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
+      <section className="cd-section" style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
         <div className="container" style={{ maxWidth: '860px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
@@ -1180,6 +1185,7 @@ export const CentreDetail: React.FC = () => {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    className="cd-faq-btn"
                     style={{
                       width: '100%',
                       padding: '1.25rem 1.45rem',
@@ -1212,7 +1218,7 @@ export const CentreDetail: React.FC = () => {
                     </span>
                   </button>
                   {isOpen && (
-                    <div style={{ padding: '0.9rem 1.45rem 1.3rem 1.45rem', backgroundColor: '#ffffff', fontSize: '0.93rem', color: '#475569', lineHeight: 1.68, borderTop: '1px solid #e0f2fe' }}>
+                    <div className="cd-faq-answer" style={{ padding: '0.9rem 1.45rem 1.3rem 1.45rem', backgroundColor: '#ffffff', fontSize: '0.93rem', color: '#475569', lineHeight: 1.68, borderTop: '1px solid #e0f2fe' }}>
                       {faq.answer}
                     </div>
                   )}
@@ -1225,6 +1231,7 @@ export const CentreDetail: React.FC = () => {
 
       {/* Section 8: Final CTA */}
       <section
+        className="cd-section"
         style={{
           padding: '4.5rem 0',
           background: 'radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 45%), linear-gradient(135deg, #07152e 0%, #0a2550 100%)',
@@ -1243,7 +1250,7 @@ export const CentreDetail: React.FC = () => {
           <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.68, maxWidth: '700px', margin: '0 auto 1.75rem auto' }}>
             {centre.address} &bull; {centre.timings}
           </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.75rem' }}>
+          <div className="cd-final-cta-btns" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.75rem' }}>
             <button
               onClick={() => {
                 setSelectedDoctor('');
@@ -1274,6 +1281,7 @@ export const CentreDetail: React.FC = () => {
 
           <Link
             to={isKandivali ? '/centres/madh-malad' : '/centres/kandivali-west'}
+            className="cd-switch-pill"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -1337,14 +1345,109 @@ export const CentreDetail: React.FC = () => {
             gap: 2rem !important;
           }
         }
+        @media (max-width: 768px) {
+          .cd-hero-section {
+            padding: 2rem 0 2.5rem 0 !important;
+          }
+          .cd-section {
+            padding: 2.75rem 0 !important;
+          }
+          .cd-hero-img {
+            height: 265px !important;
+          }
+          .cd-hero-overlay {
+            left: 0.65rem !important;
+            right: 0.65rem !important;
+            bottom: 0.65rem !important;
+            padding: 0.65rem 0.8rem !important;
+            flex-wrap: wrap !important;
+          }
+          .cd-map-frame-wrap,
+          .cd-map-iframe {
+            min-height: 280px !important;
+            height: 280px !important;
+          }
+        }
         @media (max-width: 640px) {
           .centre-detail-doctors-grid,
           .centre-detail-gallery-3,
           .centre-detail-facilities-4,
           .centre-detail-treatments-4,
-          .centre-detail-treatments-5,
-          .centre-detail-mini-stats {
+          .centre-detail-treatments-5 {
             grid-template-columns: 1fr !important;
+          }
+          .centre-detail-mini-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.65rem !important;
+          }
+          .centre-detail-mini-stats > div:last-child {
+            grid-column: span 2 !important;
+          }
+          .cd-doctors-header a {
+            width: 100% !important;
+            justify-content: center !important;
+          }
+          .cd-cap-header {
+            padding: 1.1rem 1.25rem !important;
+          }
+          .cd-cap-body {
+            padding: 1.25rem !important;
+          }
+          .cd-treatment-card {
+            padding: 1.35rem !important;
+          }
+          .cd-map-info {
+            padding: 1.35rem !important;
+            gap: 1.25rem !important;
+          }
+          .cd-faq-btn {
+            padding: 1rem 1.1rem !important;
+          }
+          .cd-faq-btn span:first-child {
+            font-size: 0.94rem !important;
+          }
+          .cd-faq-answer {
+            padding: 0.75rem 1.1rem 1.1rem !important;
+            font-size: 0.88rem !important;
+          }
+        }
+        @media (max-width: 540px) {
+          .cd-hero-img {
+            height: 235px !important;
+          }
+          .cd-hero-actions {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.6rem !important;
+          }
+          .cd-hero-actions button:first-child {
+            grid-column: span 2 !important;
+            width: 100% !important;
+            justify-content: center !important;
+          }
+          .cd-hero-actions a {
+            width: 100% !important;
+            justify-content: center !important;
+            padding: 0.8rem 0.65rem !important;
+            font-size: 0.86rem !important;
+          }
+          .cd-map-actions,
+          .cd-final-cta-btns {
+            flex-direction: column !important;
+            width: 100% !important;
+          }
+          .cd-map-actions a,
+          .cd-map-actions button,
+          .cd-final-cta-btns button,
+          .cd-final-cta-btns a {
+            width: 100% !important;
+            justify-content: center !important;
+          }
+          .cd-switch-pill {
+            padding: 0.6rem 0.95rem !important;
+            font-size: 0.78rem !important;
+            line-height: 1.4 !important;
+            text-align: center !important;
           }
         }
       `}</style>
