@@ -161,17 +161,18 @@ export const Centres: React.FC = () => {
                   transition: 'all 0.2s ease'
                 }}
               >
-                {centre.area} {centre.type === 'outreach-clinic' ? '(Outreach)' : 'Centre'}
+                {centre.area} {centre.status === 'opening-soon' ? '(Home Care)' : centre.type === 'outreach-clinic' ? '(Outreach)' : 'Centre'}
               </button>
             ))}
           </div>
 
           {/* Centres Grid */}
           <div
-            className="centres-grid-4col"
+            className={filteredCentres.length === 1 ? undefined : 'centres-grid-4col'}
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+              gridTemplateColumns: filteredCentres.length === 1 ? 'minmax(0, 420px)' : 'repeat(4, minmax(0, 1fr))',
+              justifyContent: filteredCentres.length === 1 ? 'center' : undefined,
               gap: '1.25rem'
             }}
           >

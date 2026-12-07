@@ -1,6 +1,24 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, Menu, X, Calendar, MapPin, ChevronDown } from 'lucide-react';
+import {
+  Phone,
+  Menu,
+  X,
+  Calendar,
+  MapPin,
+  ChevronDown,
+  ArrowRight,
+  Building2,
+  Activity,
+  ShieldCheck,
+  Layers,
+  Award,
+  Home,
+  HeartPulse,
+  Zap,
+  Navigation,
+  Stethoscope
+} from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { AppointmentModal } from './AppointmentModal';
 import { centresData } from '../data/centres';
@@ -83,21 +101,36 @@ export const Navbar: React.FC = () => {
     lastScrollY.current = 0;
   }, [location]);
 
-  const navLinks = [
+  interface NavSubLink {
+    name: string;
+    path: string;
+    desc: string;
+    group?: 'clinical' | 'home' | 'clinic';
+    badge?: string;
+    icon?: string;
+  }
+
+  interface NavItem {
+    name: string;
+    path: string;
+    subLinks?: NavSubLink[];
+  }
+
+  const navLinks: NavItem[] = [
     { name: 'Home', path: '/' },
     { name: 'About SOS', path: '/about' },
     { 
       name: 'Services', 
       path: '/services',
       subLinks: [
-        { name: 'Joint Replacement Surgery', path: '/services/joint-replacement', desc: 'Robotic knee & hip arthroplasty' },
-        { name: 'ACL & Ligament Surgery', path: '/services/acl-ligament', desc: 'Keyhole arthroscopic reconstruction' },
-        { name: 'Spine Care & Slipped Disc', path: '/services/spine-care', desc: 'Sciatica relief & spine decompression' },
-        { name: 'Sports Injury & Arthroscopy', path: '/services/sports-injury', desc: 'Shoulder, rotator cuff & ankle rehab' },
-        { name: 'Pediatric & Trauma Care', path: '/services/pediatric-trauma', desc: 'Growth plate protection & fractures' },
-        { name: 'X-Ray Services at Home', path: '/services/x-ray-services-at-home', desc: '24/7 doorstep portable digital X-ray' },
-        { name: 'Physiotherapy & Rehab', path: '/services/physiotherapy', desc: 'Surgeon-led clinic & home recovery' },
-        { name: 'Home Healthcare Services', path: '/services/home-services', desc: 'Doctor home visits & wound care' }
+        { name: 'Joint Replacement Surgery', path: '/services/joint-replacement', desc: 'Robotic knee & hip arthroplasty', group: 'clinical', icon: 'joint' },
+        { name: 'ACL & Ligament Surgery', path: '/services/acl-ligament', desc: 'Keyhole arthroscopic reconstruction', group: 'clinical', icon: 'acl' },
+        { name: 'Spine Care & Slipped Disc', path: '/services/spine-care', desc: 'Sciatica relief & spine decompression', group: 'clinical', icon: 'spine' },
+        { name: 'Sports Injury & Arthroscopy', path: '/services/sports-injury', desc: 'Shoulder, rotator cuff & ankle rehab', group: 'clinical', icon: 'sports' },
+        { name: 'Pediatric & Trauma Care', path: '/services/pediatric-trauma', desc: 'Growth plate protection & fractures', group: 'clinical', icon: 'trauma' },
+        { name: 'X-Ray Services at Home', path: '/services/x-ray-services-at-home', desc: 'Doorstep portable digital X-ray', group: 'home', badge: '24/7', icon: 'xray' },
+        { name: 'Physiotherapy & Rehab', path: '/services/physiotherapy', desc: 'Surgeon-led clinic & home recovery', group: 'home', icon: 'physio' },
+        { name: 'Home Healthcare Services', path: '/services/home-services', desc: 'Doctor home visits & wound care', group: 'home', icon: 'home' }
       ]
     },
     { name: 'Doctors', path: '/doctors' },
@@ -107,13 +140,42 @@ export const Navbar: React.FC = () => {
       path: '/centres',
       subLinks: [
         { name: 'All Mumbai Centres', path: '/centres', desc: 'Compare centres & service coverage' },
-        { name: 'Kandivali West Centre', path: '/centres/kandivali-west', desc: 'Mahavir Majesty • Primary OPD Centre' },
-        { name: 'Madh / Malad Outreach', path: '/centres/madh-malad', desc: 'Raheja Exotica • Outreach Clinic' }
+        { name: 'Kandivali West Centre', path: '/centres/kandivali-west', desc: 'Mahavir Majesty, Link Rd • 10 AM – 8 PM', group: 'clinic', badge: 'Primary OPD', icon: 'building' },
+        { name: 'Madh / Malad Outreach', path: '/centres/madh-malad', desc: 'Raheja Exotica, Madh • Scheduled OPD', group: 'clinic', badge: 'Outreach', icon: 'pin' }
       ]
     },
     { name: 'Blog', path: '/blog' },
     { name: 'Contact Us', path: '/contact' }
   ];
+
+  const renderDropdownIcon = (iconKey?: string, isActiveItem?: boolean) => {
+    const color = isActiveItem ? '#ffffff' : 'var(--blue-brand)';
+    const size = 16;
+    switch (iconKey) {
+      case 'joint':
+        return <Stethoscope size={size} color={color} />;
+      case 'acl':
+        return <Activity size={size} color={color} />;
+      case 'spine':
+        return <Layers size={size} color={color} />;
+      case 'sports':
+        return <Award size={size} color={color} />;
+      case 'trauma':
+        return <ShieldCheck size={size} color={color} />;
+      case 'xray':
+        return <Zap size={size} color={color} />;
+      case 'physio':
+        return <HeartPulse size={size} color={color} />;
+      case 'home':
+        return <Home size={size} color={color} />;
+      case 'building':
+        return <Building2 size={17} color={color} />;
+      case 'pin':
+        return <MapPin size={17} color={isActiveItem ? '#ffffff' : '#0f766e'} />;
+      default:
+        return <Stethoscope size={size} color={color} />;
+    }
+  };
 
   return (
     <>
@@ -278,73 +340,372 @@ export const Navbar: React.FC = () => {
 
                       {/* Dropdown Card */}
                       {isDropdownOpen && (
-                        <div 
+                        <div
                           style={{
                             position: 'absolute',
                             top: '100%',
-                            left: isServicesDropdown ? '-120px' : '-15px',
-                            backgroundColor: '#ffffff',
-                            borderRadius: '16px',
-                            boxShadow: '0 16px 36px rgba(10, 31, 68, 0.14)',
-                            border: '1px solid rgba(10, 31, 68, 0.08)',
-                            padding: '0.75rem',
-                            minWidth: isServicesDropdown ? '560px' : '290px',
-                            zIndex: 1050,
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: '0.5rem'
+                            left: isServicesDropdown ? '-155px' : '-95px',
+                            paddingTop: '0.75rem',
+                            zIndex: 1050
                           }}
                         >
-                          {isServicesDropdown && (
-                            <Link
-                              to="/services"
-                              onClick={() => setOpenDropdownPath(null)}
-                              style={{
-                                padding: '0.55rem 0.85rem',
-                                borderRadius: '10px',
-                                backgroundColor: 'var(--blue-soft)',
-                                textDecoration: 'none',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                                fontSize: '0.82rem',
-                                fontWeight: 800,
-                                color: 'var(--blue-brand)'
-                              }}
-                            >
-                              <span>All Orthopedic Treatments &amp; Services (/services)</span>
-                              <span>&rarr;</span>
-                            </Link>
-                          )}
                           <div
                             style={{
-                              display: 'grid',
-                              gridTemplateColumns: isServicesDropdown ? 'repeat(2, minmax(0, 1fr))' : '1fr',
-                              gap: '0.25rem'
+                              backgroundColor: '#ffffff',
+                              borderRadius: '18px',
+                              boxShadow: '0 24px 54px -12px rgba(10, 31, 68, 0.18), 0 4px 16px -2px rgba(10, 31, 68, 0.06)',
+                              border: '1px solid rgba(15, 23, 42, 0.08)',
+                              width: isServicesDropdown ? '670px' : '420px',
+                              maxWidth: 'calc(100vw - 2rem)',
+                              overflow: 'hidden'
                             }}
                           >
-                            {link.subLinks.map(sub => (
-                              <Link 
-                                key={sub.path} 
-                                to={sub.path}
-                                onClick={() => setOpenDropdownPath(null)}
-                                style={{
-                                  padding: '0.55rem 0.75rem',
-                                  borderRadius: '10px',
-                                  textDecoration: 'none',
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  gap: '0.12rem',
-                                  backgroundColor: location.pathname === sub.path ? '#f0f9ff' : 'transparent',
-                                  transition: 'all 0.15s ease'
-                                }}
-                                onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--blue-soft)'}
-                                onMouseLeave={e => e.currentTarget.style.backgroundColor = location.pathname === sub.path ? '#f0f9ff' : 'transparent'}
-                              >
-                                <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--navy-primary)' }}>{sub.name}</span>
-                                <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{sub.desc}</span>
-                              </Link>
-                            ))}
+                            {isServicesDropdown ? (
+                              <>
+                                <div
+                                  style={{
+                                    padding: '1.15rem 1.25rem 1.05rem',
+                                    display: 'grid',
+                                    gridTemplateColumns: '1.08fr 1fr',
+                                    gap: '1.2rem'
+                                  }}
+                                >
+                                  {(['clinical', 'home'] as const).map((groupKey, colIdx) => {
+                                    const items = link.subLinks!.filter(s => s.group === groupKey);
+                                    const heading = groupKey === 'clinical' ? 'Surgical & Clinical Units' : 'Diagnostics & Home Care';
+                                    return (
+                                      <div
+                                        key={groupKey}
+                                        style={{
+                                          display: 'flex',
+                                          flexDirection: 'column',
+                                          justifyContent: colIdx === 1 ? 'space-between' : 'flex-start',
+                                          gap: '0.3rem',
+                                          borderLeft: colIdx === 1 ? '1px solid #f1f5f9' : 'none',
+                                          paddingLeft: colIdx === 1 ? '1.2rem' : 0
+                                        }}
+                                      >
+                                        <div>
+                                          <div
+                                            style={{
+                                              fontSize: '0.67rem',
+                                              fontWeight: 800,
+                                              textTransform: 'uppercase',
+                                              letterSpacing: '0.08em',
+                                              color: '#64748b',
+                                              paddingBottom: '0.5rem',
+                                              marginBottom: '0.45rem',
+                                              borderBottom: '1px solid #f1f5f9'
+                                            }}
+                                          >
+                                            {heading}
+                                          </div>
+                                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.22rem' }}>
+                                            {items.map(sub => {
+                                              const activeItem = location.pathname === sub.path;
+                                              return (
+                                                <Link
+                                                  key={sub.path}
+                                                  to={sub.path}
+                                                  onClick={() => setOpenDropdownPath(null)}
+                                                  style={{
+                                                    padding: '0.5rem 0.6rem',
+                                                    borderRadius: '11px',
+                                                    textDecoration: 'none',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    gap: '0.72rem',
+                                                    backgroundColor: activeItem ? '#f0f9ff' : 'transparent',
+                                                    border: activeItem ? '1px solid rgba(2, 132, 199, 0.18)' : '1px solid transparent',
+                                                    transition: 'all 0.16s ease'
+                                                  }}
+                                                  onMouseEnter={e => {
+                                                    if (!activeItem) {
+                                                      e.currentTarget.style.backgroundColor = '#f8fafc';
+                                                      e.currentTarget.style.borderColor = 'rgba(15, 23, 42, 0.06)';
+                                                    }
+                                                  }}
+                                                  onMouseLeave={e => {
+                                                    if (!activeItem) {
+                                                      e.currentTarget.style.backgroundColor = 'transparent';
+                                                      e.currentTarget.style.borderColor = 'transparent';
+                                                    }
+                                                  }}
+                                                >
+                                                  <span
+                                                    style={{
+                                                      width: '34px',
+                                                      height: '34px',
+                                                      borderRadius: '9px',
+                                                      backgroundColor: activeItem ? 'var(--blue-brand)' : '#f0f9ff',
+                                                      display: 'flex',
+                                                      alignItems: 'center',
+                                                      justifyContent: 'center',
+                                                      flexShrink: 0
+                                                    }}
+                                                  >
+                                                    {renderDropdownIcon(sub.icon, activeItem)}
+                                                  </span>
+                                                  <div style={{ flex: 1, minWidth: 0 }}>
+                                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                                                      <span style={{ fontSize: '0.83rem', fontWeight: 700, color: 'var(--navy-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                                        {sub.name}
+                                                      </span>
+                                                      {sub.badge && (
+                                                        <span
+                                                          style={{
+                                                            fontSize: '0.62rem',
+                                                            fontWeight: 800,
+                                                            padding: '0.1rem 0.4rem',
+                                                            borderRadius: '999px',
+                                                            backgroundColor: '#dcfce7',
+                                                            color: '#15803d',
+                                                            flexShrink: 0
+                                                          }}
+                                                        >
+                                                          {sub.badge}
+                                                        </span>
+                                                      )}
+                                                    </div>
+                                                    <div style={{ fontSize: '0.71rem', color: 'var(--text-secondary)', lineHeight: 1.35, marginTop: '0.08rem' }}>
+                                                      {sub.desc}
+                                                    </div>
+                                                  </div>
+                                                </Link>
+                                              );
+                                            })}
+                                          </div>
+                                        </div>
+
+                                        {colIdx === 1 && (
+                                          <div
+                                            style={{
+                                              marginTop: '0.6rem',
+                                              padding: '0.72rem 0.85rem',
+                                              borderRadius: '12px',
+                                              background: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)',
+                                              border: '1px solid rgba(2, 132, 199, 0.16)',
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'space-between',
+                                              gap: '0.6rem'
+                                            }}
+                                          >
+                                            <div>
+                                              <div style={{ fontSize: '0.77rem', fontWeight: 800, color: 'var(--navy-primary)' }}>
+                                                Need Urgent Home Care?
+                                              </div>
+                                              <div style={{ fontSize: '0.69rem', color: '#0369a1', fontWeight: 600 }}>
+                                                20–30m doorstep X-Ray &amp; doctor visit
+                                              </div>
+                                            </div>
+                                            <a
+                                              href={`tel:${BUSINESS_INFO.phone}`}
+                                              onClick={() => setOpenDropdownPath(null)}
+                                              style={{
+                                                display: 'inline-flex',
+                                                alignItems: 'center',
+                                                gap: '0.3rem',
+                                                backgroundColor: 'var(--navy-primary)',
+                                                color: '#ffffff',
+                                                fontSize: '0.72rem',
+                                                fontWeight: 700,
+                                                padding: '0.4rem 0.72rem',
+                                                borderRadius: '999px',
+                                                textDecoration: 'none',
+                                                whiteSpace: 'nowrap',
+                                                flexShrink: 0
+                                              }}
+                                            >
+                                              <Phone size={11} /> Call 24/7
+                                            </a>
+                                          </div>
+                                        )}
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+
+                                <Link
+                                  to="/services"
+                                  onClick={() => setOpenDropdownPath(null)}
+                                  style={{
+                                    padding: '0.78rem 1.25rem',
+                                    backgroundColor: location.pathname === '/services' ? '#eff6ff' : '#f8fafc',
+                                    borderTop: '1px solid #e2e8f0',
+                                    textDecoration: 'none',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    transition: 'background-color 0.16s ease'
+                                  }}
+                                  onMouseEnter={e => e.currentTarget.style.backgroundColor = '#eff6ff'}
+                                  onMouseLeave={e => e.currentTarget.style.backgroundColor = location.pathname === '/services' ? '#eff6ff' : '#f8fafc'}
+                                >
+                                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--navy-primary)' }}>
+                                    All Orthopedic Treatments &amp; Doorstep Services
+                                  </span>
+                                  <span style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--blue-brand)', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                                    Explore All 8 <ArrowRight size={14} />
+                                  </span>
+                                </Link>
+                              </>
+                            ) : (
+                              <>
+                                <div
+                                  style={{
+                                    padding: '0.85rem 1.15rem 0.6rem',
+                                    borderBottom: '1px solid #f1f5f9',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between'
+                                  }}
+                                >
+                                  <span style={{ fontSize: '0.67rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#64748b' }}>
+                                    Mumbai Clinic Network
+                                  </span>
+                                  <span
+                                    style={{
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      gap: '0.35rem',
+                                      fontSize: '0.68rem',
+                                      fontWeight: 700,
+                                      color: '#0f766e',
+                                      backgroundColor: '#f0fdfa',
+                                      padding: '0.18rem 0.55rem',
+                                      borderRadius: '999px'
+                                    }}
+                                  >
+                                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10b981' }} />
+                                    2 Active Clinics
+                                  </span>
+                                </div>
+
+                                <div style={{ padding: '0.65rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                                  {link.subLinks.filter(s => s.group === 'clinic').map(sub => {
+                                    const activeItem = location.pathname === sub.path;
+                                    const isOutreach = sub.badge === 'Outreach';
+                                    return (
+                                      <Link
+                                        key={sub.path}
+                                        to={sub.path}
+                                        onClick={() => setOpenDropdownPath(null)}
+                                        style={{
+                                          padding: '0.65rem 0.75rem',
+                                          borderRadius: '12px',
+                                          textDecoration: 'none',
+                                          display: 'flex',
+                                          alignItems: 'center',
+                                          gap: '0.78rem',
+                                          backgroundColor: activeItem ? '#f0f9ff' : 'transparent',
+                                          border: activeItem ? '1px solid rgba(2, 132, 199, 0.2)' : '1px solid transparent',
+                                          transition: 'all 0.16s ease'
+                                        }}
+                                        onMouseEnter={e => {
+                                          if (!activeItem) {
+                                            e.currentTarget.style.backgroundColor = '#f8fafc';
+                                            e.currentTarget.style.borderColor = 'rgba(15, 23, 42, 0.06)';
+                                          }
+                                        }}
+                                        onMouseLeave={e => {
+                                          if (!activeItem) {
+                                            e.currentTarget.style.backgroundColor = 'transparent';
+                                            e.currentTarget.style.borderColor = 'transparent';
+                                          }
+                                        }}
+                                      >
+                                        <span
+                                          style={{
+                                            width: '38px',
+                                            height: '38px',
+                                            borderRadius: '10px',
+                                            backgroundColor: activeItem ? 'var(--blue-brand)' : isOutreach ? '#f0fdfa' : '#eff6ff',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            flexShrink: 0
+                                          }}
+                                        >
+                                          {renderDropdownIcon(sub.icon, activeItem)}
+                                        </span>
+                                        <div style={{ flex: 1, minWidth: 0 }}>
+                                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+                                            <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--navy-primary)' }}>
+                                              {sub.name}
+                                            </span>
+                                            {sub.badge && (
+                                              <span
+                                                style={{
+                                                  fontSize: '0.62rem',
+                                                  fontWeight: 800,
+                                                  padding: '0.12rem 0.45rem',
+                                                  borderRadius: '999px',
+                                                  backgroundColor: isOutreach ? '#ccfbf1' : '#e0f2fe',
+                                                  color: isOutreach ? '#0f766e' : '#0369a1'
+                                                }}
+                                              >
+                                                {sub.badge}
+                                              </span>
+                                            )}
+                                          </div>
+                                          <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.14rem' }}>
+                                            {sub.desc}
+                                          </div>
+                                        </div>
+                                        <ArrowRight size={14} color="#94a3b8" style={{ flexShrink: 0 }} />
+                                      </Link>
+                                    );
+                                  })}
+                                </div>
+
+                                <div
+                                  style={{
+                                    margin: '0 0.85rem 0.75rem',
+                                    padding: '0.58rem 0.78rem',
+                                    borderRadius: '11px',
+                                    backgroundColor: '#f8fafc',
+                                    border: '1px solid #e2e8f0',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    gap: '0.5rem'
+                                  }}
+                                >
+                                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.76rem', fontWeight: 700, color: 'var(--navy-primary)' }}>
+                                    <Navigation size={13} color="var(--blue-brand)" />
+                                    Borivali &amp; Goregaon
+                                  </span>
+                                  <span style={{ fontSize: '0.67rem', fontWeight: 700, color: '#0369a1', backgroundColor: '#e0f2fe', padding: '0.18rem 0.5rem', borderRadius: '999px', whiteSpace: 'nowrap' }}>
+                                    24/7 Home X-Ray &amp; Physio
+                                  </span>
+                                </div>
+
+                                <Link
+                                  to="/centres"
+                                  onClick={() => setOpenDropdownPath(null)}
+                                  style={{
+                                    padding: '0.78rem 1.15rem',
+                                    backgroundColor: location.pathname === '/centres' ? '#eff6ff' : '#f8fafc',
+                                    borderTop: '1px solid #e2e8f0',
+                                    textDecoration: 'none',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    transition: 'background-color 0.16s ease'
+                                  }}
+                                  onMouseEnter={e => e.currentTarget.style.backgroundColor = '#eff6ff'}
+                                  onMouseLeave={e => e.currentTarget.style.backgroundColor = location.pathname === '/centres' ? '#eff6ff' : '#f8fafc'}
+                                >
+                                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: location.pathname === '/centres' ? 'var(--blue-brand)' : 'var(--navy-primary)' }}>
+                                    All Mumbai Centres &amp; Coverage
+                                  </span>
+                                  <span style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--blue-brand)', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                                    Compare All <ArrowRight size={14} />
+                                  </span>
+                                </Link>
+                              </>
+                            )}
                           </div>
                         </div>
                       )}
