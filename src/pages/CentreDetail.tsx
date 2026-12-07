@@ -1371,10 +1371,32 @@ export const CentreDetail: React.FC = () => {
         @media (max-width: 640px) {
           .centre-detail-doctors-grid,
           .centre-detail-gallery-3,
-          .centre-detail-facilities-4,
           .centre-detail-treatments-4,
           .centre-detail-treatments-5 {
             grid-template-columns: 1fr !important;
+          }
+          .centre-detail-facilities-4 {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.75rem !important;
+          }
+          .centre-detail-facilities-4 > div {
+            padding: 0.95rem 0.85rem !important;
+            border-radius: 14px !important;
+          }
+          .centre-detail-facilities-4 > div > span:first-child {
+            width: 34px !important;
+            height: 34px !important;
+            border-radius: 9px !important;
+            margin-bottom: 0.6rem !important;
+          }
+          .centre-detail-facilities-4 h3 {
+            font-size: 0.9rem !important;
+            line-height: 1.28 !important;
+            margin-bottom: 0.3rem !important;
+          }
+          .centre-detail-facilities-4 p {
+            font-size: 0.74rem !important;
+            line-height: 1.42 !important;
           }
           .centre-detail-mini-stats {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;

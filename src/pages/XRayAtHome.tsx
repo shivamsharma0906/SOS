@@ -634,6 +634,7 @@ export const XRayAtHome: React.FC = () => {
           </div>
 
           <div 
+            className="xray-steps-grid"
             style={{ 
               display: 'grid', 
               gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', 
@@ -1062,6 +1063,36 @@ export const XRayAtHome: React.FC = () => {
           transform: translateY(-4px);
           border-color: rgba(2, 132, 199, 0.3) !important;
           box-shadow: 0 12px 28px rgba(10, 31, 68, 0.08) !important;
+        }
+
+        @media (max-width: 768px) {
+          .xray-steps-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.75rem !important;
+          }
+          .xray-steps-grid .step-card {
+            padding: 1rem 0.85rem !important;
+            border-radius: 14px !important;
+          }
+          .xray-steps-grid .step-icon-wrap {
+            width: 38px !important;
+            height: 38px !important;
+            border-radius: 10px !important;
+            margin-bottom: 0.7rem !important;
+          }
+          .xray-steps-grid .step-icon-wrap svg {
+            width: 18px !important;
+            height: 18px !important;
+          }
+          .xray-steps-grid h3 {
+            font-size: 0.92rem !important;
+            line-height: 1.28 !important;
+            margin-bottom: 0.35rem !important;
+          }
+          .xray-steps-grid p {
+            font-size: 0.74rem !important;
+            line-height: 1.45 !important;
+          }
         }
       `}</style>
     </>

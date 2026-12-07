@@ -496,9 +496,37 @@ export const About: React.FC = () => {
             justify-content: center !important;
           }
 
+          .pillars-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.75rem !important;
+          }
+
           .pillar-card {
-            padding: 1.5rem 1.25rem !important;
-            border-radius: 16px !important;
+            padding: 1rem 0.85rem !important;
+            border-radius: 14px !important;
+          }
+
+          .pillar-card > div:first-child {
+            width: 38px !important;
+            height: 38px !important;
+            border-radius: 10px !important;
+            margin-bottom: 0.75rem !important;
+          }
+
+          .pillar-card > div:first-child svg {
+            width: 19px !important;
+            height: 19px !important;
+          }
+
+          .pillar-card h3 {
+            font-size: 0.94rem !important;
+            line-height: 1.28 !important;
+            margin-bottom: 0.4rem !important;
+          }
+
+          .pillar-card p {
+            font-size: 0.75rem !important;
+            line-height: 1.45 !important;
           }
         }
 

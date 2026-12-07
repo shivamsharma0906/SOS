@@ -421,6 +421,7 @@ export const Services: React.FC = () => {
           </div>
 
           <div 
+            className="services-pathway-grid"
             style={{ 
               display: 'grid', 
               gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', 
@@ -563,6 +564,34 @@ export const Services: React.FC = () => {
           .services-cta-buttons .btn {
             width: 100% !important;
             justify-content: center !important;
+          }
+          .services-pathway-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.75rem !important;
+          }
+          .services-pathway-grid > div {
+            padding: 1rem 0.85rem !important;
+            border-radius: 14px !important;
+          }
+          .services-pathway-grid > div > div:first-child {
+            top: 0.65rem !important;
+            right: 0.75rem !important;
+            font-size: 1.1rem !important;
+          }
+          .services-pathway-grid > div > div:nth-child(2) {
+            width: 34px !important;
+            height: 34px !important;
+            border-radius: 9px !important;
+            margin-bottom: 0.65rem !important;
+          }
+          .services-pathway-grid h3 {
+            font-size: 0.92rem !important;
+            line-height: 1.28 !important;
+            margin-bottom: 0.35rem !important;
+          }
+          .services-pathway-grid p {
+            font-size: 0.74rem !important;
+            line-height: 1.45 !important;
           }
         }
         @media (max-width: 520px) {

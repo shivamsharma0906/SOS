@@ -421,6 +421,7 @@ export const ServiceDetail: React.FC = () => {
               {pathwayStepsList.map((step, idx) => (
                 <div
                   key={idx}
+                  className="pathway-card"
                   style={{
                     backgroundColor: '#ffffff',
                     borderRadius: 'var(--radius-lg)',
@@ -434,7 +435,7 @@ export const ServiceDetail: React.FC = () => {
                   }}
                 >
                   {/* Step Number Flag */}
-                  <div style={{
+                  <div className="pathway-step-flag" style={{
                     position: 'absolute',
                     top: 0,
                     right: 0,
@@ -449,15 +450,15 @@ export const ServiceDetail: React.FC = () => {
                     0{step.stepNumber || idx + 1}
                   </div>
 
-                  <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: 'var(--blue-soft)', color: 'var(--blue-brand)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
+                  <div className="pathway-icon" style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: 'var(--blue-soft)', color: 'var(--blue-brand)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
                     <Stethoscope size={20} />
                   </div>
 
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.65rem' }}>
+                  <h3 className="pathway-title" style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.65rem' }}>
                     {step.title}
                   </h3>
 
-                  <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>
+                  <p className="pathway-desc" style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>
                     {step.desc}
                   </p>
                 </div>
@@ -691,6 +692,38 @@ export const ServiceDetail: React.FC = () => {
             width: 100% !important;
             min-height: 48px !important;
             justify-content: center !important;
+          }
+          .pathway-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.75rem !important;
+          }
+          .pathway-card {
+            padding: 1.05rem 0.85rem !important;
+            border-radius: 14px !important;
+          }
+          .pathway-step-flag {
+            font-size: 0.92rem !important;
+            padding: 0.22rem 0.55rem !important;
+          }
+          .pathway-icon {
+            width: 34px !important;
+            height: 34px !important;
+            border-radius: 9px !important;
+            margin-bottom: 0.65rem !important;
+          }
+          .pathway-icon svg {
+            width: 17px !important;
+            height: 17px !important;
+          }
+          .pathway-title {
+            font-size: 0.9rem !important;
+            line-height: 1.3 !important;
+            margin-bottom: 0.4rem !important;
+            padding-right: 1.25rem !important;
+          }
+          .pathway-desc {
+            font-size: 0.74rem !important;
+            line-height: 1.45 !important;
           }
         }
       `}</style>
