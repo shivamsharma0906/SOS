@@ -228,7 +228,7 @@ export const Navbar: React.FC = () => {
             </Link>
 
             {/* Desktop Nav Links */}
-            <nav style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }} className="desktop-nav">
+            <nav style={{ display: 'flex', alignItems: 'center', gap: 'clamp(1.4rem, 2vw, 2.1rem)' }} className="desktop-nav">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path || (link.subLinks && link.subLinks.some(s => location.pathname === s.path));
                 const isDropdownOpen = openDropdownPath === link.path;

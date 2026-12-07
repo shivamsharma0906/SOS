@@ -313,7 +313,7 @@ const prerenderNavbarHtml = `
         <span style="display: inline-block; width: 1.5px; height: 1.25rem; background-color: rgba(7, 21, 46, 0.2); margin: 0 0.5rem;"></span>
         <span style="font-size: 0.72rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2;">Speciality<br/>Orthopedic</span>
       </a>
-      <nav style="display: flex; align-items: center; gap: 1.15rem;" class="desktop-nav">
+      <nav style="display: flex; align-items: center; gap: clamp(1.4rem, 2vw, 2.1rem);" class="desktop-nav">
         <a href="/" style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary, #475569); text-decoration: none; padding: 0.35rem 0;">Home</a>
         <a href="/about" style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary, #475569); text-decoration: none; padding: 0.35rem 0;">About</a>
         <a href="/services" style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary, #475569); text-decoration: none; padding: 0.35rem 0;">Services</a>
