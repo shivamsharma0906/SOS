@@ -128,7 +128,7 @@ export const centresData: Centre[] = [
     status: 'operational',
     hasDetailPage: true,
     metaTitle: 'Orthopedic Consultation in Madh, Malad Mumbai | SOS',
-    metaDescription: "Looking for orthopedic clinic in Madh, Malad? Contact SOS's outreach clinic for availability, care details, directions and appointments.",
+    metaDescription: 'Looking for an orthopedic clinic in Madh, Malad? Visit SOS Outreach Clinic (Thu 12–1 PM & by appointment) for consultations, directions and booking.',
     h1: 'Orthopedic Doctor and Consultation in Madh, Malad – SOS',
     address: 'Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061',
     landmark: 'Raheja Exotica, Pascal Wadi, Madh Island, Malad West',

@@ -6,7 +6,8 @@ export const PrivacyPolicy: React.FC = () => {
   return (
     <>
       <SEOHead 
-        title={`Privacy Policy | ${BUSINESS_INFO.name}`} 
+        title="Privacy Policy | SOS Orthopedic Clinic Mumbai"
+        description="Read the privacy policy for SOS Speciality Orthopedic Clinic covering patient inquiry handling, appointment requests, medical data security, and contact rights."
         canonicalUrl={`${BUSINESS_INFO.website}/privacy-policy`}
       />
       <div className="container container-narrow" style={{ padding: '4rem 1.5rem', lineHeight: 1.7 }}>

@@ -61,6 +61,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     };
 
     // 3. Primary Meta Tags
+    setMetaTag('name', 'title', title);
     setMetaTag('name', 'description', description);
     setMetaTag('name', 'keywords', keywords);
 

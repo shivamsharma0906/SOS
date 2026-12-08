@@ -52,7 +52,7 @@ export const backPainYoungAdultsPost: BlogPost = {
       height: 1024
     },
     seo: {
-      metaTitle: 'Understanding Back Pain in Young Adults | Orthopedic Care in Mumbai',
+      metaTitle: 'Back Pain in Young Adults: Causes & Care | SOS Mumbai',
       metaDescription: 'Discover why back pain in young adults is becoming common, learn prevention tips, and know when to consult an orthopedic spine doctor in Mumbai.',
       canonicalUrl: 'https://www.sosorth.com/blog/back-pain-in-young-adults',
       imageAlt: 'Herniated spinal disc causing nerve compression and back pain in young adults',
