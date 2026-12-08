@@ -903,8 +903,15 @@ export const CentreDetail: React.FC = () => {
                         <img
                           src={photo.url}
                           alt={photo.alt}
-                          style={{ width: '100%', height: '225px', objectFit: 'cover', display: 'block' }}
+                          style={{
+                            width: '100%',
+                            height: '235px',
+                            objectFit: 'cover',
+                            objectPosition: photo.objectPosition || 'center center',
+                            display: 'block'
+                          }}
                           loading="lazy"
+                          decoding="async"
                         />
                         <span
                           style={{
@@ -1040,18 +1047,62 @@ export const CentreDetail: React.FC = () => {
 
               {centre.facilityPhotos && (
                 <div
-                  className="centre-detail-treatments-4"
-                  style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.5rem', maxWidth: '1080px', margin: '0 auto' }}
+                  className={centre.facilityPhotos.length >= 3 ? 'centre-detail-gallery-3' : 'centre-detail-treatments-4'}
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: centre.facilityPhotos.length >= 3 ? 'repeat(3, minmax(0, 1fr))' : 'repeat(2, minmax(0, 1fr))',
+                    gap: '1.5rem',
+                    maxWidth: '1120px',
+                    margin: '0 auto'
+                  }}
                 >
                   {centre.facilityPhotos.map((photo, idx) => (
-                    <div key={idx} style={{ backgroundColor: '#ffffff', borderRadius: '18px', overflow: 'hidden', border: '1px solid #e2e8f0', boxShadow: '0 6px 20px -8px rgba(10, 31, 68, 0.08)' }}>
-                      <img
-                        src={photo.url}
-                        alt={photo.alt}
-                        style={{ width: '100%', height: '240px', objectFit: 'cover', display: 'block' }}
-                        loading="lazy"
-                      />
-                      <div style={{ padding: '0.9rem 1.15rem', fontWeight: 700, fontSize: '0.88rem', color: 'var(--navy-primary)' }}>
+                    <div
+                      key={idx}
+                      className="centre-card-hover"
+                      style={{
+                        backgroundColor: '#ffffff',
+                        borderRadius: '18px',
+                        overflow: 'hidden',
+                        border: '1px solid #e2e8f0',
+                        boxShadow: '0 8px 24px -8px rgba(10, 31, 68, 0.08)',
+                        transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+                      }}
+                    >
+                      <div style={{ overflow: 'hidden', position: 'relative' }}>
+                        <img
+                          src={photo.url}
+                          alt={photo.alt}
+                          style={{
+                            width: '100%',
+                            height: '235px',
+                            objectFit: 'cover',
+                            objectPosition: photo.objectPosition || 'center center',
+                            display: 'block'
+                          }}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span
+                          style={{
+                            position: 'absolute',
+                            top: '0.75rem',
+                            left: '0.75rem',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.3rem',
+                            backgroundColor: 'rgba(10, 25, 55, 0.78)',
+                            color: '#ffffff',
+                            padding: '0.24rem 0.6rem',
+                            borderRadius: '999px',
+                            fontSize: '0.68rem',
+                            fontWeight: 700
+                          }}
+                        >
+                          <Camera size={11} /> Outreach Space
+                        </span>
+                      </div>
+                      <div style={{ padding: '0.95rem 1.15rem', fontWeight: 700, fontSize: '0.88rem', color: 'var(--navy-primary)' }}>
                         {photo.label}
                       </div>
                     </div>

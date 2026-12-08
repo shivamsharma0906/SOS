@@ -33,7 +33,7 @@ export interface Centre {
   timings: string;
   mapEmbedUrl: string;
   photoUrl: string;
-  facilityPhotos?: { url: string; alt: string; label: string }[];
+  facilityPhotos?: { url: string; alt: string; label: string; objectPosition?: string }[];
   googleRating: string;
   features: string[];
   imagePosition?: string;
@@ -67,25 +67,28 @@ export const centresData: Centre[] = [
     email: BUSINESS_INFO.email,
     timings: 'Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available',
     mapEmbedUrl: 'https://maps.google.com/maps?q=Mahavir+Majesty+Kandivali+West+Mumbai&t=&z=16&ie=UTF8&iwloc=&output=embed',
-    photoUrl: '/assets/clinic-kandivali.jpg',
+    photoUrl: '/assets/kandivali-clinic-exterior.webp',
     facilityPhotos: [
       {
-        url: '/assets/clinic-kandivali.jpg',
-        alt: 'SOS Speciality Orthopedic Clinic exterior and entrance in Kandivali West, Mumbai',
-        label: 'Clinic Exterior & Entrance – Kandivali West'
+        url: '/assets/kandivali-clinic-exterior.webp',
+        alt: 'SOS Speciality Orthopedic Clinic exterior and storefront in Kandivali West, Mumbai',
+        label: 'Clinic Exterior & Entrance – Kandivali West',
+        objectPosition: 'center 25%'
       },
       {
-        url: '/assets/clinic-kandivali-reception.webp',
-        alt: 'Reception desk and patient waiting lounge at SOS Orthopedic Clinic Kandivali West',
-        label: 'Reception & Patient Waiting Area'
+        url: '/assets/kandivali-waiting-lounge.webp',
+        alt: 'Glass entrance and waiting lounge at SOS Orthopedic Clinic Kandivali West',
+        label: 'Patient Waiting Lounge & Glass Facade',
+        objectPosition: 'center center'
       },
       {
-        url: '/assets/clinic-consultation-suite.webp',
-        alt: 'Senior orthopedic surgeon consultation room at SOS Kandivali West clinic',
-        label: 'Specialist Consultation Suite'
+        url: '/assets/kandivali-consultation-room.webp',
+        alt: 'Orthopedic examination couch and doctor consultation room at SOS Kandivali West clinic',
+        label: 'Examination & Consultation Suite',
+        objectPosition: 'center 45%'
       }
     ],
-    imagePosition: 'center 15%',
+    imagePosition: 'center 25%',
     googleRating: '4.5+',
     targetKeyword: 'Orthopaedic Doctor Kandivali West',
     localOverview: 'SOS Speciality Orthopedic Clinic in Kandivali West is our primary operational orthopedic centre serving patients across Western Mumbai. Equipped with dedicated consultation suites, digital radiography support, physiotherapy evaluation, and emergency fracture triage, the centre provides evidence-based conservative and surgical care for knee arthritis, spine disorders, ligament injuries, and acute trauma.',
@@ -137,20 +140,28 @@ export const centresData: Centre[] = [
     email: BUSINESS_INFO.email,
     timings: 'Thursday: 12:00 PM – 1:00 PM (Doctor available) | All other days: By appointment only.',
     mapEmbedUrl: 'https://maps.google.com/maps?q=Raheja+Exotica+Pascal+Wadi+Madh+Mumbai+400061&t=&z=16&ie=UTF8&iwloc=&output=embed',
-    photoUrl: '/assets/clinic-madh-malad-outreach.webp',
+    photoUrl: '/assets/madh-clinic-entrance.webp',
     facilityPhotos: [
       {
-        url: '/assets/clinic-madh-malad-outreach.webp',
-        alt: 'Orthopedic doctor consultation and X-ray review suite at SOS Madh Malad outreach clinic',
-        label: 'Outreach Consultation Room – Madh, Malad'
+        url: '/assets/madh-clinic-entrance.webp',
+        alt: 'SOS Speciality Orthopedic Clinic outreach entrance at Raheja Exotica Club House, Madh, Malad West',
+        label: 'Outreach Entrance – Raheja Exotica, Madh',
+        objectPosition: 'center 45%'
       },
       {
-        url: '/assets/clinic-consultation-suite.webp',
-        alt: 'Patient examination and orthopedic follow-up desk for Malad and Madh residents',
-        label: 'Clinical Evaluation & Follow-up Desk'
+        url: '/assets/madh-doctor-consultation.webp',
+        alt: 'Senior orthopedic doctor consulting with a patient at SOS Madh Malad outreach clinic',
+        label: 'Specialist Doctor Consultation',
+        objectPosition: 'center 25%'
+      },
+      {
+        url: '/assets/madh-xray-review.webp',
+        alt: 'Orthopedic doctor explaining foot and joint X-ray findings to patient at Madh clinic',
+        label: 'Diagnostic X-Ray Evaluation & Review',
+        objectPosition: 'center 20%'
       }
     ],
-    imagePosition: 'center center',
+    imagePosition: 'center 45%',
     googleRating: '4.5+',
     targetKeyword: 'Orthopedic Doctor in Madh',
     localOverview: 'SOS Orthopedic Outreach Clinic in Madh, Malad brings specialist orthopedic doctor consultations closer to residents of Madh Island, Pascal Wadi, Marve Road, and Malad West. Operating as a dedicated consultation outreach unit, it offers specialist clinical assessments, fracture reviews, knee and spine pain evaluations, and follow-ups—while connecting seamlessly to our flagship Kandivali West centre for full diagnostic suites and surgical procedures.',
