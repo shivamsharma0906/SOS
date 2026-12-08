@@ -105,14 +105,23 @@ export const CentreDetail: React.FC = () => {
           "latitude": centre.geo.latitude,
           "longitude": centre.geo.longitude
         },
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-            "opens": "08:00",
-            "closes": "22:00"
-          }
-        ],
+        "openingHoursSpecification": isKandivali
+          ? [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "08:00",
+                "closes": "22:00"
+              }
+            ]
+          : [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Thursday"],
+                "opens": "12:00",
+                "closes": "13:00"
+              }
+            ],
         "parentOrganization": {
           "@type": "MedicalClinic",
           "@id": `${BUSINESS_INFO.website}/#clinic`,
@@ -402,11 +411,22 @@ export const CentreDetail: React.FC = () => {
                     </span>
                     <div>
                       <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748b' }}>
-                        OPD Consultation Hours
+                        {isKandivali ? 'OPD Consultation Hours' : 'Doctor Availability'}
                       </div>
-                      <div style={{ fontSize: '0.86rem', color: 'var(--navy-primary)', fontWeight: 700 }}>
-                        {centre.timings}
-                      </div>
+                      {isKandivali ? (
+                        <div style={{ fontSize: '0.86rem', color: 'var(--navy-primary)', fontWeight: 700 }}>
+                          {centre.timings}
+                        </div>
+                      ) : (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.28rem', marginTop: '0.2rem' }}>
+                          <div style={{ fontSize: '0.86rem', color: '#0f766e', fontWeight: 800 }}>
+                            Thursday: 12:00 PM – 1:00 PM (Doctor available)
+                          </div>
+                          <div style={{ fontSize: '0.82rem', color: '#b45309', fontWeight: 700 }}>
+                            All other days: By appointment only
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -555,8 +575,12 @@ export const CentreDetail: React.FC = () => {
                   <div style={{ fontSize: '0.76rem', color: '#64748b', fontWeight: 600 }}>Specialist Orthopedic OPD</div>
                 </div>
                 <div style={{ padding: '0.9rem 1rem', borderRadius: '14px', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0' }}>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-primary)' }}>8 AM – 10 PM</div>
-                  <div style={{ fontSize: '0.76rem', color: '#64748b', fontWeight: 600 }}>Mon – Sat &amp; Sun OPD</div>
+                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-primary)' }}>
+                    {isKandivali ? '8 AM – 10 PM' : 'Thu 12–1 PM'}
+                  </div>
+                  <div style={{ fontSize: '0.76rem', color: '#64748b', fontWeight: 600 }}>
+                    {isKandivali ? 'Mon – Sat & Sun OPD' : 'Other Days: By Appointment'}
+                  </div>
                 </div>
                 <div style={{ padding: '0.9rem 1rem', borderRadius: '14px', backgroundColor: '#f0f9ff', border: '1px solid #bae6fd' }}>
                   <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0369a1' }}>20–30 min</div>
@@ -957,10 +981,25 @@ export const CentreDetail: React.FC = () => {
                     </span>
                     <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8' }}>STEP 01</span>
                   </div>
-                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.45rem' }}>Consultation Hours</h3>
-                  <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>
-                    {centre.timings}. Same-day appointment slots coordinated via our central clinic desk.
-                  </p>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.65rem' }}>Doctor Availability &amp; Timings</h3>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                    <div style={{ padding: '0.6rem 0.78rem', borderRadius: '10px', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}>
+                      <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#15803d' }}>
+                        Thursday (OPD Clinic)
+                      </div>
+                      <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--navy-primary)', marginTop: '0.1rem' }}>
+                        12:00 PM – 1:00 PM (Doctor available)
+                      </div>
+                    </div>
+                    <div style={{ padding: '0.6rem 0.78rem', borderRadius: '10px', backgroundColor: '#fffbeb', border: '1px solid #fde68a' }}>
+                      <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#b45309' }}>
+                        All Other Days
+                      </div>
+                      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#78350f', marginTop: '0.1rem' }}>
+                        By appointment only
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <div style={{ backgroundColor: '#ffffff', borderRadius: '18px', padding: '1.75rem', border: '1px solid #e2e8f0', boxShadow: '0 6px 20px -8px rgba(10, 31, 68, 0.07)' }}>
@@ -983,9 +1022,9 @@ export const CentreDetail: React.FC = () => {
                     </span>
                     <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8' }}>STEP 03</span>
                   </div>
-                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.45rem' }}>Prior Appointment Recommended</h3>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.45rem' }}>Appointment Booking</h3>
                   <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, marginBottom: '0.85rem' }}>
-                    Because Madh / Malad operates as an outreach OPD unit, confirm your slot before visiting via call or WhatsApp.
+                    Doctor consultations run every Thursday (12:00 PM – 1:00 PM); all other days are strictly by appointment only via call or WhatsApp.
                   </p>
                   <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
                     <a href={`tel:${centre.phone}`} style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--blue-brand)', textDecoration: 'none' }}>

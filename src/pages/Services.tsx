@@ -48,7 +48,7 @@ export const Services: React.FC = () => {
     <>
       <SEOHead
         title="Orthopedic Treatments in Mumbai | SOS Clinic"
-        description="Explore orthopedic treatments in Mumbai at SOS Clinic, including joint replacement, ACL repair, spine care, sports injury and pediatric trauma."
+        description="Explore orthopedic treatments in Mumbai at SOS Clinic, including joint replacement, ACL repair, spine care, sports injury, physiotherapy and home care."
         canonicalUrl={`${BUSINESS_INFO.website}/services`}
       />
 

@@ -83,8 +83,8 @@ export const Blog: React.FC = () => {
   return (
     <div className="editorial-blog-page">
       <SEOHead
-        title="Orthopedic Blog & Patient Recovery Guides | SOS Speciality Clinic Mumbai"
-        description="Evidence-based advice, recovery guides, and practical orthopedic insights from our specialist doctors at SOS Speciality Clinic, Mumbai."
+        title="Orthopedic Health Blog & Recovery Guides | SOS Clinic Mumbai"
+        description="Read evidence-based orthopedic advice, recovery timelines, and surgical insights from consultant orthopedic surgeons at SOS Speciality Clinic Mumbai."
         canonicalUrl={`${BUSINESS_INFO.website}/blog`}
         keywords="Orthopedic blog Mumbai, Knee replacement guide, Robotic knee surgery Mumbai, Fast recovery joint replacement, SOS Ortho Clinic"
       />

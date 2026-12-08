@@ -80,8 +80,8 @@ export const Testimonials: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Patient Reviews & 4.5+★ Google Ratings | SOS Speciality Orthopedic Clinic"
-        description="Explore verified 4.5+-star Google reviews for SOS Speciality Orthopedic Clinic in Kandivali West, Mumbai. Expert knee care, spine relief, robotic joint surgery, and in-house X-rays."
+        title="Patient Reviews | SOS Orthopedic Clinic Mumbai"
+        description="Explore verified 4.5+-star Google reviews for SOS Speciality Orthopedic Clinic in Mumbai. Expert knee care, spine relief, robotic joint surgery, and home X-rays."
         canonicalUrl={`${BUSINESS_INFO.website}/testimonials`}
       />
 

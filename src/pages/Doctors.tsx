@@ -31,8 +31,8 @@ export const Doctors: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Our Orthopedic Doctors | SOS Speciality Orthopedic Clinic Mumbai"
-        description="Consult experienced orthopedic surgeons at SOS Speciality Orthopedic Clinic. Specialists in Robotic Joint Replacement, Spine Care, Pediatric Trauma, and Sports Arthroscopy across Mumbai."
+        title="Orthopedic Doctors & Surgeons in Mumbai | SOS Clinic"
+        description="Consult expert orthopedic surgeons in Mumbai at SOS Clinic, specializing in robotic joint replacement, spine surgery, pediatric trauma, and sports medicine."
         canonicalUrl={`${BUSINESS_INFO.website}/doctors`}
       />
 

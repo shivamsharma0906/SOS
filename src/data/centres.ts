@@ -135,7 +135,7 @@ export const centresData: Centre[] = [
     phone: BUSINESS_INFO.phone,
     whatsapp: `91${BUSINESS_INFO.phone}`,
     email: BUSINESS_INFO.email,
-    timings: 'Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available',
+    timings: 'Thursday: 12:00 PM – 1:00 PM (Doctor available) | All other days: By appointment only.',
     mapEmbedUrl: 'https://maps.google.com/maps?q=Raheja+Exotica+Pascal+Wadi+Madh+Mumbai+400061&t=&z=16&ie=UTF8&iwloc=&output=embed',
     photoUrl: '/assets/clinic-madh-malad-outreach.webp',
     facilityPhotos: [
@@ -154,13 +154,13 @@ export const centresData: Centre[] = [
     googleRating: '4.5+',
     targetKeyword: 'Orthopedic Doctor in Madh',
     localOverview: 'SOS Orthopedic Outreach Clinic in Madh, Malad brings specialist orthopedic doctor consultations closer to residents of Madh Island, Pascal Wadi, Marve Road, and Malad West. Operating as a dedicated consultation outreach unit, it offers specialist clinical assessments, fracture reviews, knee and spine pain evaluations, and follow-ups—while connecting seamlessly to our flagship Kandivali West centre for full diagnostic suites and surgical procedures.',
-    directionsInfo: 'Conveniently situated at Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061, along the Madh–Marve Road coastal corridor in Malad West. Prior appointment confirmation helps minimize wait times.',
+    directionsInfo: 'Conveniently situated at Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061, along the Madh–Marve Road coastal corridor in Malad West. Doctor available Thursday 12:00 PM – 1:00 PM; all other days by appointment only.',
     localDoctors: ['dr-maulik-joshi', 'dr-shobit-deshmukh', 'dr-omkar'],
-    features: ['Outreach Orthopedic Consultation', 'Pre & Post-Op Follow-ups', 'Prior Appointment Scheduling', '24/7 Home X-Ray Dispatch', 'Kandivali Surgical Link'],
+    features: ['Thursday 12–1 PM OPD', 'Other Days By Appointment', 'Pre & Post-Op Follow-ups', '24/7 Home X-Ray Dispatch', 'Kandivali Surgical Link'],
     localFaqs: [
       {
         question: 'Where can I consult an orthopedic doctor in Madh?',
-        answer: 'You can consult an SOS orthopedic doctor at our outreach clinic located at Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061. Prior booking via our helpline ensures confirmed specialist availability.'
+        answer: 'You can consult an SOS orthopedic doctor at our outreach clinic located at Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061. Doctor consultations are available every Thursday from 12:00 PM – 1:00 PM, and on all other days by appointment only.'
       },
       {
         question: 'Is SOS Orthopedic Clinic available in Madh, Malad?',
@@ -176,7 +176,7 @@ export const centresData: Centre[] = [
       },
       {
         question: 'What are the consultation days and timings at Madh, Malad?',
-        answer: 'Consultation support runs Monday to Saturday from 8:00 AM to 10:00 PM with Sunday OPD scheduling available by prior appointment. Please call our helpline to confirm your specialist slot before visiting.'
+        answer: `Doctor availability at our Madh, Malad outreach clinic is every Thursday from 12:00 PM – 1:00 PM (doctor available). On all other days, consultations are by appointment only—please call ${BUSINESS_INFO.phone} or message on WhatsApp to schedule your slot.`
       }
     ],
     geo: {

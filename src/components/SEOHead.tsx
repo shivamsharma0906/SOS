@@ -25,8 +25,8 @@ interface SEOHeadProps {
 }
 
 export const SEOHead: React.FC<SEOHeadProps> = ({
-  title = 'SOS Speciality Orthopedic Clinic | Complete Orthopedic Care Mumbai',
-  description = 'SOS Speciality Orthopedic Clinic - Expert treatment for Bone, Joint, Spine & Sports Injuries in Mumbai (Borivali, Kandivali, Malad, Goregaon, Andheri). 24/7 Home X-Ray Service.',
+  title = 'Orthopedic Clinic in Mumbai | SOS Speciality',
+  description = 'SOS Orthopedic Clinic in Mumbai offers expert care for bone, joint, spine and sports injuries, with consultations and 24/7 home X-ray services.',
   keywords = 'Orthopedic Doctor Mumbai, Home X-Ray Service Borivali, Spine Care Kandivali, Joint Replacement Malad, Sports Injury Specialist Goregaon, Bone Care Andheri, SOS Ortho',
   canonicalUrl,
   noIndex = false,

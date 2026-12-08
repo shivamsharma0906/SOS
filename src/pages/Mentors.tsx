@@ -25,8 +25,8 @@ export const Mentors: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Our Mentors & Surgical Faculty | SOS Speciality Orthopedic Clinic Mumbai"
-        description="Distinguished academic mentors and senior surgical faculty providing clinical governance, cutting-edge surgical masterclasses, and quality oversight at SOS Speciality Orthopedic Clinic Mumbai."
+        title="Surgical Faculty & Mentors | SOS Orthopedic Clinic"
+        description="Distinguished orthopedic academic mentors and senior surgical faculty guiding clinical excellence and surgical governance at SOS Orthopedic Clinic."
         canonicalUrl={`${BUSINESS_INFO.website}/mentors`}
       />
 

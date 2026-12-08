@@ -51,8 +51,8 @@ export const About: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="About SOS Speciality Orthopedic Clinic | Geriatric & Specialized Orthopedic Care"
-        description="SOS was founded by practicing orthopedic surgeons to provide accessible, patient-first musculoskeletal care, joint preservation, and 24/7 doorstep diagnostics."
+        title="About SOS Orthopedic Clinic | Specialized Bone & Joint Care"
+        description="Learn about SOS Orthopedic Clinic in Mumbai. Founded by senior surgeons to deliver patient-first joint preservation and 24/7 doorstep diagnostics."
         canonicalUrl={`${BUSINESS_INFO.website}/about`}
       />
 

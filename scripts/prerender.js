@@ -2505,7 +2505,7 @@ ${prerenderNavbarHtml}
     <header style="margin-bottom: 3rem;">
       <h1 style="font-size: 2.35rem; font-weight: 800; color: #07152e; margin-bottom: 1rem; line-height: 1.2;">Orthopedic Doctor and Consultation in Madh, Malad – SOS</h1>
       <p style="font-size: 1.1rem; color: #475569; line-height: 1.7; max-width: 820px;">SOS Orthopedic Outreach Clinic at Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061 offers specialist orthopedic doctor consultations for Madh Island and Malad West patients, supported by our full surgical centre in Kandivali West.</p>
-      <p style="font-weight: 700; color: #07152e;">Timings: Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available (Prior appointment recommended) | Helpline: 093211 44580</p>
+      <p style="font-weight: 700; color: #07152e;">Doctor Availability: Thursday 12:00 PM – 1:00 PM (Doctor available) | All other days: By appointment only | Helpline: 093211 44580</p>
       <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
         <a href="/contact" style="display: inline-block; padding: 0.75rem 1.5rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700;">Book Appointment</a>
         <a href="tel:09321144580" style="display: inline-block; padding: 0.75rem 1.5rem; background: #f1f5f9; color: #07152e; text-decoration: none; border-radius: 8px; font-weight: 700;">Call 093211 44580</a>
@@ -2531,7 +2531,7 @@ ${prerenderNavbarHtml}
     </section>
     <section style="margin-bottom: 2.5rem;">
       <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Consultation Timings and Appointment Information</h2>
-      <p style="color: #475569; line-height: 1.7;">Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available. Prior appointment confirmation via 093211 44580 or WhatsApp is recommended for outreach visits.</p>
+      <p style="color: #475569; line-height: 1.7;"><strong>Thursday:</strong> 12:00 PM – 1:00 PM (Doctor available) &bull; <strong>All other days:</strong> By appointment only. Call 093211 44580 or WhatsApp to book your consultation.</p>
     </section>
     <section style="margin-bottom: 2.5rem;">
       <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Where Is SOS Orthopedic Outreach Clinic Located in Madh, Malad?</h2>
@@ -2539,7 +2539,7 @@ ${prerenderNavbarHtml}
     </section>
     <section style="margin-bottom: 2.5rem;">
       <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Frequently Asked Questions</h2>
-      <p style="color: #475569; line-height: 1.7;"><strong>Where can I consult an orthopedic doctor in Madh?</strong> At SOS Orthopedic Outreach Clinic, Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061 by prior appointment via 093211 44580.</p>
+      <p style="color: #475569; line-height: 1.7;"><strong>Where can I consult an orthopedic doctor in Madh?</strong> At SOS Orthopedic Outreach Clinic, Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061. Doctor available every Thursday (12:00 PM – 1:00 PM) and on all other days by appointment via 093211 44580.</p>
     </section>
     <section>
       <h2 style="font-size: 1.65rem; font-weight: 800; color: #07152e; margin-bottom: 0.75rem;">Book Your Orthopedic Consultation in Madh, Malad</h2>
@@ -2611,7 +2611,7 @@ ${prerenderNavbarHtml}
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">
           <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;">Madh, Malad Outreach Clinic</h3>
           <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.75rem;">Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061</p>
-          <p style="color: #475569; font-size: 0.88rem; margin-bottom: 1rem;">OPD Timings: Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available</p>
+          <p style="color: #475569; font-size: 0.88rem; margin-bottom: 1rem;">Thursday: 12:00 PM – 1:00 PM (Doctor available) | All other days: By appointment only</p>
           <a href="/centres/madh-malad" style="color: #0284c7; font-weight: 600; text-decoration: none;">View Madh / Malad Outreach &rarr;</a>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">

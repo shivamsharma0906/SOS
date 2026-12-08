@@ -142,7 +142,7 @@ export const Navbar: React.FC = () => {
       subLinks: [
         { name: 'All Mumbai Centres', path: '/centres', desc: 'Compare centres & service coverage' },
         { name: 'Kandivali West Centre', path: '/centres/kandivali-west', desc: 'Mahavir Majesty, Link Rd • 10 AM – 8 PM', group: 'clinic', badge: 'Primary OPD', icon: 'building' },
-        { name: 'Madh / Malad Outreach', path: '/centres/madh-malad', desc: 'Raheja Exotica, Madh • Scheduled OPD', group: 'clinic', badge: 'Outreach', icon: 'pin' }
+        { name: 'Madh / Malad Outreach', path: '/centres/madh-malad', desc: 'Raheja Exotica • Thu 12–1 PM | By Appt', group: 'clinic', badge: 'Outreach', icon: 'pin' }
       ]
     },
     { name: 'Blog', path: '/blog' },
