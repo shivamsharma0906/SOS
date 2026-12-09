@@ -290,7 +290,7 @@ export const CentreCard: React.FC<CentreCardProps> = ({ centre }) => {
             padding: 1.15rem 1rem !important;
           }
           .centre-media-box {
-            height: 180px !important;
+            height: 220px !important;
           }
         }
         @media (max-width: 360px) {

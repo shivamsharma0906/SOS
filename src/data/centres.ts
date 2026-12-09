@@ -75,7 +75,7 @@ export const centresData: Centre[] = [
         url: '/assets/kandivali-clinic-exterior.webp',
         alt: 'SOS Speciality Orthopedic Clinic exterior and storefront in Kandivali West, Mumbai',
         label: 'Clinic Exterior & Entrance – Kandivali West',
-        objectPosition: 'center 25%'
+        objectPosition: 'center top'
       },
       {
         url: '/assets/kandivali-waiting-lounge.webp',
@@ -90,7 +90,7 @@ export const centresData: Centre[] = [
         objectPosition: 'center 45%'
       }
     ],
-    imagePosition: 'center 25%',
+    imagePosition: 'center top',
     googleRating: '4.5+',
     targetKeyword: 'Orthopedic Doctor Kandivali West',
     localOverview: 'SOS Speciality Orthopedic Clinic in Kandivali West is our primary operational orthopedic centre serving patients across Western Mumbai. Equipped with dedicated consultation suites, digital radiography support, physiotherapy evaluation, and emergency fracture triage, the centre provides evidence-based conservative and surgical care for knee arthritis, spine disorders, ligament injuries, and acute trauma.',
@@ -149,7 +149,7 @@ export const centresData: Centre[] = [
         url: '/assets/madh-clinic-entrance.webp',
         alt: 'SOS Speciality Orthopedic Clinic outreach entrance at Raheja Exotica Club House, Madh, Malad West',
         label: 'Outreach Entrance – Raheja Exotica, Madh',
-        objectPosition: 'center 45%'
+        objectPosition: 'center 25%'
       },
       {
         url: '/assets/madh-doctor-consultation.webp',
@@ -164,7 +164,7 @@ export const centresData: Centre[] = [
         objectPosition: 'center 20%'
       }
     ],
-    imagePosition: 'center 45%',
+    imagePosition: 'center 25%',
     googleRating: '4.5+',
     targetKeyword: 'Orthopedic Doctor in Madh',
     localOverview: 'SOS Orthopedic Outreach Clinic in Madh, Malad brings specialist orthopedic doctor consultations closer to residents of Madh Island, Pascal Wadi, Marve Road, and Malad West. Operating as a dedicated consultation outreach unit, it offers specialist clinical assessments, fracture reviews, knee and spine pain evaluations, and follow-ups—while connecting seamlessly to our flagship Kandivali West centre for full diagnostic suites and surgical procedures.',

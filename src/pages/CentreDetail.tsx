@@ -11,7 +11,7 @@ import { SEOHead } from '../components/SEOHead';
 import { DoctorCard } from '../components/DoctorCard';
 import { AppointmentModal } from '../components/AppointmentModal';
 import { MedicalCrossMotif } from '../components/DecorativeMotif';
-import { centresData } from '../data/centres';
+import { centresData, Centre } from '../data/centres';
 import { doctorsData } from '../data/doctors';
 import { BUSINESS_INFO } from '../config/business';
 
@@ -23,6 +23,95 @@ interface TreatmentItem {
   icon: 'joint' | 'acl' | 'spine' | 'sports';
   tag: string;
 }
+
+interface FacilityPhotoGalleryProps {
+  photos: NonNullable<Centre['facilityPhotos']>;
+  badgeLabel: string;
+  containerStyle?: React.CSSProperties;
+}
+
+const FacilityPhotoGallery: React.FC<FacilityPhotoGalleryProps> = ({
+  photos,
+  badgeLabel,
+  containerStyle,
+}) => (
+  <div
+    className={photos.length >= 3 ? 'centre-detail-gallery-3' : 'centre-detail-treatments-4'}
+    style={{
+      display: 'grid',
+      gridTemplateColumns: photos.length >= 3 ? 'repeat(3, minmax(0, 1fr))' : 'repeat(2, minmax(0, 1fr))',
+      gap: '1.5rem',
+      ...containerStyle,
+    }}
+  >
+    {photos.map((photo, idx) => (
+      <div
+        key={idx}
+        className="centre-card-hover cd-gallery-card"
+        style={{
+          backgroundColor: '#ffffff',
+          borderRadius: '18px',
+          overflow: 'hidden',
+          border: '1px solid #e2e8f0',
+          boxShadow: '0 8px 24px -8px rgba(10, 31, 68, 0.08)',
+          transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+          display: 'flex',
+          flexDirection: 'column',
+          height: '100%',
+        }}
+      >
+        <div className="cd-gallery-img-wrap" style={{ overflow: 'hidden', position: 'relative', backgroundColor: '#f1f5f9' }}>
+          <img
+            className="cd-gallery-img"
+            src={photo.url}
+            alt={photo.alt}
+            style={{
+              width: '100%',
+              aspectRatio: '4 / 3',
+              objectFit: 'cover',
+              objectPosition: photo.objectPosition || 'center center',
+              display: 'block',
+            }}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div
+          className="cd-gallery-caption"
+          style={{
+            padding: '0.95rem 1.15rem',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.35rem',
+            flexGrow: 1,
+          }}
+        >
+          <span
+            className="cd-gallery-badge"
+            style={{
+              alignSelf: 'flex-start',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.3rem',
+              backgroundColor: '#eff6ff',
+              color: 'var(--blue-brand-text, #0369a1)',
+              padding: '0.2rem 0.55rem',
+              borderRadius: '999px',
+              fontSize: '0.66rem',
+              fontWeight: 700,
+              letterSpacing: '0.02em',
+            }}
+          >
+            <Camera size={11} aria-hidden="true" /> {badgeLabel}
+          </span>
+          <div className="cd-gallery-label" style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--navy-primary)', lineHeight: 1.35 }}>
+            {photo.label}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+);
 
 export const CentreDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -472,6 +561,7 @@ export const CentreDetail: React.FC = () => {
             {/* Right Framed Clinic Visual Card */}
             <div style={{ position: 'relative' }}>
               <div
+                className="cd-hero-card"
                 style={{
                   borderRadius: '24px',
                   overflow: 'hidden',
@@ -511,11 +601,11 @@ export const CentreDetail: React.FC = () => {
                     color: '#ffffff'
                   }}
                 >
-                  <div>
-                    <div style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#38bdf8' }}>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div className="cd-hero-overlay-eyebrow" style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#38bdf8' }}>
                       {isKandivali ? 'Ground Floor Clinic • Wheelchair Friendly' : 'Coastal Outreach Clinic • Prior Booking'}
                     </div>
-                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#ffffff', marginTop: '0.12rem' }}>
+                    <div className="cd-hero-overlay-title" style={{ fontSize: '0.88rem', fontWeight: 700, color: '#ffffff', marginTop: '0.12rem', lineHeight: 1.35 }}>
                       {centre.landmark}
                     </div>
                   </div>
@@ -906,62 +996,11 @@ export const CentreDetail: React.FC = () => {
               </div>
 
               {centre.facilityPhotos && (
-                <div
-                  className="centre-detail-gallery-3"
-                  style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '1.5rem', marginBottom: '2.25rem' }}
-                >
-                  {centre.facilityPhotos.map((photo, idx) => (
-                    <div
-                      key={idx}
-                      className="centre-card-hover"
-                      style={{
-                        backgroundColor: '#ffffff',
-                        borderRadius: '18px',
-                        overflow: 'hidden',
-                        border: '1px solid #e2e8f0',
-                        boxShadow: '0 8px 24px -8px rgba(10, 31, 68, 0.08)',
-                        transition: 'transform 0.2s ease, box-shadow 0.2s ease'
-                      }}
-                    >
-                      <div style={{ overflow: 'hidden', position: 'relative' }}>
-                        <img
-                          src={photo.url}
-                          alt={photo.alt}
-                          style={{
-                            width: '100%',
-                            height: '235px',
-                            objectFit: 'cover',
-                            objectPosition: photo.objectPosition || 'center center',
-                            display: 'block'
-                          }}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span
-                          style={{
-                            position: 'absolute',
-                            top: '0.75rem',
-                            left: '0.75rem',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.3rem',
-                            backgroundColor: 'rgba(10, 25, 55, 0.78)',
-                            color: '#ffffff',
-                            padding: '0.24rem 0.6rem',
-                            borderRadius: '999px',
-                            fontSize: '0.68rem',
-                            fontWeight: 700
-                          }}
-                        >
-                          <Camera size={11} /> Clinic Space
-                        </span>
-                      </div>
-                      <div style={{ padding: '0.95rem 1.15rem', fontWeight: 700, fontSize: '0.88rem', color: 'var(--navy-primary)' }}>
-                        {photo.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <FacilityPhotoGallery
+                  photos={centre.facilityPhotos}
+                  badgeLabel="Clinic Space"
+                  containerStyle={{ marginBottom: '2.25rem' }}
+                />
               )}
 
               <div
@@ -1071,68 +1110,11 @@ export const CentreDetail: React.FC = () => {
               </div>
 
               {centre.facilityPhotos && (
-                <div
-                  className={centre.facilityPhotos.length >= 3 ? 'centre-detail-gallery-3' : 'centre-detail-treatments-4'}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: centre.facilityPhotos.length >= 3 ? 'repeat(3, minmax(0, 1fr))' : 'repeat(2, minmax(0, 1fr))',
-                    gap: '1.5rem',
-                    maxWidth: '1120px',
-                    margin: '0 auto'
-                  }}
-                >
-                  {centre.facilityPhotos.map((photo, idx) => (
-                    <div
-                      key={idx}
-                      className="centre-card-hover"
-                      style={{
-                        backgroundColor: '#ffffff',
-                        borderRadius: '18px',
-                        overflow: 'hidden',
-                        border: '1px solid #e2e8f0',
-                        boxShadow: '0 8px 24px -8px rgba(10, 31, 68, 0.08)',
-                        transition: 'transform 0.2s ease, box-shadow 0.2s ease'
-                      }}
-                    >
-                      <div style={{ overflow: 'hidden', position: 'relative' }}>
-                        <img
-                          src={photo.url}
-                          alt={photo.alt}
-                          style={{
-                            width: '100%',
-                            height: '235px',
-                            objectFit: 'cover',
-                            objectPosition: photo.objectPosition || 'center center',
-                            display: 'block'
-                          }}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span
-                          style={{
-                            position: 'absolute',
-                            top: '0.75rem',
-                            left: '0.75rem',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.3rem',
-                            backgroundColor: 'rgba(10, 25, 55, 0.78)',
-                            color: '#ffffff',
-                            padding: '0.24rem 0.6rem',
-                            borderRadius: '999px',
-                            fontSize: '0.68rem',
-                            fontWeight: 700
-                          }}
-                        >
-                          <Camera size={11} /> Outreach Space
-                        </span>
-                      </div>
-                      <div style={{ padding: '0.95rem 1.15rem', fontWeight: 700, fontSize: '0.88rem', color: 'var(--navy-primary)' }}>
-                        {photo.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <FacilityPhotoGallery
+                  photos={centre.facilityPhotos}
+                  badgeLabel="Outreach Space"
+                  containerStyle={{ maxWidth: '1120px', margin: '0 auto' }}
+                />
               )}
             </>
           )}
@@ -1458,6 +1440,14 @@ export const CentreDetail: React.FC = () => {
           .centre-detail-gallery-3 {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
           }
+          .centre-detail-gallery-3 > .cd-gallery-card:first-child:nth-last-child(3) {
+            grid-column: 1 / -1 !important;
+          }
+          .centre-detail-gallery-3 > .cd-gallery-card:first-child:nth-last-child(3) .cd-gallery-img {
+            aspect-ratio: auto !important;
+            height: auto !important;
+            max-height: 380px !important;
+          }
           .centre-detail-facilities-4 {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
           }
@@ -1483,15 +1473,30 @@ export const CentreDetail: React.FC = () => {
           .cd-section {
             padding: 2.75rem 0 !important;
           }
+          .cd-hero-card {
+            border-radius: 18px !important;
+          }
           .cd-hero-img {
-            height: 265px !important;
+            height: auto !important;
+            max-height: 410px !important;
           }
           .cd-hero-overlay {
-            left: 0.65rem !important;
-            right: 0.65rem !important;
-            bottom: 0.65rem !important;
-            padding: 0.65rem 0.8rem !important;
-            flex-wrap: wrap !important;
+            position: static !important;
+            border-radius: 0 !important;
+            border: none !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+            background-color: #0a1937 !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            padding: 0.85rem 1rem !important;
+            flex-wrap: nowrap !important;
+            gap: 0.75rem !important;
+          }
+          .cd-hero-overlay-eyebrow {
+            font-size: 0.64rem !important;
+          }
+          .cd-hero-overlay-title {
+            font-size: 0.82rem !important;
           }
           .cd-map-frame-wrap,
           .cd-map-iframe {
@@ -1501,10 +1506,35 @@ export const CentreDetail: React.FC = () => {
         }
         @media (max-width: 640px) {
           .centre-detail-doctors-grid,
-          .centre-detail-gallery-3,
           .centre-detail-treatments-4,
           .centre-detail-treatments-5 {
             grid-template-columns: 1fr !important;
+          }
+          .centre-detail-gallery-3 {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 0.75rem !important;
+          }
+          .centre-detail-gallery-3 > .cd-gallery-card:first-child:nth-last-child(3) .cd-gallery-img {
+            max-height: 360px !important;
+          }
+          .cd-gallery-card {
+            border-radius: 14px !important;
+          }
+          .cd-gallery-img {
+            aspect-ratio: 5 / 4 !important;
+            height: auto !important;
+          }
+          .cd-gallery-caption {
+            padding: 0.7rem 0.75rem !important;
+            gap: 0.3rem !important;
+          }
+          .cd-gallery-badge {
+            font-size: 0.6rem !important;
+            padding: 0.16rem 0.45rem !important;
+          }
+          .cd-gallery-label {
+            font-size: 0.78rem !important;
+            line-height: 1.32 !important;
           }
           .centre-detail-facilities-4 {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -1565,9 +1595,6 @@ export const CentreDetail: React.FC = () => {
           }
         }
         @media (max-width: 540px) {
-          .cd-hero-img {
-            height: 235px !important;
-          }
           .cd-hero-actions {
             display: grid !important;
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
