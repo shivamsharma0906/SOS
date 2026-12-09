@@ -47,7 +47,9 @@ export const CentreDetail: React.FC = () => {
   const isOutreach = centre.type === 'outreach-clinic';
   const isKandivali = centre.id === 'kandivali';
   const consultingDoctors = doctorsData.filter(d => centre.localDoctors.includes(d.id));
-  const googleMapsDirectionsUrl = `https://maps.google.com/?q=${encodeURIComponent(`${centre.name} ${centre.address}`)}`;
+  const googleMapsDirectionsUrl =
+    centre.mapDirectionsUrl ||
+    `https://maps.google.com/?q=${encodeURIComponent(`${centre.name} ${centre.address}`)}`;
   const whatsappUrl = `https://wa.me/${centre.whatsapp}?text=${encodeURIComponent(`Hello SOS ${centre.name}, I would like to book an orthopedic consultation.`)}`;
 
   const pageTitle = centre.metaTitle || `${centre.name} | SOS`;

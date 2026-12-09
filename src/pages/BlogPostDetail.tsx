@@ -806,11 +806,11 @@ const SciaticaPainArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
         <p>{sciatica.whatCauses.paragraphs[0]}</p>
         <p>{sciatica.whatCauses.paragraphs[1]}</p>
         <p>
-          Some patients experience sciatica alongside Back Pain Treatment concerns because the underlying spinal problem affects both the lower back and the leg. However, not all{' '}
-          <Link to="/blog/back-pain-in-young-adults" className="blog-internal-link">
-            lower back pain
-          </Link>{' '}
-          is sciatica. A Spine Specialist can evaluate whether a spinal condition is responsible for the symptoms and recommend appropriate spine care.
+          Some patients experience sciatica alongside Back Pain Treatment concerns because the underlying spinal problem affects both the lower back and the leg. However, not all lower back pain is sciatica. A Spine Specialist can evaluate whether a spinal condition is responsible for the symptoms and recommend appropriate{' '}
+          <Link to="/services/spine-care" className="blog-internal-link">
+            spine care
+          </Link>
+          .
         </p>
         <p>{sciatica.whatCauses.paragraphs[3]}</p>
       </section>
@@ -820,9 +820,16 @@ const SciaticaPainArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
         <h2 id="section-common-symptoms" className="blog-h2">
           {sciatica.commonSymptoms.heading}
         </h2>
-        {sciatica.commonSymptoms.paragraphs.map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
+        <p>{sciatica.commonSymptoms.paragraphs[0]}</p>
+        <p>{sciatica.commonSymptoms.paragraphs[1]}</p>
+        <p>
+          The discomfort may become worse after prolonged sitting, bending forward, twisting, coughing or sneezing. Patients experiencing{' '}
+          <Link to="/blog/back-pain-in-young-adults" className="blog-internal-link">
+            Lower Back Pain
+          </Link>{' '}
+          Treatment concerns should also mention any pain that travels into the leg, as this may help the doctor assess possible nerve involvement.
+        </p>
+        <p>{sciatica.commonSymptoms.paragraphs[3]}</p>
       </section>
 
       {/* Section 4: How Is Sciatica Diagnosed? */}
@@ -830,9 +837,16 @@ const SciaticaPainArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
         <h2 id="section-how-diagnosed" className="blog-h2">
           {sciatica.howDiagnosed.heading}
         </h2>
-        {sciatica.howDiagnosed.paragraphs.map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
+        <p>{sciatica.howDiagnosed.paragraphs[0]}</p>
+        <p>{sciatica.howDiagnosed.paragraphs[1]}</p>
+        <p>
+          Imaging tests are not required for every patient. However, if the symptoms are severe, persistent or accompanied by concerning signs, the doctor may recommend an MRI or other investigations to identify the underlying spinal condition. A{' '}
+          <Link to="/doctors" className="blog-internal-link">
+            Spine Surgeon
+          </Link>{' '}
+          may review the findings to determine whether a structural problem is contributing to the symptoms.
+        </p>
+        <p>{sciatica.howDiagnosed.paragraphs[3]}</p>
       </section>
 
       {/* Section 5: Sciatica Treatment Options for Lasting Relief */}
@@ -845,7 +859,18 @@ const SciaticaPainArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
         {sciatica.treatmentOptions.subsections.map((sub, idx) => (
           <div key={idx} className="blog-subsection">
             <h3 className="blog-h3">{sub.heading}</h3>
-            {idx === 2 ? (
+            {idx === 1 ? (
+              <>
+                <p>
+                  Cold packs may help reduce discomfort during an acute flare-up, while gentle heat may relax tight muscles and ease stiffness. Packs should be wrapped in a towel and applied for short periods to protect the skin. Direct contact with very hot or cold surfaces should be avoided, particularly where sensation is reduced. For more information about{' '}
+                  <Link to="/" className="blog-internal-link">
+                    orthopaedic care
+                  </Link>
+                  , patients can visit the clinic's website.
+                </p>
+                <p>{sub.paragraphs[1]}</p>
+              </>
+            ) : idx === 2 ? (
               <>
                 <p>{sub.paragraphs[0]}</p>
                 <p>
@@ -853,11 +878,7 @@ const SciaticaPainArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
                   <Link to="/services/physiotherapy" className="blog-internal-link">
                     physiotherapy and rehabilitation programme
                   </Link>{' '}
-                  can help improve flexibility, support the muscles around the spine and gradually restore daily movement. Patients with persistent Lower Back Pain Treatment needs may also benefit from learning safer movement techniques and ways to manage physical strain. Patients who find it difficult to travel to the clinic can also explore{' '}
-                  <Link to="/services/home-services" className="blog-internal-link">
-                    home-based healthcare support
-                  </Link>
-                  .
+                  can help improve flexibility, support the muscles around the spine and gradually restore daily movement. Patients with persistent Lower Back Pain Treatment needs may also benefit from learning safer movement techniques and ways to manage physical strain.
                 </p>
               </>
             ) : (
@@ -893,11 +914,11 @@ const SciaticaPainArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
         <p>{sciatica.whenToSeeDoctor.paragraphs[1]}</p>
         <p>{sciatica.whenToSeeDoctor.paragraphs[2]}</p>
         <p>
-          You can learn more about the{' '}
-          <Link to="/about" className="blog-internal-link">
-            orthopaedic team and its approach to patient care
-          </Link>{' '}
-          at SOS Speciality Orthopedic Clinic.
+          You can learn more about the orthopaedic team and its approach to patient care at{' '}
+          <Link to="/contact" className="blog-internal-link">
+            SOS Speciality Orthopedic Clinic
+          </Link>
+          .
         </p>
       </section>
     </>

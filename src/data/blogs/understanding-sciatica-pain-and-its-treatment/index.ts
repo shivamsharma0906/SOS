@@ -125,7 +125,7 @@ export const sciaticaPainPost: BlogPost = {
             heading: 'Physiotherapy and Exercise',
             paragraphs: [
               'A tailored physiotherapy programme may include gentle stretching, mobility exercises, strengthening and posture guidance. Exercises should be selected according to the patient\'s condition because movements that help one person may aggravate symptoms in another.',
-              'A guided physiotherapy and rehabilitation programme can help improve flexibility, support the muscles around the spine and gradually restore daily movement. Patients with persistent Lower Back Pain Treatment needs may also benefit from learning safer movement techniques and ways to manage physical strain. Patients who find it difficult to travel to the clinic can also explore home-based healthcare support.'
+              'A guided physiotherapy and rehabilitation programme can help improve flexibility, support the muscles around the spine and gradually restore daily movement. Patients with persistent Lower Back Pain Treatment needs may also benefit from learning safer movement techniques and ways to manage physical strain.'
             ]
           },
           {

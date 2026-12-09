@@ -12,7 +12,9 @@ export const CentreCard: React.FC<CentreCardProps> = ({ centre }) => {
   const isOutreach = centre.type === 'outreach-clinic';
   const isUpcoming = centre.status === 'opening-soon';
 
-  const googleMapsUrl = `https://maps.google.com/?q=${encodeURIComponent(`${centre.name} ${centre.address}`)}`;
+  const googleMapsUrl =
+    centre.mapDirectionsUrl ||
+    `https://maps.google.com/?q=${encodeURIComponent(`${centre.name} ${centre.address}`)}`;
 
   return (
     <div

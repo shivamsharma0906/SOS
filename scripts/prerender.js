@@ -1941,7 +1941,7 @@ ${prerenderNavbarHtml}
               <h2 class="blog-h2">What Causes Sciatica Pain?</h2>
               <p>A herniated or slipped disc in the lower spine is one of the common causes of sciatica. The soft inner material of a spinal disc may push through its outer layer and irritate a nearby nerve root. This can cause pain that travels from the lower back into the buttock and leg. Depending on the diagnosis, Slipped Disc Treatment may involve non-surgical care or, in selected cases, further medical intervention.</p>
               <p>Age-related changes can also contribute to nerve compression. Lumbar spinal stenosis occurs when the spaces within the lower spinal canal become narrower, potentially placing pressure on nearby nerves. Another possible cause is spondylolisthesis, where one vertebra slips forward over the bone below it.</p>
-              <p>Some patients experience sciatica alongside Back Pain Treatment concerns because the underlying spinal problem affects both the lower back and the leg. However, not all <a href="/blog/back-pain-in-young-adults" class="blog-internal-link">lower back pain</a> is sciatica. A Spine Specialist can evaluate whether a spinal condition is responsible for the symptoms and recommend appropriate spine care.</p>
+              <p>Some patients experience sciatica alongside Back Pain Treatment concerns because the underlying spinal problem affects both the lower back and the leg. However, not all lower back pain is sciatica. A Spine Specialist can evaluate whether a spinal condition is responsible for the symptoms and recommend appropriate <a href="/services/spine-care" class="blog-internal-link">spine care</a>.</p>
               <p>Muscle tightness or injury around the hip and buttock may sometimes produce similar discomfort, although this is not necessarily true nerve-related sciatica. Identifying the source of pain is important because different conditions may require different treatment approaches.</p>
             </section>
 
@@ -1949,7 +1949,7 @@ ${prerenderNavbarHtml}
               <h2 class="blog-h2">Common Symptoms of Sciatica</h2>
               <p>The symptoms of sciatica vary depending on which nerve root is affected and how severely it is irritated. The most recognised symptom is pain that begins in the lower back or buttock and travels down the back or side of the leg. It may feel sharp, shooting, burning or like an electric shock.</p>
               <p>Tingling or a pins-and-needles sensation may occur in the leg or foot. Some patients also experience numbness or reduced strength in the affected leg. These symptoms can make walking, climbing stairs or standing for extended periods difficult.</p>
-              <p>The discomfort may become worse after prolonged sitting, bending forward, twisting, coughing or sneezing. Patients experiencing Lower Back Pain Treatment concerns should also mention any pain that travels into the leg, as this may help the doctor assess possible nerve involvement.</p>
+              <p>The discomfort may become worse after prolonged sitting, bending forward, twisting, coughing or sneezing. Patients experiencing <a href="/blog/back-pain-in-young-adults" class="blog-internal-link">Lower Back Pain</a> Treatment concerns should also mention any pain that travels into the leg, as this may help the doctor assess possible nerve involvement.</p>
               <p>A Spine Doctor can examine the pattern of pain, muscle strength, reflexes and sensation to determine whether the symptoms may be related to sciatica.</p>
             </section>
 
@@ -1957,7 +1957,7 @@ ${prerenderNavbarHtml}
               <h2 class="blog-h2">How Is Sciatica Diagnosed?</h2>
               <p>Diagnosis usually begins with a discussion of the patient's symptoms, medical history and daily activities. The doctor may ask when the pain started, where it travels, which activities make it worse and whether the patient experiences numbness, tingling or muscle weakness.</p>
               <p>A physical and neurological examination may involve assessing the patient's posture, walking ability, reflexes, muscle strength and sensation in the legs. The doctor may also perform specific movement tests to check for signs of nerve irritation or compression.</p>
-              <p>Imaging tests are not required for every patient. However, if the symptoms are severe, persistent or accompanied by concerning signs, the doctor may recommend an MRI or other investigations to identify the underlying spinal condition. A Spine Surgeon may review the findings to determine whether a structural problem is contributing to the symptoms.</p>
+              <p>Imaging tests are not required for every patient. However, if the symptoms are severe, persistent or accompanied by concerning signs, the doctor may recommend an MRI or other investigations to identify the underlying spinal condition. A <a href="/doctors" class="blog-internal-link">Spine Surgeon</a> may review the findings to determine whether a structural problem is contributing to the symptoms.</p>
               <p>If a slipped disc is suspected, the evaluation helps determine the most appropriate Slipped Disc Treatment based on the patient's diagnosis, symptom severity and response to initial treatment. Options may include conservative management, additional medical procedures or surgery in selected cases.</p>
             </section>
 
@@ -1973,14 +1973,14 @@ ${prerenderNavbarHtml}
 
               <div class="blog-subsection">
                 <h3 class="blog-h3">Cold and Heat Therapy</h3>
-                <p>Cold packs may help reduce discomfort during an acute flare-up, while gentle heat may relax tight muscles and ease stiffness. Packs should be wrapped in a towel and applied for short periods to protect the skin. Direct contact with very hot or cold surfaces should be avoided, particularly where sensation is reduced. For more information about orthopaedic care, patients can visit the clinic's website.</p>
+                <p>Cold packs may help reduce discomfort during an acute flare-up, while gentle heat may relax tight muscles and ease stiffness. Packs should be wrapped in a towel and applied for short periods to protect the skin. Direct contact with very hot or cold surfaces should be avoided, particularly where sensation is reduced. For more information about <a href="/" class="blog-internal-link">orthopaedic care</a>, patients can visit the clinic's website.</p>
                 <p>These measures may provide temporary comfort, but they do not correct the underlying cause of nerve compression. Patients experiencing recurring symptoms should seek an assessment from a Spine Doctor rather than relying only on home remedies.</p>
               </div>
 
               <div class="blog-subsection">
                 <h3 class="blog-h3">Physiotherapy and Exercise</h3>
                 <p>A tailored physiotherapy programme may include gentle stretching, mobility exercises, strengthening and posture guidance. Exercises should be selected according to the patient's condition because movements that help one person may aggravate symptoms in another.</p>
-                <p>A guided <a href="/services/physiotherapy" class="blog-internal-link">physiotherapy and rehabilitation programme</a> can help improve flexibility, support the muscles around the spine and gradually restore daily movement. Patients with persistent Lower Back Pain Treatment needs may also benefit from learning safer movement techniques and ways to manage physical strain. Patients who find it difficult to travel to the clinic can also explore <a href="/services/home-services" class="blog-internal-link">home-based healthcare support</a>.</p>
+                <p>A guided <a href="/services/physiotherapy" class="blog-internal-link">physiotherapy and rehabilitation programme</a> can help improve flexibility, support the muscles around the spine and gradually restore daily movement. Patients with persistent Lower Back Pain Treatment needs may also benefit from learning safer movement techniques and ways to manage physical strain.</p>
               </div>
 
               <div class="blog-subsection">
@@ -2010,7 +2010,7 @@ ${prerenderNavbarHtml}
               <p>Medical evaluation is advisable when pain travels from the lower back into the leg, keeps returning or begins interfering with sleep, walking or everyday activities. Patients should also seek assessment if tingling, numbness or weakness develops or becomes more noticeable.</p>
               <p>New loss of bladder or bowel control, numbness around the groin or saddle area, or severe or progressive weakness in the legs requires urgent medical assessment. These symptoms may indicate serious nerve compression and should not be managed at home.</p>
               <p>If symptoms continue despite initial care, a Spine Specialist can review the diagnosis and discuss whether further investigations or a different treatment approach are needed. Patients considering Slipped Disc Treatment should have the underlying cause confirmed before deciding on a treatment option.</p>
-              <p>You can learn more about the <a href="/about" class="blog-internal-link">orthopaedic team and its approach to patient care</a> at SOS Speciality Orthopedic Clinic.</p>
+              <p>You can learn more about the orthopaedic team and its approach to patient care at <a href="/contact" class="blog-internal-link">SOS Speciality Orthopedic Clinic</a>.</p>
             </section>
 
             <section class="blog-content-section blog-faq-section">

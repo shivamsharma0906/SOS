@@ -32,6 +32,7 @@ export interface Centre {
   email: string;
   timings: string;
   mapEmbedUrl: string;
+  mapDirectionsUrl?: string;
   photoUrl: string;
   facilityPhotos?: { url: string; alt: string; label: string; objectPosition?: string }[];
   googleRating: string;
@@ -66,7 +67,8 @@ export const centresData: Centre[] = [
     whatsapp: `91${BUSINESS_INFO.phone}`,
     email: BUSINESS_INFO.email,
     timings: 'Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available',
-    mapEmbedUrl: 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sMahavir+Majesty+Kandivali+West+Mumbai!6i16',
+    mapEmbedUrl: 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sSOS+Speciality+Orthopedic+Clinic,+Shop+no.3,+Mahavir+Majesty,+MG+Rd,+Kandivali,+Kamala+Nagar,+Bhagat+Colony,+Kandivali+West,+Mumbai,+Maharashtra+400067!6i16',
+    mapDirectionsUrl: 'https://www.google.com/maps?hl=en-GB&mat=CQBrq6b-QxRgElYBa0lj_ykvxRNNecrZS6RpiPljwbWqyQD1Z_cCGHiGvrSAONlnR4wyZeBhgOYL0VAXmveus8-en9nomnW4bB7zfB53M2KUu35capLLoUmYc0NXa_S1VA&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KZm2eQN7t-c7MbHaP0464zrM&daddr=Shop+no.3,+Mahavir+Majesty,+MG+Rd,+Kandivali,+Kamala+Nagar,+Bhagat+Colony,+Kandivali+West,+Mumbai,+Maharashtra+400067',
     photoUrl: '/assets/kandivali-clinic-exterior.webp',
     facilityPhotos: [
       {
@@ -139,7 +141,8 @@ export const centresData: Centre[] = [
     whatsapp: `91${BUSINESS_INFO.phone}`,
     email: BUSINESS_INFO.email,
     timings: 'Thursday: 12:00 PM – 1:00 PM (Doctor available) | All other days: By appointment only.',
-    mapEmbedUrl: 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sRaheja+Exotica+Pascal+Wadi+Madh+Mumbai+400061!6i16',
+    mapEmbedUrl: 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sSOS+Speciality+Orthopedic+Clinic,+Club+House,+Ground+floor,+Clinic+no.+1,+Raheja+Exotica,+Pascal+Wadi,+Madh,+Mumbai,+Maharashtra+400061!6i16',
+    mapDirectionsUrl: 'https://www.google.com/maps/dir//SOS+Speciality+Orthopedic+Clinic,+Club+House,+Ground+floor,+Clinic+no.+1,+Raheja+Exotica,+Pascal+Wadi,+Madh,+Mumbai,+Maharashtra+400061/@19.0815074,72.8783527,11z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3be7b50ad11b2eb3:0x49ed72d0a14b6dac!2m2!1d72.7953677!2d19.1473667?hl=en-GB&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D',
     photoUrl: '/assets/madh-clinic-entrance.webp',
     facilityPhotos: [
       {
