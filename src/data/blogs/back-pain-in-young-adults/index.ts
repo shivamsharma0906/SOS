@@ -11,14 +11,14 @@ export const backPainYoungAdultsPost: BlogPost = {
     author: {
       name: 'Dr. Omkar Rashinkar',
       title: 'Consultant Spine & Orthopedic Surgeon',
-      photoUrl: '/assets/dr-omkar-portrait.jpg',
+      photoUrl: '/assets/dr-omkar-portrait.webp',
       qualifications: 'MS Orthopaedics, Fellowship in Minimally Invasive Spine Surgery, Fellowship in Arthroscopy & Sports Medicine',
       specialization: 'Spine Care, Arthroscopy & Joint Restoration'
     },
     reviewer: {
       name: 'Dr. Akhil Tawari',
       title: 'Senior Consultant Spine Surgeon',
-      photoUrl: '/assets/mentor-akhil-tawari.jpg',
+      photoUrl: '/assets/mentor-akhil-tawari.webp',
       qualifications: 'MS Orthopaedics, Fellowship in Adult & Pediatric Spine Surgery (Boston University Medical Centre, USA; Miami, USA)',
       specialization: 'Complex Spine Reconstruction & Endoscopic Discectomy'
     },

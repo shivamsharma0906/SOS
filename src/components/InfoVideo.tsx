@@ -43,8 +43,9 @@ export const InfoVideo: React.FC = () => {
   // Sync play state when inView
   useEffect(() => {
     if (inView && videoRef.current) {
-      videoRef.current.play().catch(err => {
-        console.warn('Autoplay prevented or video playback error:', err);
+      videoRef.current.load();
+      videoRef.current.play().catch(() => {
+        // Autoplay may be deferred until user interaction on strict mobile policies
       });
     }
   }, [inView]);
@@ -133,17 +134,21 @@ export const InfoVideo: React.FC = () => {
             muted
             loop
             playsInline
-            poster="/assets/logo.jpeg"
+            preload="none"
+            poster="/assets/video-poster.jpg"
+            width={1920}
+            height={1080}
             onTimeUpdate={handleTimeUpdate}
             style={{
               width: '100%',
               height: 'auto',
+              aspectRatio: '16 / 9',
               display: 'block',
-              objectFit: 'contain',
+              objectFit: 'cover',
               backgroundColor: '#000'
             }}
           >
-            <source src="/assets/orthopedic-loop.mp4" type="video/mp4" />
+            {inView && <source src="/assets/orthopedic-loop.mp4" type="video/mp4" />}
             <p>Video showing SOS's approach to orthopedic diagnosis and recovery</p>
           </video>
 

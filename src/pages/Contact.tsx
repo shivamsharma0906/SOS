@@ -5,7 +5,7 @@ import { SEOHead } from '../components/SEOHead';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { centresData } from '../data/centres';
 import { BUSINESS_INFO } from '../config/business';
-import { FaWhatsapp } from 'react-icons/fa';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { MedicalCrossMotif } from '../components/DecorativeMotif';
 
 export const Contact: React.FC = () => {
@@ -137,7 +137,7 @@ export const Contact: React.FC = () => {
               }}
             >
               <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: '#dcfce7', color: '#15803d', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <FaWhatsapp size={22} aria-hidden="true" />
+                <WhatsAppIcon size={22} aria-hidden="true" />
               </div>
               <div style={{ textAlign: 'left', minWidth: 0 }}>
                 <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#15803d', textTransform: 'uppercase', letterSpacing: '0.04em' }}>WhatsApp Support</div>
@@ -341,7 +341,7 @@ export const Contact: React.FC = () => {
                         className="btn btn-whatsapp btn-sm"
                         style={{ justifyContent: 'center', gap: '0.35rem', fontSize: '0.8rem', padding: '0.5rem' }}
                       >
-                        <FaWhatsapp size={14} aria-hidden="true" /> WhatsApp
+                        <WhatsAppIcon size={14} aria-hidden="true" /> WhatsApp
                       </a>
                     </div>
                   </div>
@@ -441,7 +441,7 @@ export const Contact: React.FC = () => {
                     aria-label={`Chat with ${centre.area} centre on WhatsApp`}
                     style={{ fontSize: '0.8rem', fontWeight: 700, color: '#15803d', display: 'inline-flex', alignItems: 'center', gap: '0.3rem', minHeight: '44px', padding: '0.25rem 0' }}
                   >
-                    <FaWhatsapp size={14} aria-hidden="true" /> WhatsApp
+                    <WhatsAppIcon size={14} aria-hidden="true" /> WhatsApp
                   </a>
                 </div>
               </div>

@@ -3,12 +3,14 @@ import { roboticKneeSurgeryPost } from './robotic-knee-replacement-surgery';
 import { roboticKneeRecoveryPost } from './robotic-knee-replacement-recovery-mumbai';
 import { backPainYoungAdultsPost } from './back-pain-in-young-adults';
 import { ankleSprainVsFracturePost } from './ankle-sprain-vs-ankle-fracture';
+import { sciaticaPainPost } from './understanding-sciatica-pain-and-its-treatment';
 
 export * from './types';
 export { roboticKneeSurgeryPost } from './robotic-knee-replacement-surgery';
 export { roboticKneeRecoveryPost } from './robotic-knee-replacement-recovery-mumbai';
 export { backPainYoungAdultsPost } from './back-pain-in-young-adults';
 export { ankleSprainVsFracturePost } from './ankle-sprain-vs-ankle-fracture';
+export { sciaticaPainPost } from './understanding-sciatica-pain-and-its-treatment';
 
 export const blogCategories: BlogCategory[] = [
   { id: 'all', label: 'All Specialties' },
@@ -21,5 +23,6 @@ export const blogPostsData: BlogPost[] = [
   roboticKneeSurgeryPost,
   roboticKneeRecoveryPost,
   backPainYoungAdultsPost,
-  ankleSprainVsFracturePost
+  ankleSprainVsFracturePost,
+  sciaticaPainPost
 ];

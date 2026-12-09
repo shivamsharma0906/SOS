@@ -6,7 +6,7 @@ import {
   Stethoscope, Building2, Navigation, HelpCircle, Users, Activity,
   Star, Layers, Award, HeartPulse, Zap, Camera, Copy, Check
 } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { SEOHead } from '../components/SEOHead';
 import { DoctorCard } from '../components/DoctorCard';
 import { AppointmentModal } from '../components/AppointmentModal';
@@ -297,7 +297,7 @@ export const CentreDetail: React.FC = () => {
             <ChevronRight size={14} color="#94a3b8" />
             <Link to="/centres" style={{ color: 'var(--navy-primary)', fontWeight: 600, textDecoration: 'none' }}>Mumbai Centres</Link>
             <ChevronRight size={14} color="#94a3b8" />
-            <span style={{ color: 'var(--blue-brand)', fontWeight: 700 }}>{isKandivali ? 'Kandivali West Centre' : 'Madh, Malad Outreach'}</span>
+            <span style={{ color: 'var(--blue-brand-text, #0369a1)', fontWeight: 700 }}>{isKandivali ? 'Kandivali West Centre' : 'Madh, Malad Outreach'}</span>
           </div>
           <Link
             to={isKandivali ? '/centres/madh-malad' : '/centres/kandivali-west'}
@@ -309,70 +309,67 @@ export const CentreDetail: React.FC = () => {
         </div>
       </div>
 
-      {/* Section 1: Hero Section */}
+      {/* Section 1: Hero Section (Aligned with site-wide centered editorial hero + verified card grid) */}
       <section
-        className="cd-hero-section"
+        className="page-hero-section cd-hero-section"
         style={{
           position: 'relative',
-          background: 'radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 45%), linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%)',
-          padding: '3.25rem 0 3.75rem 0',
+          padding: '3.5rem 0 3.5rem 0',
           overflow: 'hidden',
-          borderBottom: '1px solid #e2e8f0',
-          textAlign: 'left'
+          borderBottom: '1px solid var(--border-color)'
         }}
       >
-        <MedicalCrossMotif size={64} top="8%" left="3%" opacity={0.04} />
-        <MedicalCrossMotif size={80} bottom="10%" right="4%" opacity={0.03} />
+        <MedicalCrossMotif size={65} top="8%" left="4%" opacity={0.04} />
+        <MedicalCrossMotif size={75} bottom="10%" right="5%" opacity={0.03} />
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1.12fr 0.88fr', gap: '3rem', alignItems: 'center' }} className="centre-detail-hero-grid">
+          {/* Centered Hero Header matching site-wide pages */}
+          <div style={{ textAlign: 'center', maxWidth: '860px', margin: '0 auto 2.75rem auto' }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                backgroundColor: 'var(--blue-soft)',
+                color: 'var(--blue-brand-text, #0369a1)',
+                padding: '0.35rem 0.95rem',
+                borderRadius: 'var(--radius-pill)',
+                fontSize: '0.82rem',
+                fontWeight: 700,
+                border: '1px solid rgba(2, 132, 199, 0.25)',
+                marginBottom: '1rem',
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em'
+              }}
+            >
+              <MapPin size={15} aria-hidden="true" />
+              <span>{isOutreach ? 'Official Orthopedic Outreach Clinic • Madh, Malad' : 'Primary Operational Orthopedic Centre • Kandivali West'}</span>
+            </div>
+
+            <h1 className="heading-xl" style={{ color: 'var(--navy-primary)', marginBottom: '0.85rem', lineHeight: 1.15 }}>
+              {isKandivali ? (
+                <>
+                  Orthopedic Doctor and Clinic in{' '}
+                  <span style={{ color: 'var(--blue-brand)' }}>Kandivali West, Mumbai</span>
+                </>
+              ) : (
+                <>
+                  Orthopedic Doctor and Consultation in{' '}
+                  <span style={{ color: 'var(--blue-brand)' }}>Madh, Malad – SOS</span>
+                </>
+              )}
+            </h1>
+
+            <p className="subhead" style={{ color: 'var(--text-secondary)', margin: '0 auto', maxWidth: '760px', fontSize: '1.05rem', lineHeight: 1.65 }}>
+              {isKandivali
+                ? 'Welcome to SOS Speciality Orthopedic Clinic in Kandivali West — our primary orthopedic centre in Mumbai offering specialist bone, joint, spine, and sports injury consultations alongside diagnostic evaluation and post-surgical rehabilitation.'
+                : 'Welcome to the SOS Speciality Orthopedic Outreach Clinic in Madh, Malad — providing convenient local consultations with experienced orthopedic doctors for residents across Madh Island and Malad West.'}
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1.08fr 0.92fr', gap: '2.5rem', alignItems: 'center', textAlign: 'left' }} className="centre-detail-hero-grid">
             {/* Left Copy & Verified NAP */}
             <div style={{ textAlign: 'left' }}>
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  padding: '0.38rem 0.95rem',
-                  backgroundColor: isOutreach ? '#fef3c7' : '#e0f2fe',
-                  color: isOutreach ? '#92400e' : '#0369a1',
-                  fontWeight: 800,
-                  fontSize: '0.75rem',
-                  borderRadius: '999px',
-                  border: isOutreach ? '1px solid #fde68a' : '1px solid rgba(2, 132, 199, 0.25)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                  marginBottom: '1.1rem'
-                }}
-              >
-                <span
-                  style={{
-                    width: '7px',
-                    height: '7px',
-                    borderRadius: '50%',
-                    backgroundColor: isOutreach ? '#d97706' : '#10b981'
-                  }}
-                />
-                <span>{isOutreach ? 'Official Orthopedic Outreach Clinic • Madh, Malad' : 'Primary Operational Orthopedic Centre • Kandivali West'}</span>
-              </div>
-
-              <h1
-                className="heading-xl"
-                style={{
-                  color: 'var(--navy-primary)',
-                  marginBottom: '1rem',
-                  lineHeight: 1.14,
-                  letterSpacing: '-0.02em'
-                }}
-              >
-                {pageH1}
-              </h1>
-
-              <p style={{ color: '#475569', fontSize: '1.04rem', lineHeight: 1.68, marginBottom: '1.5rem', maxWidth: '610px' }}>
-                {isKandivali
-                  ? 'Welcome to SOS Speciality Orthopedic Clinic in Kandivali West — our primary orthopedic centre in Mumbai offering specialist bone, joint, spine, and sports injury consultations alongside diagnostic evaluation and post-surgical rehabilitation.'
-                  : 'Welcome to the SOS Speciality Orthopedic Outreach Clinic in Madh, Malad — providing convenient local consultations with experienced orthopedic doctors for residents across Madh Island and Malad West.'}
-              </p>
 
               {/* Verified Clinic Info Card */}
               <div
@@ -465,7 +462,7 @@ export const CentreDetail: React.FC = () => {
                   className="btn btn-whatsapp btn-md"
                   style={{ gap: '0.45rem', fontWeight: 700, padding: '0.85rem 1.35rem' }}
                 >
-                  <FaWhatsapp size={17} /> WhatsApp
+                  <WhatsAppIcon size={17} /> WhatsApp
                 </a>
               </div>
             </div>
@@ -555,9 +552,17 @@ export const CentreDetail: React.FC = () => {
                 {isKandivali ? 'Centre Overview' : 'Outreach Consultation Model'}
               </div>
               <h2 className="heading-lg" style={{ color: 'var(--navy-primary)', marginBottom: '1.1rem' }}>
-                {isKandivali
-                  ? 'Orthopedic Consultation and Treatment at SOS Kandivali West'
-                  : 'Orthopedic Consultation at SOS Madh / Malad Outreach Clinic'}
+                {isKandivali ? (
+                  <>
+                    Orthopedic Consultation &amp; Treatment at{' '}
+                    <span style={{ color: 'var(--blue-brand)' }}>SOS Kandivali West</span>
+                  </>
+                ) : (
+                  <>
+                    Orthopedic Consultation at{' '}
+                    <span style={{ color: 'var(--blue-brand)' }}>SOS Madh / Malad Outreach</span>
+                  </>
+                )}
               </h2>
               <p style={{ color: '#475569', fontSize: '1.02rem', lineHeight: 1.78, marginBottom: '1.2rem' }}>
                 {centre.localOverview}
@@ -722,9 +727,17 @@ export const CentreDetail: React.FC = () => {
                 Specialist Medical Team
               </div>
               <h2 className="heading-lg" style={{ color: 'var(--navy-primary)', marginBottom: '0.45rem' }}>
-                {isKandivali
-                  ? 'Consult Experienced Orthopedic Doctors in Kandivali West'
-                  : 'Consult an Orthopedic Doctor or Surgeon in Madh'}
+                {isKandivali ? (
+                  <>
+                    Consult Experienced Orthopedic Doctors in{' '}
+                    <span style={{ color: 'var(--blue-brand)' }}>Kandivali West</span>
+                  </>
+                ) : (
+                  <>
+                    Consult an Orthopedic Doctor or Surgeon in{' '}
+                    <span style={{ color: 'var(--blue-brand)' }}>Madh, Malad</span>
+                  </>
+                )}
               </h2>
               <p className="subhead" style={{ margin: 0, maxWidth: '680px' }}>
                 Consultant orthopedic surgeons with super-specialized fellowships in robotic joint replacement, trauma reconstruction, arthroscopy, and minimally invasive spine care.
@@ -761,9 +774,17 @@ export const CentreDetail: React.FC = () => {
               Clinical Pathways &amp; Specialities
             </div>
             <h2 className="heading-lg" style={{ color: 'var(--navy-primary)', marginBottom: '0.75rem' }}>
-              {isKandivali
-                ? 'Orthopedic Treatments Available at SOS Kandivali'
-                : 'Orthopedic Treatment and Specialist Consultation in Madh'}
+              {isKandivali ? (
+                <>
+                  Orthopedic Treatments Available at{' '}
+                  <span style={{ color: 'var(--blue-brand)' }}>SOS Kandivali</span>
+                </>
+              ) : (
+                <>
+                  Orthopedic Treatment &amp; Consultation in{' '}
+                  <span style={{ color: 'var(--blue-brand)' }}>Madh, Malad</span>
+                </>
+              )}
             </h2>
             <p className="subhead" style={{ margin: '0 auto' }}>
               Explore the core musculoskeletal treatments and specialist consultations supported at this location, linked directly to our clinical pathway guides.
@@ -843,7 +864,7 @@ export const CentreDetail: React.FC = () => {
                   <Link
                     to={item.path}
                     style={{
-                      color: 'var(--blue-brand)',
+                      color: 'var(--blue-brand-text, #0369a1)',
                       fontWeight: 700,
                       fontSize: '0.88rem',
                       display: 'inline-flex',
@@ -874,7 +895,8 @@ export const CentreDetail: React.FC = () => {
                   Verified Clinic Environment
                 </div>
                 <h2 className="heading-lg" style={{ color: 'var(--navy-primary)', marginBottom: '0.75rem' }}>
-                  Facilities Available at SOS Kandivali Orthopedic Centre
+                  Facilities Available at{' '}
+                  <span style={{ color: 'var(--blue-brand)' }}>SOS Kandivali Centre</span>
                 </h2>
                 <p className="subhead" style={{ margin: '0 auto' }}>
                   Purpose-built ground-floor consultation clinic in Kandivali West designed for comfortable access for senior citizens, post-op patients, and families.
@@ -970,7 +992,8 @@ export const CentreDetail: React.FC = () => {
                   Outreach Clinic Schedule &amp; Booking
                 </div>
                 <h2 className="heading-lg" style={{ color: 'var(--navy-primary)', marginBottom: '0.75rem' }}>
-                  Consultation Timings and Appointment Information
+                  Consultation Timings &amp;{' '}
+                  <span style={{ color: 'var(--blue-brand)' }}>Appointment Information</span>
                 </h2>
                 <p className="subhead" style={{ margin: '0 auto' }}>
                   Prior appointment scheduling ensures your orthopedic specialist is available at our Madh, Malad outreach clinic without unnecessary travel or waiting.
@@ -986,7 +1009,7 @@ export const CentreDetail: React.FC = () => {
                     <span style={{ width: '42px', height: '42px', borderRadius: '11px', backgroundColor: '#eff6ff', color: 'var(--blue-brand)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Clock size={20} />
                     </span>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8' }}>STEP 01</span>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#475569' }}>STEP 01</span>
                   </div>
                   <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.65rem' }}>Doctor Availability &amp; Timings</h3>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
@@ -1014,7 +1037,7 @@ export const CentreDetail: React.FC = () => {
                     <span style={{ width: '42px', height: '42px', borderRadius: '11px', backgroundColor: '#f0fdfa', color: '#0f766e', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Users size={20} />
                     </span>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8' }}>STEP 02</span>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#475569' }}>STEP 02</span>
                   </div>
                   <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.45rem' }}>Consulting Surgeons</h3>
                   <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>
@@ -1027,18 +1050,18 @@ export const CentreDetail: React.FC = () => {
                     <span style={{ width: '42px', height: '42px', borderRadius: '11px', backgroundColor: '#fffbeb', color: '#b45309', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Calendar size={20} />
                     </span>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8' }}>STEP 03</span>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#475569' }}>STEP 03</span>
                   </div>
                   <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--navy-primary)', marginBottom: '0.45rem' }}>Appointment Booking</h3>
                   <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, marginBottom: '0.85rem' }}>
                     Doctor consultations run every Thursday (12:00 PM – 1:00 PM); all other days are strictly by appointment only via call or WhatsApp.
                   </p>
                   <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-                    <a href={`tel:${centre.phone}`} style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--blue-brand)', textDecoration: 'none' }}>
+                    <a href={`tel:${centre.phone}`} style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--blue-brand-text, #0369a1)', textDecoration: 'none' }}>
                       Call {centre.phone}
                     </a>
                     <span style={{ color: '#cbd5e1' }}>|</span>
-                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#128c7e', textDecoration: 'none' }}>
+                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0d6b60', textDecoration: 'none' }}>
                       WhatsApp Booking
                     </a>
                   </div>
@@ -1122,9 +1145,17 @@ export const CentreDetail: React.FC = () => {
               Verified Location &amp; Directions
             </div>
             <h2 className="heading-lg" style={{ color: 'var(--navy-primary)', marginBottom: '0.65rem' }}>
-              {isKandivali
-                ? 'Where Is SOS Orthopedic Clinic Located in Kandivali West?'
-                : 'Where Is SOS Orthopedic Outreach Clinic Located in Madh, Malad?'}
+              {isKandivali ? (
+                <>
+                  Where Is SOS Orthopedic Clinic Located in{' '}
+                  <span style={{ color: 'var(--blue-brand)' }}>Kandivali West?</span>
+                </>
+              ) : (
+                <>
+                  Where Is SOS Outreach Clinic Located in{' '}
+                  <span style={{ color: 'var(--blue-brand)' }}>Madh, Malad?</span>
+                </>
+              )}
             </h2>
             <p className="subhead" style={{ margin: '0 auto', fontSize: '1rem' }}>
               {centre.directionsInfo}
@@ -1192,7 +1223,7 @@ export const CentreDetail: React.FC = () => {
                     <strong style={{ display: 'block', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b', marginBottom: '0.15rem' }}>
                       Helpline &amp; Appointments
                     </strong>
-                    <a href={`tel:${centre.phone}`} style={{ fontSize: '1.02rem', color: 'var(--blue-brand)', fontWeight: 800, textDecoration: 'none' }}>
+                    <a href={`tel:${centre.phone}`} style={{ fontSize: '1.02rem', color: 'var(--blue-brand-text, #0369a1)', fontWeight: 800, textDecoration: 'none' }}>
                       {centre.phone}
                     </a>
                   </div>
@@ -1249,7 +1280,7 @@ export const CentreDetail: React.FC = () => {
               <HelpCircle size={13} style={{ marginRight: '4px' }} /> Patient Questions
             </div>
             <h2 className="heading-lg" style={{ color: 'var(--navy-primary)', marginBottom: '0.5rem' }}>
-              Frequently Asked Questions
+              Frequently Asked <span style={{ color: 'var(--blue-brand)' }}>Questions</span>
             </h2>
             <p className="subhead" style={{ margin: '0 auto' }}>
               Verified clinic details regarding consultations, directions, and appointments.
@@ -1333,9 +1364,17 @@ export const CentreDetail: React.FC = () => {
             <Activity size={13} style={{ marginRight: '4px' }} /> Priority Appointments
           </div>
           <h2 className="heading-lg" style={{ color: '#ffffff', marginBottom: '0.85rem' }}>
-            {isKandivali
-              ? 'Book an Orthopedic Consultation at SOS Kandivali West'
-              : 'Book Your Orthopedic Consultation in Madh, Malad'}
+            {isKandivali ? (
+              <>
+                Book an Orthopedic Consultation at{' '}
+                <span style={{ color: '#38bdf8' }}>SOS Kandivali West</span>
+              </>
+            ) : (
+              <>
+                Book Your Orthopedic Consultation in{' '}
+                <span style={{ color: '#38bdf8' }}>Madh, Malad</span>
+              </>
+            )}
           </h2>
           <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.68, maxWidth: '700px', margin: '0 auto 1.75rem auto' }}>
             {centre.address} &bull; {centre.timings}
@@ -1347,7 +1386,7 @@ export const CentreDetail: React.FC = () => {
                 setIsModalOpen(true);
               }}
               className="btn btn-primary btn-lg"
-              style={{ gap: '0.5rem', backgroundColor: '#0284c7', borderColor: '#0284c7' }}
+              style={{ gap: '0.5rem', backgroundColor: '#0369a1', borderColor: '#0369a1' }}
             >
               <Calendar size={18} /> Book Appointment
             </button>
@@ -1363,9 +1402,9 @@ export const CentreDetail: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp btn-lg"
-              style={{ gap: '0.5rem', backgroundColor: '#128c7e', color: '#ffffff', borderColor: '#128c7e' }}
+              style={{ gap: '0.5rem', backgroundColor: '#0d6b60', color: '#ffffff', borderColor: '#0d6b60' }}
             >
-              <FaWhatsapp size={18} /> Chat on WhatsApp
+              <WhatsAppIcon size={18} /> Chat on WhatsApp
             </a>
           </div>
 

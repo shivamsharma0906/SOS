@@ -253,6 +253,37 @@ export interface BlogPost {
         paragraphs: string[];
       };
     };
+    // Section fields for sciatica pain guide
+    sciaticaContent?: {
+      whatHappens: {
+        heading: string;
+        paragraphs: string[];
+      };
+      whatCauses: {
+        heading: string;
+        paragraphs: string[];
+      };
+      commonSymptoms: {
+        heading: string;
+        paragraphs: string[];
+      };
+      howDiagnosed: {
+        heading: string;
+        paragraphs: string[];
+      };
+      treatmentOptions: {
+        heading: string;
+        intro: string;
+        subsections: {
+          heading: string;
+          paragraphs: string[];
+        }[];
+      };
+      whenToSeeDoctor: {
+        heading: string;
+        paragraphs: string[];
+      };
+    };
     medicalDisclaimer: string;
   };
 }

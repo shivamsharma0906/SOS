@@ -284,10 +284,9 @@ export const Navbar: React.FC = () => {
                 window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
                 setMobileMenuOpen(false);
               }}
-              aria-label="SOS Speciality Orthopedic Clinic Home" 
               style={{ display: 'flex', alignItems: 'center' }}
             >
-              <BrandLogo variant="compact" size="md" />
+              <BrandLogo variant="compact" size="md" srLabel="SOS Speciality Orthopedic Clinic Home" />
             </Link>
 
             {/* Desktop Nav Links */}
@@ -821,7 +820,7 @@ export const Navbar: React.FC = () => {
                 setMobileMenuOpen(false);
               }}
             >
-              <BrandLogo variant="compact" size="md" />
+              <BrandLogo variant="compact" size="md" srLabel="SOS Speciality Orthopedic Clinic Home" />
             </Link>
             <button 
               onClick={() => setMobileMenuOpen(false)} 

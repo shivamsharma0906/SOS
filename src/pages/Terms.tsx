@@ -6,7 +6,7 @@ export const Terms: React.FC = () => {
   return (
     <>
       <SEOHead 
-        title="Terms & Conditions | SOS Orthopedic Clinic Mumbai"
+        title="Terms & Conditions in Mumbai | SOS Orthopedic Clinic"
         description="Review the terms and conditions, medical consultation disclaimer, and appointment guidelines for SOS Speciality Orthopedic Clinic in Mumbai."
         canonicalUrl={`${BUSINESS_INFO.website}/terms`}
       />

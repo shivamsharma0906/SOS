@@ -191,7 +191,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onSelectDoctor }
             style={{
               fontSize: '0.74rem',
               fontWeight: 800,
-              color: 'var(--blue-brand)',
+              color: 'var(--blue-brand-text, #0369a1)',
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
               marginBottom: '0.2rem'
@@ -229,7 +229,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onSelectDoctor }
               width: '22px',
               height: '22px',
               borderRadius: '6px',
-              backgroundColor: '#0284c7',
+              backgroundColor: '#0369a1',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
@@ -280,7 +280,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onSelectDoctor }
             style={{
               fontSize: '0.71rem',
               fontWeight: 700,
-              color: '#16a34a',
+              color: '#166534',
               backgroundColor: '#dcfce7',
               padding: '0.2rem 0.5rem',
               borderRadius: '6px',
@@ -473,7 +473,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onSelectDoctor }
               borderRadius: '9999px',
               fontWeight: 800,
               fontSize: '0.85rem',
-              background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
+              background: 'linear-gradient(135deg, #0369a1 0%, #075985 100%)',
               boxShadow: '0 4px 14px rgba(2, 132, 199, 0.25)',
               transition: 'all 0.2s ease'
             }}

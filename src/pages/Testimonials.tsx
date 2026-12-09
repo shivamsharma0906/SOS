@@ -105,7 +105,7 @@ export const Testimonials: React.FC = () => {
                 alignItems: 'center',
                 gap: '0.45rem',
                 backgroundColor: 'var(--blue-soft)',
-                color: 'var(--blue-brand)',
+                color: 'var(--blue-brand-text, #0369a1)',
                 padding: '0.35rem 0.95rem',
                 borderRadius: 'var(--radius-pill)',
                 fontSize: '0.82rem',
@@ -119,7 +119,7 @@ export const Testimonials: React.FC = () => {
               <GoogleIcon size={16} />
               <span>Verified Google Reviews</span>
               <span style={{
-                backgroundColor: '#10b981',
+                backgroundColor: '#047857',
                 color: '#ffffff',
                 fontSize: '0.72rem',
                 padding: '0.15rem 0.55rem',
@@ -555,7 +555,7 @@ export const Testimonials: React.FC = () => {
                 gap: '0.4rem',
                 padding: '0.35rem 0.9rem',
                 backgroundColor: 'var(--blue-soft)',
-                color: 'var(--blue-brand)',
+                color: 'var(--blue-brand-text, #0369a1)',
                 borderRadius: 'var(--radius-pill)',
                 fontSize: '0.8rem',
                 fontWeight: 700,

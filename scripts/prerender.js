@@ -134,9 +134,16 @@ function renderPage({ page, structuredData, bodyHtml, targetFiles }) {
     `<meta name="twitter:description" content="${page.metaDescription}" />`
   );
 
-  // 7. Robots, Image Preload & JSON-LD
+  // 7. Robots, Article Timestamps, Image Preload & JSON-LD
+  outputHtml = outputHtml.replace(
+    /<meta name="robots" content=".*?" \/>/i,
+    '<meta name="robots" content="index, follow" />'
+  );
+  const articleMeta = page.ogType === 'article' && page.datePublished && page.dateModified
+    ? `<meta property="article:published_time" content="${page.datePublished}" />\n  <meta property="article:modified_time" content="${page.dateModified}" />`
+    : '';
   const headInjections = `
-  <meta name="robots" content="index, follow" />
+  ${articleMeta}
   ${page.preloadImage ? `<link rel="preload" as="image" href="${page.preloadImage.src}" ${page.preloadImage.srcSet ? `imagesrcset="${page.preloadImage.srcSet}"` : ''} ${page.preloadImage.sizes ? `imagesizes="${page.preloadImage.sizes}"` : ''} fetchpriority="high" />` : ''}
   ${structuredData ? `<script type="application/ld+json">\n${JSON.stringify(structuredData, null, 2)}\n  </script>` : ''}
 `;
@@ -162,8 +169,8 @@ const post1 = {
   slug: 'robotic-knee-replacement-surgery',
   url: 'https://www.sosorth.com/blog/robotic-knee-replacement-surgery',
   canonicalUrl: 'https://www.sosorth.com/blog/robotic-knee-replacement-surgery',
-  metaTitle: 'Robotic Knee Replacement Mumbai | SOS Orthopedic Clinic',
-  metaDescription: 'Learn about robotic knee replacement surgery, its benefits, risks, and recovery, and understand knee replacement treatment options.',
+  metaTitle: 'Robotic Knee Replacement Surgery in Mumbai: Benefits, Risks & Recovery | SOS Orthopedic Clinic',
+  metaDescription: 'Explore robotic knee replacement surgery in Mumbai, including candidacy, surgical steps, benefits, risks and physiotherapy, and book a consultation.',
   keywords: 'Robotic Knee Replacement Mumbai, knee replacement surgery benefits, robotic knee surgery recovery, knee osteoarthritis treatment, SOS Speciality Orthopedic Clinic',
   ogImage: 'https://www.sosorth.com/blog/robotic-knee-replacement-surgery/robotic-knee-consultation.webp',
   ogType: 'article',
@@ -308,10 +315,13 @@ const prerenderNavbarHtml = `
   </div>
   <header style="background-color: #ffffff; box-shadow: 0 2px 10px rgba(10, 31, 68, 0.04); padding: 0.6rem 0;" class="main-navbar-header">
     <div class="container navbar-container" style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
-      <a href="/" aria-label="SOS Speciality Orthopedic Clinic Home" style="display: flex; align-items: center; text-decoration: none;">
-        <span style="font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.45rem; color: #07152e; letter-spacing: 0.04em;">SOS</span>
-        <span style="display: inline-block; width: 1.5px; height: 1.25rem; background-color: rgba(7, 21, 46, 0.2); margin: 0 0.5rem;"></span>
-        <span style="font-size: 0.72rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2;">Speciality<br/>Orthopedic</span>
+      <a href="/" style="display: flex; align-items: center; text-decoration: none;">
+        <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">SOS Speciality Orthopedic Clinic Home</span>
+        <span aria-hidden="true" style="display: inline-flex; align-items: center;">
+          <span style="font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.45rem; color: #07152e; letter-spacing: 0.04em;">SOS</span>
+          <span style="display: inline-block; width: 1.5px; height: 1.25rem; background-color: rgba(7, 21, 46, 0.2); margin: 0 0.5rem;"></span>
+          <span style="font-size: 0.72rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2;">Speciality<br/>Orthopedic</span>
+        </span>
       </a>
       <nav style="display: flex; align-items: center; gap: clamp(1.4rem, 2vw, 2.1rem);" class="desktop-nav">
         <a href="/" style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary, #475569); text-decoration: none; padding: 0.35rem 0;">Home</a>
@@ -437,8 +447,8 @@ function getPrerenderSidebarHtml(relatedSlug, relatedTitle, isSpineOrCategory = 
     ? 'Surgeon-Guided Rehabilitation &amp; Cast Care' 
     : 'Surgeon-Guided Rehabilitation';
 
-  const link1Href = isSpine ? '/services/spine-care' : isTrauma ? '/blog/back-pain-in-young-adults' : `/blog/${relatedSlug}`;
-  const link1Title = isSpine ? 'Spine Care &amp; Sciatica Services' : isTrauma ? 'Back Pain in Young Adults' : relatedTitle;
+  const link1Href = relatedSlug ? `/blog/${relatedSlug}` : isSpine ? '/services/spine-care' : '/blog/back-pain-in-young-adults';
+  const link1Title = relatedTitle || (isSpine ? 'Spine Care &amp; Sciatica Services' : 'Back Pain in Young Adults');
 
   return `
         <aside class="blog-article-sidebar" aria-label="Article Sidebar">
@@ -488,6 +498,11 @@ function getPrerenderSidebarHtml(relatedSlug, relatedTitle, isSpineOrCategory = 
                     <span>${link1Title}</span>
                   </a>
                 </li>
+                ${isSpine ? `<li>
+                  <a href="/services/spine-care" class="sidebar-nav-link">
+                    <span>Spine Care &amp; Sciatica Services</span>
+                  </a>
+                </li>` : ''}
                 <li>
                   <a href="/services/x-ray-services-at-home" class="sidebar-nav-link">
                     <span>Doorstep Home Digital X-Ray</span>
@@ -761,8 +776,8 @@ const post2 = {
   slug: 'robotic-knee-replacement-recovery-mumbai',
   url: 'https://www.sosorth.com/blog/robotic-knee-replacement-recovery-mumbai',
   canonicalUrl: 'https://www.sosorth.com/blog/robotic-knee-replacement-recovery-mumbai',
-  metaTitle: 'Planning Robotic Knee Replacement Surgery in Mumbai? Know the Recovery Time',
-  metaDescription: 'Learn about robotic knee replacement recovery, with insights into recovery timelines, pain management, physiotherapy, and treatment considerations for patients exploring care in Mumbai.',
+  metaTitle: 'Robotic Knee Replacement Recovery Time & Timeline in Mumbai | SOS Orthopedic Clinic',
+  metaDescription: 'Understand robotic knee replacement recovery timelines in Mumbai, pain management and physiotherapy milestones, and consult our specialists today.',
   keywords: 'Robotic knee replacement recovery Mumbai, robotic knee recovery timeline, knee replacement pain management, physiotherapy after knee replacement Mumbai, robotic knee surgery recovery time',
   ogImage: 'https://www.sosorth.com/blog/robotic-knee-replacement-recovery-mumbai/robotic-knee-recovery-mumbai.webp',
   ogType: 'article',
@@ -1350,6 +1365,14 @@ ${prerenderNavbarHtml}
               </div>
             </aside>
 
+            <div class="blog-related-guide-box">
+              <div class="blog-related-guide-content">
+                <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0 0 0.35rem 0; color: var(--navy-primary);">Related Article: Sciatica Pain: Causes, Symptoms and Treatment Options for Lasting Relief</h3>
+                <p>Understand sciatic nerve compression, radiating leg pain symptoms, diagnosis, and non-surgical to surgical care.</p>
+              </div>
+              <a href="/blog/understanding-sciatica-pain-and-its-treatment" class="btn btn-secondary btn-sm" style="white-space: nowrap;">Read Guide &rarr;</a>
+            </div>
+
             <div class="blog-cta-box">
               <span class="blog-cta-eyebrow">SPINE &amp; ORTHOPEDIC CONSULTATION &amp; OPD</span>
               <h3 class="blog-cta-title">Experiencing Back Pain, Nerve Tingling, or Posture Strain?</h3>
@@ -1362,7 +1385,7 @@ ${prerenderNavbarHtml}
           </div>
         </div>
 
-        ${getPrerenderSidebarHtml('robotic-knee-replacement-surgery', 'Robotic Knee Surgery Guide', true)}
+        ${getPrerenderSidebarHtml('understanding-sciatica-pain-and-its-treatment', 'Sciatica Pain &amp; Treatment Guide', true)}
       </div>
     </div>
   </article>
@@ -1388,8 +1411,8 @@ const post4 = {
   slug: 'ankle-sprain-vs-ankle-fracture',
   url: 'https://www.sosorth.com/blog/ankle-sprain-vs-ankle-fracture',
   canonicalUrl: 'https://www.sosorth.com/blog/ankle-sprain-vs-ankle-fracture',
-  metaTitle: 'Ankle Sprain vs Ankle Fracture Guide | SOS Mumbai',
-  metaDescription: 'Understand ankle sprain and ankle fracture symptoms, diagnosis, and recovery options at SOS Speciality Orthopedic Clinic in Mumbai.',
+  metaTitle: 'Ankle Sprain vs. Ankle Fracture Care & Diagnosis in Mumbai | SOS Orthopedic Clinic',
+  metaDescription: 'Learn how an ankle sprain differs from an ankle fracture, key symptoms, X-ray diagnosis and treatment options in Mumbai, and book a consultation.',
   keywords: 'Ankle sprain vs ankle fracture, broken ankle symptoms, ankle ligament injury, fracture care Mumbai, orthopedic trauma doctor Mumbai, ankle swelling treatment, SOS Speciality Orthopedic Clinic',
   ogImage: 'https://www.sosorth.com/blog/ankle-sprain-vs-ankle-fracture/ankle-joint-anatomy-sprain-fracture.webp',
   ogType: 'article',
@@ -1410,7 +1433,7 @@ const structuredData4 = [
     "@type": "MedicalWebPage",
     "name": "Ankle Sprain vs. Ankle Fracture: How to Identify the Difference",
     "headline": "Ankle Sprain vs. Ankle Fracture: How to Identify the Difference",
-    "description": "Understand ankle sprain and ankle fracture symptoms, diagnosis, and recovery options at SOS Speciality Orthopedic Clinic in Mumbai.",
+    "description": "Learn how an ankle sprain differs from an ankle fracture, key symptoms, X-ray diagnosis and treatment options in Mumbai, and book a consultation.",
     "url": "https://www.sosorth.com/blog/ankle-sprain-vs-ankle-fracture",
     "mainEntityOfPage": "https://www.sosorth.com/blog/ankle-sprain-vs-ankle-fracture",
     "datePublished": "2026-11-14",
@@ -1433,7 +1456,7 @@ const structuredData4 = [
       "url": "https://www.sosorth.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.sosorth.com/assets/logo.png"
+        "url": "https://www.sosorth.com/assets/video-poster.jpg"
       }
     },
     "image": "https://www.sosorth.com/blog/ankle-sprain-vs-ankle-fracture/ankle-joint-anatomy-sprain-fracture.webp",
@@ -1721,14 +1744,385 @@ renderPage({
 
 
 // ========================================================
+// 2.7. BLOG ARTICLE 5: Sciatica Pain: Causes, Symptoms and Treatment Options for Lasting Relief
+// ========================================================
+const post5 = {
+  slug: 'understanding-sciatica-pain-and-its-treatment',
+  url: 'https://www.sosorth.com/blog/understanding-sciatica-pain-and-its-treatment',
+  canonicalUrl: 'https://www.sosorth.com/blog/understanding-sciatica-pain-and-its-treatment',
+  metaTitle: 'Sciatica Pain Treatment in Mumbai | SOS Orthopedic Clinic',
+  metaDescription: 'Learn how sciatica develops, how doctors identify nerve compression and which treatment options may help improve mobility. Explore medical guidance, physiotherapy and personalised care at SOS Speciality Orthopedic Clinic in Mumbai.',
+  keywords: 'Sciatica Pain, Spine Specialist Mumbai, Slipped Disc Treatment, Back Pain Treatment, Lower Back Pain Treatment, Spine Specialist, Spine Surgeon, Spine Doctor, Orthopedic Spine Surgeon, SOS Speciality Orthopedic Clinic',
+  ogImage: 'https://www.sosorth.com/blog/understanding-sciatica-pain-and-its-treatment/sciatica-nerve-pain-lower-back-to-leg.webp',
+  ogType: 'article',
+  preloadImage: {
+    src: '/blog/understanding-sciatica-pain-and-its-treatment/sciatica-nerve-pain-lower-back-to-leg.webp',
+    srcSet: '/blog/understanding-sciatica-pain-and-its-treatment/sciatica-nerve-pain-lower-back-to-leg-480w.webp 480w, /blog/understanding-sciatica-pain-and-its-treatment/sciatica-nerve-pain-lower-back-to-leg-800w.webp 800w, /blog/understanding-sciatica-pain-and-its-treatment/sciatica-nerve-pain-lower-back-to-leg-1200w.webp 1200w, /blog/understanding-sciatica-pain-and-its-treatment/sciatica-nerve-pain-lower-back-to-leg.webp 1672w',
+    sizes: '(max-width: 768px) 100vw, 820px'
+  },
+  h1: 'Sciatica Pain: Causes, Symptoms and Treatment Options for Lasting Relief',
+  datePublished: '2026-12-09',
+  dateModified: '2026-12-09',
+  author: 'Dr. Omkar Rashinkar'
+};
+
+const structuredData5 = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${post5.url}#article`,
+    "headline": post5.h1,
+    "description": post5.metaDescription,
+    "image": post5.ogImage,
+    "inLanguage": "en-IN",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": post5.url
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://www.sosorth.com/#clinic",
+      "name": "SOS Speciality Orthopedic Clinic",
+      "url": "https://www.sosorth.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.sosorth.com/assets/video-poster.jpg"
+      }
+    },
+    "author": {
+      "@type": "Person",
+      "name": post5.author
+    },
+    "reviewedBy": {
+      "@type": "Person",
+      "name": "Dr. Akhil Tawari"
+    },
+    "datePublished": post5.datePublished,
+    "dateModified": post5.dateModified
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${post5.url}#faq`,
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How to Permanently Stop Sciatica Pain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There is no single method that permanently stops sciatica in every patient. Long-term improvement depends on identifying and treating the underlying cause. A suitable plan may include activity modification, physiotherapy, medication or a medical procedure when necessary. Maintaining healthy movement habits and following medical advice can also help reduce the risk of recurring symptoms."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Sciatica Pain 100% Curable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many people recover or experience significant improvement, but outcomes vary. The result depends on the cause, the extent of nerve irritation, overall health and response to treatment. Some patients improve with conservative care, while others may need further intervention. No treatment can guarantee a 100% cure for every case."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What Is the Fastest Way to Relieve Sciatic Pain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The quickest way to ease discomfort varies from person to person. Changing position, avoiding movements that trigger pain, using a wrapped cold or warm pack and following clinician-recommended medication may provide relief. Persistent or severe symptoms need medical assessment rather than repeated self-treatment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What Is the Best Cure for Severe Sciatica?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Severe sciatica requires assessment to identify the source of nerve compression. Treatment may involve prescribed medication, physiotherapy, targeted injections or surgery in selected cases. An Orthopedic Spine Surgeon can review the examination and imaging findings, explain the available options and recommend an approach based on the patient's individual condition."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${post5.url}#breadcrumb`,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.sosorth.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://www.sosorth.com/blog"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": post5.h1,
+        "item": post5.canonicalUrl
+      }
+    ]
+  }
+];
+
+const prerenderedArticleContent5 = `
+${prerenderNavbarHtml}
+<main style="flex-grow: 1;">
+<div class="blog-article-page-wrap">
+  <nav aria-label="Breadcrumb" class="blog-breadcrumb-nav">
+    <div class="container">
+      <ol class="breadcrumb-list" style="display: flex; list-style: none; padding: 0.75rem 0; margin: 0; font-size: 0.85rem; color: #64748b; gap: 0.5rem; align-items: center;">
+        <li class="breadcrumb-item"><a href="/" style="color: #0369a1; text-decoration: none;">Home</a> / </li>
+        <li class="breadcrumb-item"><a href="/blog" style="color: #0369a1; text-decoration: none;">Blog</a> / </li>
+        <li class="breadcrumb-item active" aria-current="page" style="color: #334155;">${post5.h1}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <article class="blog-article-root" itemscope itemtype="https://schema.org/BlogPosting">
+    <div class="container">
+      <div class="blog-article-layout-grid">
+        <div class="blog-article-main-col">
+          <header class="blog-article-header">
+            <div class="blog-header-badge-row">
+              <span class="blog-category-tag">Spine &amp; Back Care</span>
+              <span class="blog-editorial-badge">Medically Reviewed</span>
+            </div>
+            <h1 class="blog-article-h1" itemprop="headline">${post5.h1}</h1>
+            <div class="blog-article-meta-bar">
+              <span>Author: <strong class="meta-author-name">${post5.author}</strong></span> <span> &bull; Reviewed by: <strong class="meta-author-name">Dr. Akhil Tawari</strong></span> &bull;
+              <span>Last updated: <time datetime="${post5.dateModified}">December 9, 2026</time></span> &bull;
+              <span>7 min read</span>
+            </div>
+            <figure class="blog-hero-figure">
+              <img
+                src="/blog/understanding-sciatica-pain-and-its-treatment/sciatica-nerve-pain-lower-back-to-leg.webp"
+                srcset="/blog/understanding-sciatica-pain-and-its-treatment/sciatica-nerve-pain-lower-back-to-leg-480w.webp 480w, /blog/understanding-sciatica-pain-and-its-treatment/sciatica-nerve-pain-lower-back-to-leg-800w.webp 800w, /blog/understanding-sciatica-pain-and-its-treatment/sciatica-nerve-pain-lower-back-to-leg-1200w.webp 1200w, /blog/understanding-sciatica-pain-and-its-treatment/sciatica-nerve-pain-lower-back-to-leg.webp 1672w"
+                sizes="(max-width: 768px) 100vw, 820px"
+                alt="Sciatic nerve pain radiating from the lower back to the leg, highlighting back pain treatment by a Spine Specialist in Mumbai."
+                width="1672"
+                height="941"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="blog-hero-img"
+              />
+            </figure>
+          </header>
+
+          <div class="blog-article-body">
+            <div class="blog-lead-section">
+              <p class="blog-lead-p">Sciatica pain can make everyday activities such as walking, sitting, bending and standing uncomfortable. It often develops when the sciatic nerve becomes irritated or compressed, causing discomfort that travels from the lower back through the buttock and down the leg. The intensity may range from a mild ache to sharp, burning or shooting pain.</p>
+              <p class="blog-lead-p">Understanding the causes and recognising the symptoms can help patients seek timely medical attention. With an appropriate diagnosis and personalised treatment plan, many people can manage their symptoms, improve mobility and return to their regular activities. This article explains the common causes of sciatica, how doctors diagnose it and the treatment approaches that may support recovery.</p>
+            </div>
+
+            <section class="blog-content-section">
+              <h2 class="blog-h2">What Happens to the Sciatic Nerve When Sciatica Develops?</h2>
+              <p>The sciatic nerve is the largest nerve in the body. It begins in the lower spine, passes through the hips and buttocks, and travels down each leg. Sciatica occurs when this nerve or one of the nerve roots that form it becomes irritated or compressed.</p>
+              <p>Unlike general back discomfort, sciatica typically causes pain that radiates from the lower back towards the buttock and leg, usually on one side of the body. Some people experience a dull ache, while others describe sharp, electric or burning sensations. Tingling, numbness and weakness may also occur.</p>
+              <p>Sciatica is not a condition in itself but a group of symptoms associated with an underlying problem affecting the lower spine or nearby nerves. Patients experiencing persistent or radiating nerve pain can consult a Spine Specialist in Mumbai for a detailed evaluation, identification of the underlying cause and guidance on suitable treatment options.</p>
+              <figure class="blog-body-figure">
+                <img
+                  src="/blog/understanding-sciatica-pain-and-its-treatment/sciatica-causes-herniated-disc-nerve-compression.webp"
+                  srcset="/blog/understanding-sciatica-pain-and-its-treatment/sciatica-causes-herniated-disc-nerve-compression-480w.webp 480w, /blog/understanding-sciatica-pain-and-its-treatment/sciatica-causes-herniated-disc-nerve-compression-800w.webp 800w, /blog/understanding-sciatica-pain-and-its-treatment/sciatica-causes-herniated-disc-nerve-compression-1200w.webp 1200w, /blog/understanding-sciatica-pain-and-its-treatment/sciatica-causes-herniated-disc-nerve-compression.webp 1334w"
+                  sizes="(max-width: 768px) 100vw, 820px"
+                  alt="Sciatica pain caused by a herniated disc, showing sciatic nerve compression and the need for slipped disc treatment"
+                  width="1334"
+                  height="1179"
+                  loading="lazy"
+                  decoding="async"
+                  class="blog-body-img"
+                />
+              </figure>
+            </section>
+
+            <section class="blog-content-section">
+              <h2 class="blog-h2">What Causes Sciatica Pain?</h2>
+              <p>A herniated or slipped disc in the lower spine is one of the common causes of sciatica. The soft inner material of a spinal disc may push through its outer layer and irritate a nearby nerve root. This can cause pain that travels from the lower back into the buttock and leg. Depending on the diagnosis, Slipped Disc Treatment may involve non-surgical care or, in selected cases, further medical intervention.</p>
+              <p>Age-related changes can also contribute to nerve compression. Lumbar spinal stenosis occurs when the spaces within the lower spinal canal become narrower, potentially placing pressure on nearby nerves. Another possible cause is spondylolisthesis, where one vertebra slips forward over the bone below it.</p>
+              <p>Some patients experience sciatica alongside Back Pain Treatment concerns because the underlying spinal problem affects both the lower back and the leg. However, not all <a href="/blog/back-pain-in-young-adults" class="blog-internal-link">lower back pain</a> is sciatica. A Spine Specialist can evaluate whether a spinal condition is responsible for the symptoms and recommend appropriate spine care.</p>
+              <p>Muscle tightness or injury around the hip and buttock may sometimes produce similar discomfort, although this is not necessarily true nerve-related sciatica. Identifying the source of pain is important because different conditions may require different treatment approaches.</p>
+            </section>
+
+            <section class="blog-content-section">
+              <h2 class="blog-h2">Common Symptoms of Sciatica</h2>
+              <p>The symptoms of sciatica vary depending on which nerve root is affected and how severely it is irritated. The most recognised symptom is pain that begins in the lower back or buttock and travels down the back or side of the leg. It may feel sharp, shooting, burning or like an electric shock.</p>
+              <p>Tingling or a pins-and-needles sensation may occur in the leg or foot. Some patients also experience numbness or reduced strength in the affected leg. These symptoms can make walking, climbing stairs or standing for extended periods difficult.</p>
+              <p>The discomfort may become worse after prolonged sitting, bending forward, twisting, coughing or sneezing. Patients experiencing Lower Back Pain Treatment concerns should also mention any pain that travels into the leg, as this may help the doctor assess possible nerve involvement.</p>
+              <p>A Spine Doctor can examine the pattern of pain, muscle strength, reflexes and sensation to determine whether the symptoms may be related to sciatica.</p>
+            </section>
+
+            <section class="blog-content-section">
+              <h2 class="blog-h2">How Is Sciatica Diagnosed?</h2>
+              <p>Diagnosis usually begins with a discussion of the patient's symptoms, medical history and daily activities. The doctor may ask when the pain started, where it travels, which activities make it worse and whether the patient experiences numbness, tingling or muscle weakness.</p>
+              <p>A physical and neurological examination may involve assessing the patient's posture, walking ability, reflexes, muscle strength and sensation in the legs. The doctor may also perform specific movement tests to check for signs of nerve irritation or compression.</p>
+              <p>Imaging tests are not required for every patient. However, if the symptoms are severe, persistent or accompanied by concerning signs, the doctor may recommend an MRI or other investigations to identify the underlying spinal condition. A Spine Surgeon may review the findings to determine whether a structural problem is contributing to the symptoms.</p>
+              <p>If a slipped disc is suspected, the evaluation helps determine the most appropriate Slipped Disc Treatment based on the patient's diagnosis, symptom severity and response to initial treatment. Options may include conservative management, additional medical procedures or surgery in selected cases.</p>
+            </section>
+
+            <section class="blog-content-section">
+              <h2 class="blog-h2">Sciatica Treatment Options for Lasting Relief</h2>
+              <p>Treatment depends on the cause of nerve irritation, the intensity of pain and the patient's overall health. Many people improve with non-surgical care, while others may need additional medical treatment. A Spine Specialist Mumbai patients approach can help guide decisions based on clinical findings rather than symptoms alone.</p>
+
+              <div class="blog-subsection">
+                <h3 class="blog-h3">Gentle Movement and Activity Modification</h3>
+                <p>Short periods of rest may help during a painful flare-up, but prolonged bed rest is generally not recommended. Gentle movement, as tolerated, can help maintain mobility and prevent stiffness. Patients may need to temporarily modify activities that increase discomfort, such as heavy lifting or repeated bending.</p>
+                <p>A doctor may also suggest practical adjustments to sitting posture, work routines and daily movement. These steps may support Back Pain Treatment when lower spinal discomfort occurs alongside nerve-related symptoms.</p>
+              </div>
+
+              <div class="blog-subsection">
+                <h3 class="blog-h3">Cold and Heat Therapy</h3>
+                <p>Cold packs may help reduce discomfort during an acute flare-up, while gentle heat may relax tight muscles and ease stiffness. Packs should be wrapped in a towel and applied for short periods to protect the skin. Direct contact with very hot or cold surfaces should be avoided, particularly where sensation is reduced. For more information about orthopaedic care, patients can visit the clinic's website.</p>
+                <p>These measures may provide temporary comfort, but they do not correct the underlying cause of nerve compression. Patients experiencing recurring symptoms should seek an assessment from a Spine Doctor rather than relying only on home remedies.</p>
+              </div>
+
+              <div class="blog-subsection">
+                <h3 class="blog-h3">Physiotherapy and Exercise</h3>
+                <p>A tailored physiotherapy programme may include gentle stretching, mobility exercises, strengthening and posture guidance. Exercises should be selected according to the patient's condition because movements that help one person may aggravate symptoms in another.</p>
+                <p>A guided <a href="/services/physiotherapy" class="blog-internal-link">physiotherapy and rehabilitation programme</a> can help improve flexibility, support the muscles around the spine and gradually restore daily movement. Patients with persistent Lower Back Pain Treatment needs may also benefit from learning safer movement techniques and ways to manage physical strain. Patients who find it difficult to travel to the clinic can also explore <a href="/services/home-services" class="blog-internal-link">home-based healthcare support</a>.</p>
+              </div>
+
+              <div class="blog-subsection">
+                <h3 class="blog-h3">Medication and Medical Procedures</h3>
+                <p>Depending on the diagnosis, a doctor may recommend medication to manage pain or inflammation. Medication should be taken only under medical guidance, as the appropriate option depends on the patient's symptoms, medical history and other medicines.</p>
+                <p>In selected cases, targeted injections may be considered when symptoms remain significant despite initial treatment. Surgery may be discussed when there is substantial nerve compression, progressive weakness or persistent disabling symptoms that have not improved with appropriate non-surgical care.</p>
+                <p>An Orthopedic Spine Surgeon can assess whether a procedure is appropriate and explain its potential benefits, limitations and risks. Surgery is not required for every patient with sciatica or a slipped disc.</p>
+              </div>
+
+              <figure class="blog-body-figure">
+                <img
+                  src="/blog/understanding-sciatica-pain-and-its-treatment/when-to-see-a-doctor-for-sciatica-pain.webp"
+                  srcset="/blog/understanding-sciatica-pain-and-its-treatment/when-to-see-a-doctor-for-sciatica-pain-480w.webp 480w, /blog/understanding-sciatica-pain-and-its-treatment/when-to-see-a-doctor-for-sciatica-pain-800w.webp 800w, /blog/understanding-sciatica-pain-and-its-treatment/when-to-see-a-doctor-for-sciatica-pain-1200w.webp 1200w, /blog/understanding-sciatica-pain-and-its-treatment/when-to-see-a-doctor-for-sciatica-pain.webp 1774w"
+                  sizes="(max-width: 768px) 100vw, 820px"
+                  alt="Sciatica pain symptoms and nerve compression requiring evaluation by a Spine Specialist Doctor in Mumbai."
+                  width="1774"
+                  height="887"
+                  loading="lazy"
+                  decoding="async"
+                  class="blog-body-img"
+                />
+              </figure>
+            </section>
+
+            <section class="blog-content-section">
+              <h2 class="blog-h2">When Should You See a Doctor for Sciatica Pain?</h2>
+              <p>Medical evaluation is advisable when pain travels from the lower back into the leg, keeps returning or begins interfering with sleep, walking or everyday activities. Patients should also seek assessment if tingling, numbness or weakness develops or becomes more noticeable.</p>
+              <p>New loss of bladder or bowel control, numbness around the groin or saddle area, or severe or progressive weakness in the legs requires urgent medical assessment. These symptoms may indicate serious nerve compression and should not be managed at home.</p>
+              <p>If symptoms continue despite initial care, a Spine Specialist can review the diagnosis and discuss whether further investigations or a different treatment approach are needed. Patients considering Slipped Disc Treatment should have the underlying cause confirmed before deciding on a treatment option.</p>
+              <p>You can learn more about the <a href="/about" class="blog-internal-link">orthopaedic team and its approach to patient care</a> at SOS Speciality Orthopedic Clinic.</p>
+            </section>
+
+            <section class="blog-content-section blog-faq-section">
+              <h2 class="blog-h2">Frequently Asked Questions About Sciatica Pain</h2>
+              <div class="blog-faq-accordion">
+                <div class="blog-faq-item">
+                  <h3 style="margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit;">
+                    <button type="button" class="blog-faq-trigger" aria-expanded="false">
+                      <span class="blog-faq-question-text">How to Permanently Stop Sciatica Pain?</span>
+                    </button>
+                  </h3>
+                  <div class="blog-faq-panel collapsed">
+                    <div class="blog-faq-answer-inner">
+                      <p>There is no single method that permanently stops sciatica in every patient. Long-term improvement depends on identifying and treating the underlying cause. A suitable plan may include activity modification, physiotherapy, medication or a medical procedure when necessary. Maintaining healthy movement habits and following medical advice can also help reduce the risk of recurring symptoms.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="blog-faq-item">
+                  <h3 style="margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit;">
+                    <button type="button" class="blog-faq-trigger" aria-expanded="false">
+                      <span class="blog-faq-question-text">Is Sciatica Pain 100% Curable?</span>
+                    </button>
+                  </h3>
+                  <div class="blog-faq-panel collapsed">
+                    <div class="blog-faq-answer-inner">
+                      <p>Many people recover or experience significant improvement, but outcomes vary. The result depends on the cause, the extent of nerve irritation, overall health and response to treatment. Some patients improve with conservative care, while others may need further intervention. No treatment can guarantee a 100% cure for every case.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="blog-faq-item">
+                  <h3 style="margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit;">
+                    <button type="button" class="blog-faq-trigger" aria-expanded="false">
+                      <span class="blog-faq-question-text">What Is the Fastest Way to Relieve Sciatic Pain?</span>
+                    </button>
+                  </h3>
+                  <div class="blog-faq-panel collapsed">
+                    <div class="blog-faq-answer-inner">
+                      <p>The quickest way to ease discomfort varies from person to person. Changing position, avoiding movements that trigger pain, using a wrapped cold or warm pack and following clinician-recommended medication may provide relief. Persistent or severe symptoms need medical assessment rather than repeated self-treatment.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="blog-faq-item">
+                  <h3 style="margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit;">
+                    <button type="button" class="blog-faq-trigger" aria-expanded="false">
+                      <span class="blog-faq-question-text">What Is the Best Cure for Severe Sciatica?</span>
+                    </button>
+                  </h3>
+                  <div class="blog-faq-panel collapsed">
+                    <div class="blog-faq-answer-inner">
+                      <p>Severe sciatica requires assessment to identify the source of nerve compression. Treatment may involve prescribed medication, physiotherapy, targeted injections or surgery in selected cases. An Orthopedic Spine Surgeon can review the examination and imaging findings, explain the available options and recommend an approach based on the patient's individual condition.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="blog-medical-disclaimer">
+              <div>
+                <strong class="disclaimer-heading">Medical Disclaimer</strong>
+                <p class="disclaimer-text">This article is for informational purposes and does not replace professional medical advice. Always consult a qualified orthopedic spine specialist for clinical evaluation and personalised guidance.</p>
+              </div>
+            </aside>
+
+            <div class="blog-related-guide-box">
+              <div class="blog-related-guide-content">
+                <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0 0 0.35rem 0; color: var(--navy-primary);">Related Article: Why Is Back Pain Becoming Common Among Young Adults?</h3>
+                <p>Explore spinal ergonomics, posture strain, weak core muscles, and preventive orthopedic care.</p>
+              </div>
+              <a href="/blog/back-pain-in-young-adults" class="btn btn-secondary btn-sm" style="white-space: nowrap;">Read Guide &rarr;</a>
+            </div>
+
+            <div class="blog-cta-box">
+              <span class="blog-cta-eyebrow">SPINE &amp; ORTHOPEDIC CONSULTATION &amp; OPD</span>
+              <h3 class="blog-cta-title">Experiencing Back Pain, Nerve Tingling, or Posture Strain?</h3>
+              <p class="blog-cta-desc">Schedule a comprehensive clinical assessment with Dr. Omkar Rashinkar and our senior orthopedic spine surgeons across our Mumbai centres in Kandivali, Borivali, Malad, and Goregaon.</p>
+              <div class="blog-cta-buttons">
+                <a href="/contact" class="btn btn-primary btn-md">Book an Appointment</a>
+                <a href="/contact" class="btn btn-secondary btn-md">Contact SOS Clinic</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        ${getPrerenderSidebarHtml('back-pain-in-young-adults', 'Back Pain in Young Adults', true)}
+      </div>
+    </div>
+  </article>
+</div>
+${prerenderFooterHtml}
+</main>
+`;
+
+renderPage({
+  page: post5,
+  structuredData: structuredData5,
+  bodyHtml: prerenderedArticleContent5,
+  targetFiles: [
+    path.resolve(distDir, 'blog', post5.slug, 'index.html'),
+    path.resolve(distDir, 'blog', `${post5.slug}.html`)
+  ]
+});
+
+
+// ========================================================
 // 3. KEY SITE PAGES (Fixing Google Indexing for Pending Pages)
 // ========================================================
 const sitePages = [
   {
     name: 'blog',
     canonicalUrl: 'https://www.sosorth.com/blog',
-    metaTitle: 'Orthopedic Health Blog & Recovery Guides | SOS Clinic Mumbai',
-    metaDescription: 'Read evidence-based orthopedic advice, recovery timelines, and surgical insights from consultant orthopedic surgeons at SOS Speciality Clinic Mumbai.',
+    metaTitle: 'Orthopedic Health Blog & Recovery Guides in Mumbai | SOS Orthopedic Clinic',
+    metaDescription: 'Read doctor-reviewed orthopedic blog guides in Mumbai on robotic knee surgery, sciatica, back pain and ankle injuries, or book a consultation.',
     keywords: 'Orthopedic blog Mumbai, Knee replacement guide, Robotic knee surgery Mumbai, Fast recovery joint replacement, SOS Ortho Clinic',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'Orthopedic Health Blog & Patient Recovery Guides',
@@ -1741,7 +2135,7 @@ const sitePages = [
   {
     name: 'physiotherapy',
     canonicalUrl: 'https://www.sosorth.com/services/physiotherapy',
-    metaTitle: 'Physiotherapy Care & Support in Mumbai | SOS Clinic',
+    metaTitle: 'Orthopedic Physiotherapy & Joint Rehab Clinic in Mumbai | SOS Orthopedic Clinic',
     metaDescription: 'Looking for a physiotherapy clinic in Mumbai? Explore SOS physiotherapy and rehabilitation support for mobility, strength, injury recovery and ongoing care.',
     keywords: 'Physiotherapy Clinic, Orthopedic physiotherapy Mumbai, Knee replacement rehabilitation, Sciatica physical therapy Borivali, Sports rehab Kandivali',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
@@ -1755,8 +2149,8 @@ const sitePages = [
   {
     name: 'x-ray-services-at-home',
     canonicalUrl: 'https://www.sosorth.com/services/x-ray-services-at-home',
-    metaTitle: 'X-Ray at Home in Mumbai | 24/7 Portable X-Ray | SOS',
-    metaDescription: 'Get X-ray at home in Mumbai with SOS Speciality Orthopedic Clinic. Avail convenient portable X-ray services and doorstep diagnostic imaging at home.',
+    metaTitle: '24/7 Portable Digital X-Ray at Home in Mumbai | SOS Orthopedic Clinic',
+    metaDescription: 'Get 24/7 portable digital X-ray at home in Mumbai with bedside imaging, radiologist reporting and orthopedic review, and schedule a dispatch today.',
     keywords: 'X Ray at Home Mumbai, X Ray at Home, Portable X Ray at Home, Bedside X-Ray Kandivali, Doorstep X-Ray Borivali, 24/7 Emergency X-Ray Malad',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'Hospital-Grade Digital X-Ray, Delivered to Your Bedside',
@@ -1769,7 +2163,7 @@ const sitePages = [
   {
     name: 'home-services',
     canonicalUrl: 'https://www.sosorth.com/services/home-services',
-    metaTitle: 'Orthopedic Home Care in Mumbai | Home Visits | SOS',
+    metaTitle: 'Orthopedic Home Care & Doctor Home Visits in Mumbai | SOS Orthopedic Clinic',
     metaDescription: 'Explore orthopedic home care in Mumbai from SOS, including available home visits, wound dressing, rehabilitation and doorstep healthcare support.',
     keywords: 'Wound Dressing at Home, Orthopedic home care Mumbai, Doctor home visit Mumbai, Portable X Ray at Home, Home physiotherapy Mumbai',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
@@ -1783,8 +2177,8 @@ const sitePages = [
   {
     name: 'services',
     canonicalUrl: 'https://www.sosorth.com/services',
-    metaTitle: 'Orthopedic Treatments in Mumbai | SOS Clinic',
-    metaDescription: 'Explore orthopedic treatments in Mumbai at SOS Clinic, including joint replacement, ACL repair, spine care, sports injury, physiotherapy and home care.',
+    metaTitle: 'Orthopedic Treatments & Surgeries in Mumbai | SOS Orthopedic Clinic',
+    metaDescription: 'Explore orthopedic treatments in Mumbai including joint replacement, ACL repair, spine care, sports injury and trauma, and book a consultation.',
     keywords: 'Orthopedic Specialities Mumbai, Joint Replacement, Keyhole ACL Repair, Spine Care Mumbai, Sports Injuries, Pediatric Trauma, Home X-Ray Diagnostics, Physiotherapy',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'Orthopedic Treatments & Specialities in Mumbai',
@@ -1797,8 +2191,8 @@ const sitePages = [
   {
     name: 'mentors',
     canonicalUrl: 'https://www.sosorth.com/mentors',
-    metaTitle: 'Surgical Faculty & Mentors | SOS Orthopedic Clinic',
-    metaDescription: 'Distinguished orthopedic academic mentors and senior surgical faculty guiding clinical excellence and surgical governance at SOS Orthopedic Clinic.',
+    metaTitle: 'Senior Orthopedic Surgeons & Surgical Mentors in Mumbai | SOS Orthopedic Clinic',
+    metaDescription: 'Meet surgical mentors Dr. Akhil Tawari, Dr. Hardik Desai, Dr. Nikhil Gokhale and Dr. Akash A. Saraogi in Mumbai, and request a second opinion.',
     keywords: 'Orthopedic mentors Mumbai, Surgical faculty orthopedic, Academic clinical governance, Joint replacement masterclass, SOS Speciality Orthopedic Clinic',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'Academic Mentors & Surgical Advisory Faculty',
@@ -1825,8 +2219,8 @@ const sitePages = [
   {
     name: 'doctors',
     canonicalUrl: 'https://www.sosorth.com/doctors',
-    metaTitle: 'Orthopedic Doctors & Surgeons in Mumbai | SOS Clinic',
-    metaDescription: 'Consult expert orthopedic surgeons in Mumbai at SOS Clinic, specializing in robotic joint replacement, spine surgery, pediatric trauma, and sports medicine.',
+    metaTitle: 'Orthopedic Doctors & Joint, Spine Surgeons in Mumbai | SOS Orthopedic Clinic',
+    metaDescription: 'Consult Dr. Maulik Joshi, Dr. Shobit Deshmukh and Dr. Omkar Rashinkar in Mumbai for joint, spine and trauma orthopedic care, and book a consultation.',
     keywords: 'Orthopedic doctors Mumbai, Joint replacement surgeon Borivali, Spine specialist Kandivali, Knee doctor Malad',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'Consultant Orthopedic Surgeons & Sub-Specialists in Mumbai',
@@ -1839,8 +2233,8 @@ const sitePages = [
   {
     name: 'centres',
     canonicalUrl: 'https://www.sosorth.com/centres',
-    metaTitle: 'Orthopedic Clinics in Kandivali & Malad | SOS Mumbai',
-    metaDescription: 'Find SOS Orthopedic clinics in Kandivali West and Madh, Malad, plus 24/7 home X-ray and physiotherapy coverage across Borivali and Goregaon, Mumbai.',
+    metaTitle: 'Orthopedic Clinics in Kandivali, Malad, Borivali & Goregaon, Mumbai | SOS Orthopedic Clinic',
+    metaDescription: 'Locate our orthopedic centres in Kandivali West and Madh, Malad alongside 24/7 doorstep coverage across Borivali and Goregaon, Mumbai, and book a visit.',
     keywords: 'Orthopedic clinic Kandivali, Bone specialist Borivali, Spine clinic Malad, Joint doctor Goregaon',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
     h1: 'SOS Orthopedic Clinic Network & Centres Across Mumbai',
@@ -1853,11 +2247,11 @@ const sitePages = [
   {
     name: 'centres-kandivali-west',
     canonicalUrl: 'https://www.sosorth.com/centres/kandivali-west',
-    metaTitle: 'Orthopedic Clinic in Kandivali West, Mumbai | SOS',
+    metaTitle: 'Orthopedic Doctor & Clinic in Kandivali West, Mumbai | SOS Orthopedic Clinic',
     metaDescription: 'Looking for an orthopedic clinic in Kandivali West? Contact SOS for specialist consultations, available treatments, clinic directions and appointments.',
-    keywords: 'Orthopaedic Doctor Kandivali West, Orthopaedic Clinic Kandivali West, Orthopedic Clinic in Kandivali West, Orthopedic Hospital Kandivali West',
+    keywords: 'Orthopedic Doctor Kandivali West, Orthopedic Clinic Kandivali West, Orthopedic Clinic in Kandivali West, Orthopedic Hospital Kandivali West',
     ogImage: 'https://www.sosorth.com/assets/kandivali-clinic-exterior.webp',
-    h1: 'Orthopaedic Doctor and Clinic in Kandivali West, Mumbai',
+    h1: 'Orthopedic Doctor and Clinic in Kandivali West, Mumbai',
     subhead: 'Primary operational orthopedic centre at Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West offering specialist consultations, fracture triage, and joint care.',
     targetFiles: [
       path.resolve(distDir, 'centres', 'kandivali-west', 'index.html'),
@@ -1867,7 +2261,7 @@ const sitePages = [
   {
     name: 'centres-madh-malad',
     canonicalUrl: 'https://www.sosorth.com/centres/madh-malad',
-    metaTitle: 'Orthopedic Consultation in Madh, Malad Mumbai | SOS',
+    metaTitle: 'Orthopedic Clinic & Doctor Consultation in Madh, Malad, Mumbai | SOS Orthopedic Clinic',
     metaDescription: 'Looking for an orthopedic clinic in Madh, Malad? Visit SOS Outreach Clinic (Thu 12–1 PM & by appointment) for consultations, directions and booking.',
     keywords: 'Orthopedic Doctor in Madh, Orthopedic Surgeon in Madh, Orthopedic Treatment in Madh, Orthopedic Clinic in Madh, Orthopedic Doctor in Malad',
     ogImage: 'https://www.sosorth.com/assets/madh-clinic-entrance.webp',
@@ -1895,7 +2289,7 @@ const sitePages = [
   {
     name: 'services-joint-replacement',
     canonicalUrl: 'https://www.sosorth.com/services/joint-replacement',
-    metaTitle: 'Joint Replacement & Robotic Knee Surgery Mumbai | SOS',
+    metaTitle: 'Joint Replacement & Robotic Knee Surgery in Mumbai | SOS Orthopedic Clinic',
     metaDescription: 'Explore knee and hip replacement surgery in Mumbai at SOS. Learn about treatment options, orthopedic consultations, surgical care and recovery support.',
     keywords: 'Knee Replacement Surgery, Total Knee Replacement Surgery, Hip Replacement Surgery, Hip Replacement, Robotic knee replacement',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
@@ -1909,7 +2303,7 @@ const sitePages = [
   {
     name: 'services-acl-ligament',
     canonicalUrl: 'https://www.sosorth.com/services/acl-ligament',
-    metaTitle: 'ACL & Ligament Surgery in Mumbai | Orthopedic Care | SOS',
+    metaTitle: 'ACL & Ligament Reconstruction Surgery in Mumbai | SOS Orthopedic Clinic',
     metaDescription: 'Learn about ACL and ligament surgery in Mumbai at SOS. Explore injury assessment, treatment options and consultations with orthopedic specialists.',
     keywords: 'ACL Ligament Surgery, Ligament Injury Treatment, Sports Injury, Meniscus tear repair Kandivali, Sports knee arthroscopy',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
@@ -1923,7 +2317,7 @@ const sitePages = [
   {
     name: 'services-spine-care',
     canonicalUrl: 'https://www.sosorth.com/services/spine-care',
-    metaTitle: 'Spine Specialist in Mumbai | Back Pain & Slipped Disc | SOS',
+    metaTitle: 'Orthopedic Spine Specialist & Back Pain Treatment in Mumbai | SOS Orthopedic Clinic',
     metaDescription: 'Consult a spine specialist in Mumbai at SOS for back pain, slipped disc and sciatica assessment. Explore treatment options and specialist consultations.',
     keywords: 'Spine Specialist Mumbai, Slipped Disc Treatment, Back Pain Treatment, Sciatica doctor Kandivali, Spine care Mumbai',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
@@ -1937,7 +2331,7 @@ const sitePages = [
   {
     name: 'services-sports-injury',
     canonicalUrl: 'https://www.sosorth.com/services/sports-injury',
-    metaTitle: 'Sports Injury Treatment in Mumbai | ACL & Ligament Care',
+    metaTitle: 'Sports Injury & Arthroscopy Orthopedic Treatment in Mumbai | SOS Orthopedic Clinic',
     metaDescription: 'Explore sports injury treatment in Mumbai at SOS, including care options for ACL injuries, ligament damage and other musculoskeletal conditions.',
     keywords: 'Sports Injury, Ligament Injury Treatment, ACL Ligament Surgery, Frozen shoulder Mumbai, Rotator cuff repair',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
@@ -1951,7 +2345,7 @@ const sitePages = [
   {
     name: 'services-pediatric-trauma',
     canonicalUrl: 'https://www.sosorth.com/services/pediatric-trauma',
-    metaTitle: 'Pediatric Orthopedics & Trauma Mumbai | SOS Clinic',
+    metaTitle: 'Pediatric Orthopedics & Fracture Trauma Care in Mumbai | SOS Orthopedic Clinic',
     metaDescription: 'Child-centered orthopedic care and 24/7 fracture trauma triage in Mumbai. Growth plate preservation, gentle waterproof casting, and deformity correction.',
     keywords: 'Pediatric orthopedic Mumbai, Child bone doctor Borivali, Fracture treatment Kandivali, Pediatric trauma Mumbai',
     ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
@@ -1960,6 +2354,34 @@ const sitePages = [
     targetFiles: [
       path.resolve(distDir, 'services', 'pediatric-trauma', 'index.html'),
       path.resolve(distDir, 'services', 'pediatric-trauma.html')
+    ]
+  },
+  {
+    name: 'privacy-policy',
+    canonicalUrl: 'https://www.sosorth.com/privacy-policy',
+    metaTitle: 'Privacy Policy in Mumbai | SOS Orthopedic Clinic',
+    metaDescription: 'Read the privacy policy for SOS Speciality Orthopedic Clinic covering patient inquiry handling, appointment requests, medical data security, and contact rights.',
+    keywords: 'Privacy Policy, SOS Speciality Orthopedic Clinic Mumbai, Patient medical data privacy',
+    ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
+    h1: 'Privacy Policy',
+    subhead: 'How SOS Speciality Orthopedic Clinic protects patient inquiries, appointment records, and clinical privacy across our Mumbai centres.',
+    targetFiles: [
+      path.resolve(distDir, 'privacy-policy', 'index.html'),
+      path.resolve(distDir, 'privacy-policy.html')
+    ]
+  },
+  {
+    name: 'terms',
+    canonicalUrl: 'https://www.sosorth.com/terms',
+    metaTitle: 'Terms & Conditions in Mumbai | SOS Orthopedic Clinic',
+    metaDescription: 'Review the terms and conditions, medical consultation disclaimer, and appointment guidelines for SOS Speciality Orthopedic Clinic in Mumbai.',
+    keywords: 'Terms and Conditions, SOS Speciality Orthopedic Clinic Mumbai, Orthopedic appointment guidelines',
+    ogImage: 'https://www.sosorth.com/assets/video-poster.jpg',
+    h1: 'Terms & Conditions',
+    subhead: 'Guidelines for orthopedic clinic consultations, Home X-Ray dispatch availability, and medical disclaimers across Mumbai.',
+    targetFiles: [
+      path.resolve(distDir, 'terms', 'index.html'),
+      path.resolve(distDir, 'terms.html')
     ]
   }
 ];
@@ -1976,6 +2398,7 @@ const staticRedirects = [
   { from: ['robotic-knee-replacement-surgery'], to: '/blog/robotic-knee-replacement-surgery', label: 'Robotic Knee Replacement Surgery Guide' },
   { from: ['back-pain-in-young-adults'], to: '/blog/back-pain-in-young-adults', label: 'Back Pain in Young Adults Guide' },
   { from: ['ankle-sprain-vs-ankle-fracture'], to: '/blog/ankle-sprain-vs-ankle-fracture', label: 'Ankle Sprain vs Ankle Fracture Guide' },
+  { from: ['testimonials'], to: '/blog', label: 'Orthopedic Health Blog' },
   { from: ['centres', 'kandivali'], to: '/centres/kandivali-west', label: 'SOS Kandivali West Centre' },
   { from: ['centres', 'malad'], to: '/centres/madh-malad', label: 'SOS Madh / Malad Outreach Clinic' }
 ];
@@ -2446,11 +2869,11 @@ ${prerenderNavbarHtml}
       <a href="/centres" style="color: #0369a1; text-decoration: none;">Centres</a> / 
       <span style="color: #0f172a; font-weight: 600;">Kandivali West</span>
     </nav>
-    <header style="margin-bottom: 3rem;">
-      <h1 style="font-size: 2.35rem; font-weight: 800; color: #07152e; margin-bottom: 1rem; line-height: 1.2;">Orthopaedic Doctor and Clinic in Kandivali West, Mumbai</h1>
-      <p style="font-size: 1.1rem; color: #475569; line-height: 1.7; max-width: 820px;">SOS Speciality Orthopedic Clinic at Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West, Mumbai provides specialist orthopedic consultations, bone and joint care, spine evaluation, and emergency fracture triage.</p>
+    <header style="margin-bottom: 3rem; text-align: center;">
+      <h1 style="font-size: 2.35rem; font-weight: 800; color: #07152e; margin-bottom: 1rem; line-height: 1.15;">Orthopedic Doctor and Clinic in <span style="color: #0284c7;">Kandivali West, Mumbai</span></h1>
+      <p style="font-size: 1.05rem; color: #475569; line-height: 1.65; max-width: 760px; margin: 0 auto 1rem auto;">SOS Speciality Orthopedic Clinic at Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West, Mumbai provides specialist orthopedic consultations, bone and joint care, spine evaluation, and emergency fracture triage.</p>
       <p style="font-weight: 700; color: #07152e;">Timings: Mon - Sat: 8:00 AM - 10:00 PM | Sunday OPD Available | Helpline: 093211 44580</p>
-      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+      <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
         <a href="/contact" style="display: inline-block; padding: 0.75rem 1.5rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700;">Book Appointment</a>
         <a href="tel:09321144580" style="display: inline-block; padding: 0.75rem 1.5rem; background: #f1f5f9; color: #07152e; text-decoration: none; border-radius: 8px; font-weight: 700;">Call 093211 44580</a>
       </div>
@@ -2502,11 +2925,11 @@ ${prerenderNavbarHtml}
       <a href="/centres" style="color: #0369a1; text-decoration: none;">Centres</a> / 
       <span style="color: #0f172a; font-weight: 600;">Madh, Malad</span>
     </nav>
-    <header style="margin-bottom: 3rem;">
-      <h1 style="font-size: 2.35rem; font-weight: 800; color: #07152e; margin-bottom: 1rem; line-height: 1.2;">Orthopedic Doctor and Consultation in Madh, Malad – SOS</h1>
-      <p style="font-size: 1.1rem; color: #475569; line-height: 1.7; max-width: 820px;">SOS Orthopedic Outreach Clinic at Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061 offers specialist orthopedic doctor consultations for Madh Island and Malad West patients, supported by our full surgical centre in Kandivali West.</p>
+    <header style="margin-bottom: 3rem; text-align: center;">
+      <h1 style="font-size: 2.35rem; font-weight: 800; color: #07152e; margin-bottom: 1rem; line-height: 1.15;">Orthopedic Doctor and Consultation in <span style="color: #0284c7;">Madh, Malad – SOS</span></h1>
+      <p style="font-size: 1.05rem; color: #475569; line-height: 1.65; max-width: 760px; margin: 0 auto 1rem auto;">SOS Orthopedic Outreach Clinic at Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061 offers specialist orthopedic doctor consultations for Madh Island and Malad West patients, supported by our full surgical centre in Kandivali West.</p>
       <p style="font-weight: 700; color: #07152e;">Doctor Availability: Thursday 12:00 PM – 1:00 PM (Doctor available) | All other days: By appointment only | Helpline: 093211 44580</p>
-      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+      <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
         <a href="/contact" style="display: inline-block; padding: 0.75rem 1.5rem; background: #0284c7; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700;">Book Appointment</a>
         <a href="tel:09321144580" style="display: inline-block; padding: 0.75rem 1.5rem; background: #f1f5f9; color: #07152e; text-decoration: none; border-radius: 8px; font-weight: 700;">Call 093211 44580</a>
       </div>
@@ -2802,6 +3225,58 @@ ${prerenderNavbarHtml}
       <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
         <a href="/contact" style="display: inline-block; padding: 0.8rem 1.75rem; background: #ffffff; color: #0369a1; text-decoration: none; border-radius: 6px; font-weight: 700;">Book Appointment</a>
         <a href="tel:09321144580" style="display: inline-block; padding: 0.8rem 1.75rem; background: rgba(255,255,255,0.15); color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 700; border: 1px solid rgba(255,255,255,0.3);">Call 24/7: 093211 44580</a>
+      </div>
+    </section>
+  </div>
+</main>
+${prerenderFooterHtml}
+`;
+  } else if (p.name === 'blog') {
+    bodyHtml = `
+${prerenderNavbarHtml}
+<main style="flex-grow: 1;">
+  <div class="static-prerender-content" style="padding: 2.5rem 1rem; max-width: 1200px; margin: 0 auto;">
+    <nav aria-label="Breadcrumb" style="font-size: 0.85rem; margin-bottom: 1.5rem; color: #64748b;">
+      <a href="/" style="color: #0369a1; text-decoration: none;">Home</a> / 
+      <span style="color: #0f172a; font-weight: 600;">Blog</span>
+    </nav>
+    <header style="margin-bottom: 2.5rem;">
+      <h1 style="font-size: 2.25rem; font-weight: 800; color: #0a1f44; margin-bottom: 1rem; line-height: 1.25;">${p.h1}</h1>
+      <p style="font-size: 1.15rem; color: #475569; line-height: 1.7; max-width: 820px;">${p.subhead}</p>
+    </header>
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.55rem; color: #0a1f44; margin-bottom: 1.25rem;">Clinical Guides &amp; Patient Recovery Articles</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <article style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">
+          <div style="font-size: 0.82rem; color: #64748b; margin-bottom: 0.5rem;">Spine &amp; Back Care &bull; December 9, 2026</div>
+          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;"><a href="/blog/understanding-sciatica-pain-and-its-treatment" style="color: #07152e; text-decoration: none;">Sciatica Pain: Causes, Symptoms and Treatment Options for Lasting Relief</a></h3>
+          <p style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin-bottom: 0.75rem;">Learn how sciatica develops, how doctors identify nerve compression and which treatment options may help improve mobility.</p>
+          <a href="/blog/understanding-sciatica-pain-and-its-treatment" style="color: #0284c7; font-weight: 700; text-decoration: none;">Read Sciatica Pain: Causes, Symptoms and Treatment Options &rarr;</a>
+        </article>
+        <article style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">
+          <div style="font-size: 0.82rem; color: #64748b; margin-bottom: 0.5rem;">Joint Replacement &amp; Knee &bull; October 14, 2026</div>
+          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;"><a href="/blog/robotic-knee-replacement-surgery" style="color: #07152e; text-decoration: none;">What Is Robotic Knee Replacement Surgery? Benefits, Risks and Recovery</a></h3>
+          <p style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin-bottom: 0.75rem;">Learn about robotic knee replacement surgery, its benefits, risks, and recovery, and understand knee replacement treatment options.</p>
+          <a href="/blog/robotic-knee-replacement-surgery" style="color: #0284c7; font-weight: 700; text-decoration: none;">Read Robotic Knee Replacement Guide &rarr;</a>
+        </article>
+        <article style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">
+          <div style="font-size: 0.82rem; color: #64748b; margin-bottom: 0.5rem;">Joint Replacement &amp; Knee &bull; October 26, 2026</div>
+          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;"><a href="/blog/robotic-knee-replacement-recovery-mumbai" style="color: #07152e; text-decoration: none;">How Long Does It Take to Recover After Robotic Knee Replacement Surgery?</a></h3>
+          <p style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin-bottom: 0.75rem;">Recovering after robotic knee replacement surgery takes time, patience, and a structured rehabilitation plan.</p>
+          <a href="/blog/robotic-knee-replacement-recovery-mumbai" style="color: #0284c7; font-weight: 700; text-decoration: none;">Read Knee Recovery Timeline Guide &rarr;</a>
+        </article>
+        <article style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">
+          <div style="font-size: 0.82rem; color: #64748b; margin-bottom: 0.5rem;">Spine &amp; Back Care &bull; November 2, 2026</div>
+          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;"><a href="/blog/back-pain-in-young-adults" style="color: #07152e; text-decoration: none;">Why Is Back Pain Becoming Common Among Young Adults?</a></h3>
+          <p style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin-bottom: 0.75rem;">Discover why back pain in young adults is becoming common, learn prevention tips, and know when to consult an orthopedic spine doctor in Mumbai.</p>
+          <a href="/blog/back-pain-in-young-adults" style="color: #0284c7; font-weight: 700; text-decoration: none;">Read Back Pain in Young Adults Guide &rarr;</a>
+        </article>
+        <article style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">
+          <div style="font-size: 0.82rem; color: #64748b; margin-bottom: 0.5rem;">Trauma &amp; Fracture Care &bull; November 14, 2026</div>
+          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;"><a href="/blog/ankle-sprain-vs-ankle-fracture" style="color: #07152e; text-decoration: none;">Ankle Sprain vs. Ankle Fracture: How to Identify the Difference</a></h3>
+          <p style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin-bottom: 0.75rem;">Understand the difference between an ankle sprain and an ankle fracture, recognize common symptoms, and learn about diagnosis, treatment, and recovery.</p>
+          <a href="/blog/ankle-sprain-vs-ankle-fracture" style="color: #0284c7; font-weight: 700; text-decoration: none;">Read Ankle Sprain vs Fracture Guide &rarr;</a>
+        </article>
       </div>
     </section>
   </div>

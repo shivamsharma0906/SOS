@@ -90,6 +90,7 @@ const knownRoutes = new Set([
   '/back-pain-in-young-adults',
   '/blog/ankle-sprain-vs-ankle-fracture',
   '/ankle-sprain-vs-ankle-fracture',
+  '/blog/understanding-sciatica-pain-and-its-treatment',
   '/testimonials',
   '/contact',
   '/privacy-policy',

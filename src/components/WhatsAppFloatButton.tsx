@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Facebook, Instagram } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { BUSINESS_INFO } from '../config/business';
 
 export const WhatsAppFloatButton: React.FC = () => {
@@ -137,7 +137,7 @@ export const WhatsAppFloatButton: React.FC = () => {
             width: '58px',
             height: '58px',
             borderRadius: '50%',
-            backgroundColor: '#128c7e',
+            backgroundColor: '#0d6b60',
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
@@ -149,7 +149,7 @@ export const WhatsAppFloatButton: React.FC = () => {
           onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.08)'}
           onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
         >
-          <FaWhatsapp size={30} className="whatsapp-floating-svg" aria-hidden="true" />
+          <WhatsAppIcon size={30} className="whatsapp-floating-svg" aria-hidden="true" />
         </a>
       </div>
 

@@ -52,8 +52,8 @@ export const roboticKneeRecoveryPost: BlogPost = {
       height: 720
     },
     seo: {
-      metaTitle: 'Planning Robotic Knee Replacement Surgery in Mumbai? Know the Recovery Time',
-      metaDescription: 'Learn about robotic knee replacement recovery, with insights into recovery timelines, pain management, physiotherapy, and treatment considerations for patients exploring care in Mumbai.',
+      metaTitle: 'Robotic Knee Replacement Recovery Time & Timeline in Mumbai | SOS Orthopedic Clinic',
+      metaDescription: 'Understand robotic knee replacement recovery timelines in Mumbai, pain management and physiotherapy milestones, and consult our specialists today.',
       canonicalUrl: 'https://www.sosorth.com/blog/robotic-knee-replacement-recovery-mumbai',
       imageAlt: 'Robotic knee replacement surgery and knee recovery in mumbai',
       ogImage: 'https://www.sosorth.com/blog/robotic-knee-replacement-recovery-mumbai/robotic-knee-recovery-mumbai.webp',

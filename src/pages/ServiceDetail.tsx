@@ -124,6 +124,11 @@ export const ServiceDetail: React.FC = () => {
   const relatedBlogs: { [key: string]: { title: string; slug: string; desc: string }[] } = {
     'spine-care': [
       {
+        title: 'Sciatica Pain: Causes, Symptoms and Treatment Options for Lasting Relief',
+        slug: 'understanding-sciatica-pain-and-its-treatment',
+        desc: 'Sciatic nerve compression causes, clinical diagnosis, and non-surgical to surgical relief.'
+      },
+      {
         title: 'Why Is Back Pain Becoming Common Among Young Adults?',
         slug: 'back-pain-in-young-adults',
         desc: 'Ergonomic factors, disc strain, and core weakness contributing to modern lumbar spine issues.'
@@ -216,8 +221,15 @@ export const ServiceDetail: React.FC = () => {
                 <span>Specialized Clinical Pathway</span>
               </div>
 
-              <h1 className="heading-xl" style={{ color: 'var(--navy-primary)', marginBottom: '0.85rem', lineHeight: 1.2 }}>
-                {pageH1}
+              <h1 className="heading-xl" style={{ color: 'var(--navy-primary)', marginBottom: '0.85rem', lineHeight: 1.15 }}>
+                {pageH1.includes(' in Mumbai') ? (
+                  <>
+                    {pageH1.replace(' in Mumbai', '')}{' '}
+                    <span style={{ color: 'var(--blue-brand)' }}>in Mumbai</span>
+                  </>
+                ) : (
+                  pageH1
+                )}
               </h1>
 
               <p className="subhead" style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', fontSize: '1.05rem', lineHeight: 1.65 }}>

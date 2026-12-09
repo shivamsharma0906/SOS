@@ -31,11 +31,11 @@ console.log('--- Validating SEO for Robotic Knee Replacement Recovery Mumbai ---
 
 // 1. Title
 const titleMatch = html.match(/<title>(.*?)<\/title>/i);
-assert(titleMatch && titleMatch[1] === 'Planning Robotic Knee Replacement Surgery in Mumbai? Know the Recovery Time', 'Title tag exact match');
+assert(titleMatch && titleMatch[1] === 'Robotic Knee Replacement Recovery Time & Timeline in Mumbai | SOS Orthopedic Clinic', 'Title tag exact match');
 
 // 2. Meta description
 const descMatch = html.match(/<meta name="description" content="(.*?)"/i);
-assert(descMatch && descMatch[1] === 'Learn about robotic knee replacement recovery, with insights into recovery timelines, pain management, physiotherapy, and treatment considerations for patients exploring care in Mumbai.', 'Meta description exact match');
+assert(descMatch && descMatch[1] === 'Understand robotic knee replacement recovery timelines in Mumbai, pain management and physiotherapy milestones, and consult our specialists today.', 'Meta description exact match');
 
 // 3. Canonical
 const canonMatch = html.match(/<link rel="canonical" href="(.*?)"/i);
@@ -44,7 +44,7 @@ assert(canonMatch && canonMatch[1] === 'https://www.sosorth.com/blog/robotic-kne
 // 4. Open Graph
 assert(html.includes('<meta property="og:type" content="article" />'), 'OG type is article');
 assert(html.includes('<meta property="og:url" content="https://www.sosorth.com/blog/robotic-knee-replacement-recovery-mumbai" />'), 'OG url match');
-assert(html.includes('<meta property="og:title" content="Planning Robotic Knee Replacement Surgery in Mumbai? Know the Recovery Time" />'), 'OG title match');
+assert(html.includes('<meta property="og:title" content="Robotic Knee Replacement Recovery Time & Timeline in Mumbai | SOS Orthopedic Clinic" />'), 'OG title match');
 assert(html.includes('<meta property="og:image" content="https://www.sosorth.com/blog/robotic-knee-replacement-recovery-mumbai/robotic-knee-recovery-mumbai.webp" />'), 'OG image match');
 
 // 5. Twitter Card

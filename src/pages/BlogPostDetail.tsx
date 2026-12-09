@@ -754,6 +754,156 @@ const AnkleInjuryArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
   );
 };
 
+// Subcomponent for Sciatica Pain article body
+const SciaticaPainArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
+  const { content } = post;
+  const sciatica = content.sciaticaContent;
+  if (!sciatica) return null;
+
+  return (
+    <>
+      {/* Lead Section */}
+      <div className="blog-lead-section">
+        {content.leadParagraphs.map((para, i) => (
+          <p key={i} className="blog-lead-p">
+            {para}
+          </p>
+        ))}
+      </div>
+
+      {/* Section 1: What Happens to the Sciatic Nerve When Sciatica Develops? */}
+      <section className="blog-content-section" aria-labelledby="section-what-happens">
+        <h2 id="section-what-happens" className="blog-h2">
+          {sciatica.whatHappens.heading}
+        </h2>
+        {sciatica.whatHappens.paragraphs.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+
+        {/* Image 2: Herniated Disc & Sciatic Nerve Compression */}
+        {post.procedureImage && (
+          <figure className="blog-body-figure">
+            <img
+              src={post.procedureImage.src}
+              srcSet={post.procedureImage.srcSet}
+              sizes={post.procedureImage.sizes || '(max-width: 768px) 100vw, 820px'}
+              alt={post.procedureImage.alt}
+              width={post.procedureImage.width}
+              height={post.procedureImage.height}
+              loading="lazy"
+              decoding="async"
+              className="blog-body-img"
+            />
+          </figure>
+        )}
+      </section>
+
+      {/* Section 2: What Causes Sciatica Pain? */}
+      <section className="blog-content-section" aria-labelledby="section-what-causes">
+        <h2 id="section-what-causes" className="blog-h2">
+          {sciatica.whatCauses.heading}
+        </h2>
+        <p>{sciatica.whatCauses.paragraphs[0]}</p>
+        <p>{sciatica.whatCauses.paragraphs[1]}</p>
+        <p>
+          Some patients experience sciatica alongside Back Pain Treatment concerns because the underlying spinal problem affects both the lower back and the leg. However, not all{' '}
+          <Link to="/blog/back-pain-in-young-adults" className="blog-internal-link">
+            lower back pain
+          </Link>{' '}
+          is sciatica. A Spine Specialist can evaluate whether a spinal condition is responsible for the symptoms and recommend appropriate spine care.
+        </p>
+        <p>{sciatica.whatCauses.paragraphs[3]}</p>
+      </section>
+
+      {/* Section 3: Common Symptoms of Sciatica */}
+      <section className="blog-content-section" aria-labelledby="section-common-symptoms">
+        <h2 id="section-common-symptoms" className="blog-h2">
+          {sciatica.commonSymptoms.heading}
+        </h2>
+        {sciatica.commonSymptoms.paragraphs.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </section>
+
+      {/* Section 4: How Is Sciatica Diagnosed? */}
+      <section className="blog-content-section" aria-labelledby="section-how-diagnosed">
+        <h2 id="section-how-diagnosed" className="blog-h2">
+          {sciatica.howDiagnosed.heading}
+        </h2>
+        {sciatica.howDiagnosed.paragraphs.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </section>
+
+      {/* Section 5: Sciatica Treatment Options for Lasting Relief */}
+      <section className="blog-content-section" aria-labelledby="section-treatment-options">
+        <h2 id="section-treatment-options" className="blog-h2">
+          {sciatica.treatmentOptions.heading}
+        </h2>
+        <p>{sciatica.treatmentOptions.intro}</p>
+
+        {sciatica.treatmentOptions.subsections.map((sub, idx) => (
+          <div key={idx} className="blog-subsection">
+            <h3 className="blog-h3">{sub.heading}</h3>
+            {idx === 2 ? (
+              <>
+                <p>{sub.paragraphs[0]}</p>
+                <p>
+                  A guided{' '}
+                  <Link to="/services/physiotherapy" className="blog-internal-link">
+                    physiotherapy and rehabilitation programme
+                  </Link>{' '}
+                  can help improve flexibility, support the muscles around the spine and gradually restore daily movement. Patients with persistent Lower Back Pain Treatment needs may also benefit from learning safer movement techniques and ways to manage physical strain. Patients who find it difficult to travel to the clinic can also explore{' '}
+                  <Link to="/services/home-services" className="blog-internal-link">
+                    home-based healthcare support
+                  </Link>
+                  .
+                </p>
+              </>
+            ) : (
+              sub.paragraphs.map((p, pi) => <p key={pi}>{p}</p>)
+            )}
+          </div>
+        ))}
+
+        {/* Image 3: When Should You See a Doctor for Sciatica Pain? */}
+        {post.consultationImage && (
+          <figure className="blog-body-figure">
+            <img
+              src={post.consultationImage.src}
+              srcSet={post.consultationImage.srcSet}
+              sizes={post.consultationImage.sizes || '(max-width: 768px) 100vw, 820px'}
+              alt={post.consultationImage.alt}
+              width={post.consultationImage.width}
+              height={post.consultationImage.height}
+              loading="lazy"
+              decoding="async"
+              className="blog-body-img"
+            />
+          </figure>
+        )}
+      </section>
+
+      {/* Section 6: When Should You See a Doctor for Sciatica Pain? */}
+      <section className="blog-content-section" aria-labelledby="section-when-to-see-doctor">
+        <h2 id="section-when-to-see-doctor" className="blog-h2">
+          {sciatica.whenToSeeDoctor.heading}
+        </h2>
+        <p>{sciatica.whenToSeeDoctor.paragraphs[0]}</p>
+        <p>{sciatica.whenToSeeDoctor.paragraphs[1]}</p>
+        <p>{sciatica.whenToSeeDoctor.paragraphs[2]}</p>
+        <p>
+          You can learn more about the{' '}
+          <Link to="/about" className="blog-internal-link">
+            orthopaedic team and its approach to patient care
+          </Link>{' '}
+          at SOS Speciality Orthopedic Clinic.
+        </p>
+      </section>
+    </>
+  );
+};
+
 export const BlogPostDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -776,45 +926,83 @@ export const BlogPostDetail: React.FC = () => {
 
   const { content, seo, heroImage } = post;
 
+  const isSciaticaPost = post.slug === 'understanding-sciatica-pain-and-its-treatment';
+
   // JSON-LD Structured Data
   const structuredData = [
-    // 1. MedicalWebPage / Article Schema
-    {
-      "@context": "https://schema.org",
-      "@type": "MedicalWebPage",
-      "@id": `${seo.canonicalUrl}#webpage`,
-      "url": seo.canonicalUrl,
-      "name": seo.metaTitle,
-      "headline": post.h1,
-      "description": seo.metaDescription,
-      "image": seo.ogImage,
-      "inLanguage": "en-IN",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": seo.canonicalUrl
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": BUSINESS_INFO.name,
-        "url": BUSINESS_INFO.website,
-        "logo": {
-          "@type": "ImageObject",
-          "url": `${BUSINESS_INFO.website}/assets/video-poster.jpg`
+    // 1. BlogPosting / MedicalWebPage Schema
+    isSciaticaPost
+      ? {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "@id": `${seo.canonicalUrl}#article`,
+          "headline": post.h1,
+          "description": seo.metaDescription,
+          "image": seo.ogImage,
+          "inLanguage": "en-IN",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": seo.canonicalUrl
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": `${BUSINESS_INFO.website}/#clinic`,
+            "name": BUSINESS_INFO.name,
+            "url": BUSINESS_INFO.website,
+            "logo": {
+              "@type": "ImageObject",
+              "url": `${BUSINESS_INFO.website}/assets/video-poster.jpg`
+            }
+          },
+          "author": {
+            "@type": "Person",
+            "name": post.author.name
+          },
+          ...(post.reviewer ? {
+            "reviewedBy": {
+              "@type": "Person",
+              "name": post.reviewer.name
+            }
+          } : {}),
+          "datePublished": seo.datePublished,
+          "dateModified": seo.dateModified
         }
-      },
-      "author": {
-        "@type": "Person",
-        "name": post.author.name
-      },
-      ...(post.reviewer ? {
-        "reviewedBy": {
-          "@type": "Person",
-          "name": post.reviewer.name
-        }
-      } : {}),
-      "datePublished": seo.datePublished,
-      "dateModified": seo.dateModified
-    },
+      : {
+          "@context": "https://schema.org",
+          "@type": "MedicalWebPage",
+          "@id": `${seo.canonicalUrl}#webpage`,
+          "url": seo.canonicalUrl,
+          "name": seo.metaTitle,
+          "headline": post.h1,
+          "description": seo.metaDescription,
+          "image": seo.ogImage,
+          "inLanguage": "en-IN",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": seo.canonicalUrl
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": BUSINESS_INFO.name,
+            "url": BUSINESS_INFO.website,
+            "logo": {
+              "@type": "ImageObject",
+              "url": `${BUSINESS_INFO.website}/assets/video-poster.jpg`
+            }
+          },
+          "author": {
+            "@type": "Person",
+            "name": post.author.name
+          },
+          ...(post.reviewer ? {
+            "reviewedBy": {
+              "@type": "Person",
+              "name": post.reviewer.name
+            }
+          } : {}),
+          "datePublished": seo.datePublished,
+          "dateModified": seo.dateModified
+        },
     // 2. FAQPage Schema
     {
       "@context": "https://schema.org",
@@ -873,6 +1061,8 @@ export const BlogPostDetail: React.FC = () => {
         twitterTitle={seo.metaTitle}
         twitterDescription={seo.metaDescription}
         twitterImage={seo.ogImage}
+        articlePublishedTime={seo.datePublished}
+        articleModifiedTime={seo.dateModified}
         structuredData={structuredData}
       />
 
@@ -897,7 +1087,7 @@ export const BlogPostDetail: React.FC = () => {
         </nav>
 
         {/* Semantic Article */}
-        <article className="blog-article-root" itemScope itemType="https://schema.org/MedicalWebPage">
+        <article className="blog-article-root" itemScope itemType={isSciaticaPost ? 'https://schema.org/BlogPosting' : 'https://schema.org/MedicalWebPage'}>
           <div className="container">
             <div className="blog-article-layout-grid">
               
@@ -948,7 +1138,10 @@ export const BlogPostDetail: React.FC = () => {
                   </div>
 
                   {/* Hero Image */}
-                  <figure className="blog-hero-figure">
+                  <figure
+                    className="blog-hero-figure"
+                    style={heroImage.width && heroImage.height ? { aspectRatio: `${heroImage.width} / ${heroImage.height}` } : undefined}
+                  >
                     <img
                       src={heroImage.src}
                       srcSet={heroImage.srcSet}
@@ -973,6 +1166,8 @@ export const BlogPostDetail: React.FC = () => {
                     <BackPainArticleBody post={post} />
                   ) : post.slug === 'ankle-sprain-vs-ankle-fracture' ? (
                     <AnkleInjuryArticleBody post={post} />
+                  ) : post.slug === 'understanding-sciatica-pain-and-its-treatment' ? (
+                    <SciaticaPainArticleBody post={post} />
                   ) : (
                     <SurgeryPostArticleBody post={post} />
                   )}
@@ -987,21 +1182,41 @@ export const BlogPostDetail: React.FC = () => {
                         const isOpen = openFaqs.includes(idx);
                         return (
                           <div key={idx} className={`blog-faq-item ${isOpen ? 'active' : ''}`}>
-                            <button
-                              type="button"
-                              className="blog-faq-trigger"
-                              aria-expanded={isOpen}
-                              aria-controls={`faq-answer-${idx}`}
-                              id={`faq-question-${idx}`}
-                              onClick={() => toggleFaq(idx)}
-                            >
-                              <span className="blog-faq-question-text">{faq.question}</span>
-                              <ChevronDown
-                                size={18}
-                                className={`faq-chevron ${isOpen ? 'open' : ''}`}
-                                aria-hidden="true"
-                              />
-                            </button>
+                            {isSciaticaPost ? (
+                              <h3 style={{ margin: 0, fontSize: 'inherit', fontWeight: 'inherit', lineHeight: 'inherit' }}>
+                                <button
+                                  type="button"
+                                  className="blog-faq-trigger"
+                                  aria-expanded={isOpen}
+                                  aria-controls={`faq-answer-${idx}`}
+                                  id={`faq-question-${idx}`}
+                                  onClick={() => toggleFaq(idx)}
+                                >
+                                  <span className="blog-faq-question-text">{faq.question}</span>
+                                  <ChevronDown
+                                    size={18}
+                                    className={`faq-chevron ${isOpen ? 'open' : ''}`}
+                                    aria-hidden="true"
+                                  />
+                                </button>
+                              </h3>
+                            ) : (
+                              <button
+                                type="button"
+                                className="blog-faq-trigger"
+                                aria-expanded={isOpen}
+                                aria-controls={`faq-answer-${idx}`}
+                                id={`faq-question-${idx}`}
+                                onClick={() => toggleFaq(idx)}
+                              >
+                                <span className="blog-faq-question-text">{faq.question}</span>
+                                <ChevronDown
+                                  size={18}
+                                  className={`faq-chevron ${isOpen ? 'open' : ''}`}
+                                  aria-hidden="true"
+                                />
+                              </button>
+                            )}
                             {/* Answer remains in DOM for crawlers, animated with CSS height/opacity */}
                             <div
                               id={`faq-answer-${idx}`}
@@ -1038,8 +1253,13 @@ export const BlogPostDetail: React.FC = () => {
                         </>
                       ) : post.slug === 'back-pain-in-young-adults' ? (
                         <>
-                          <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: '0 0 0.35rem 0', color: 'var(--navy-primary)' }}>Related Guide: What Is Robotic Knee Replacement Surgery?</h3>
-                          <p>Discover joint restoration techniques, computer-assisted precision, and comprehensive orthopedic care.</p>
+                          <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: '0 0 0.35rem 0', color: 'var(--navy-primary)' }}>Related Article: Sciatica Pain: Causes, Symptoms and Treatment Options for Lasting Relief</h3>
+                          <p>Understand sciatic nerve compression, radiating leg pain symptoms, diagnosis, and non-surgical to surgical care.</p>
+                        </>
+                      ) : post.slug === 'understanding-sciatica-pain-and-its-treatment' ? (
+                        <>
+                          <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: '0 0 0.35rem 0', color: 'var(--navy-primary)' }}>Related Article: Why Is Back Pain Becoming Common Among Young Adults?</h3>
+                          <p>Explore spinal ergonomics, posture strain, weak core muscles, and preventive orthopedic care.</p>
                         </>
                       ) : post.slug === 'ankle-sprain-vs-ankle-fracture' ? (
                         <>
@@ -1058,7 +1278,9 @@ export const BlogPostDetail: React.FC = () => {
                         post.slug === 'robotic-knee-replacement-recovery-mumbai'
                           ? '/blog/robotic-knee-replacement-surgery'
                           : post.slug === 'back-pain-in-young-adults'
-                          ? '/blog/robotic-knee-replacement-surgery'
+                          ? '/blog/understanding-sciatica-pain-and-its-treatment'
+                          : post.slug === 'understanding-sciatica-pain-and-its-treatment'
+                          ? '/blog/back-pain-in-young-adults'
                           : post.slug === 'ankle-sprain-vs-ankle-fracture'
                           ? '/blog/back-pain-in-young-adults'
                           : '/blog/robotic-knee-replacement-recovery-mumbai'
@@ -1211,6 +1433,10 @@ export const BlogPostDetail: React.FC = () => {
                           to={
                             post.slug === 'ankle-sprain-vs-ankle-fracture'
                               ? '/blog/back-pain-in-young-adults'
+                              : post.slug === 'back-pain-in-young-adults'
+                              ? '/blog/understanding-sciatica-pain-and-its-treatment'
+                              : post.slug === 'understanding-sciatica-pain-and-its-treatment'
+                              ? '/blog/back-pain-in-young-adults'
                               : post.slug === 'robotic-knee-replacement-recovery-mumbai'
                               ? '/blog/robotic-knee-replacement-surgery'
                               : '/blog/robotic-knee-replacement-recovery-mumbai'
@@ -1220,6 +1446,10 @@ export const BlogPostDetail: React.FC = () => {
                           <span>
                             {post.slug === 'ankle-sprain-vs-ankle-fracture'
                               ? 'Back Pain in Young Adults'
+                              : post.slug === 'back-pain-in-young-adults'
+                              ? 'Sciatica Pain & Treatment Guide'
+                              : post.slug === 'understanding-sciatica-pain-and-its-treatment'
+                              ? 'Back Pain in Young Adults'
                               : post.slug === 'robotic-knee-replacement-recovery-mumbai'
                               ? 'What Is Robotic Knee Surgery?'
                               : 'Knee Recovery Timeline Guide'}
@@ -1228,8 +1458,11 @@ export const BlogPostDetail: React.FC = () => {
                         </Link>
                       </li>
                       <li>
-                        <Link to="/services/joint-replacement" className="sidebar-nav-link">
-                          <span>Joint Replacement Services</span>
+                        <Link
+                          to={post.category === 'spine' ? '/services/spine-care' : '/services/joint-replacement'}
+                          className="sidebar-nav-link"
+                        >
+                          <span>{post.category === 'spine' ? 'Spine Care & Sciatica Services' : 'Joint Replacement Services'}</span>
                           <ChevronRight size={14} aria-hidden="true" />
                         </Link>
                       </li>

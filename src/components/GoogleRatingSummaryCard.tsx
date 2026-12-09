@@ -44,7 +44,7 @@ export const GoogleRatingSummaryCard: React.FC<GoogleRatingSummaryCardProps> = (
           </div>
 
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--blue-brand)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <div style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--blue-brand-text, #0369a1)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               Google Business Profile
             </div>
             <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--navy-primary)', margin: '0.1rem 0 0 0', lineHeight: 1.25, wordBreak: 'break-word' }}>
@@ -63,7 +63,7 @@ export const GoogleRatingSummaryCard: React.FC<GoogleRatingSummaryCardProps> = (
           borderRadius: '9999px',
           fontSize: '0.72rem',
           fontWeight: 800,
-          color: '#16a34a',
+          color: '#15803d',
           display: 'flex',
           alignItems: 'center',
           gap: '0.3rem',
@@ -131,7 +131,7 @@ export const GoogleRatingSummaryCard: React.FC<GoogleRatingSummaryCardProps> = (
           borderRadius: '9999px',
           fontWeight: 800,
           fontSize: '0.86rem',
-          background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
+          background: 'linear-gradient(135deg, #0369a1 0%, #075985 100%)',
           boxShadow: '0 4px 14px rgba(2, 132, 199, 0.28)'
         }}
       >

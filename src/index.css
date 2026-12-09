@@ -21,8 +21,8 @@
   --border-focus: #0a1f44;
 
   /* Typography */
-  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Cinzel', serif;
+  --font-main: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Cinzel', 'Cinzel Fallback', Georgia, serif;
 
   /* Shadows */
   --shadow-sm: 0 1px 3px rgba(10, 31, 68, 0.06), 0 1px 2px rgba(10, 31, 68, 0.04);
@@ -304,14 +304,14 @@ img {
 }
 
 .btn-whatsapp {
-  background-color: rgba(37, 211, 102, 0.07);
-  color: #128c7e;
-  border-color: rgba(37, 211, 102, 0.25);
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.04);
+  background-color: rgba(13, 107, 96, 0.08);
+  color: #0d6b60;
+  border-color: rgba(13, 107, 96, 0.28);
+  box-shadow: 0 4px 12px rgba(13, 107, 96, 0.04);
 }
 
 .btn-whatsapp:hover {
-  background-color: #128c7e;
+  background-color: #0d6b60;
   color: #ffffff;
   border-color: #128c7e;
   transform: translateY(-2px);
@@ -323,10 +323,10 @@ img {
 }
 
 .btn-emergency {
-  background-color: #ef4444;
+  background-color: #c81e1e;
   color: #ffffff;
-  border-color: #ef4444;
-  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+  border-color: #c81e1e;
+  box-shadow: 0 4px 14px rgba(200, 30, 30, 0.35);
 }
 
 .btn-emergency:hover {
@@ -705,6 +705,12 @@ img {
 
 .service-flip-card-inner.is-flipped .service-card-front {
   pointer-events: none;
+  visibility: hidden;
+}
+
+.service-flip-card-inner:not(.is-flipped) .service-card-back {
+  pointer-events: none;
+  visibility: hidden;
 }
 
 .service-card-back {
@@ -1400,12 +1406,12 @@ html, body {
 }
 
 .breadcrumb-item a:hover {
-  color: var(--blue-brand);
+  color: var(--blue-brand-text, #0369a1);
   text-decoration: underline;
 }
 
 .breadcrumb-item.active span {
-  color: var(--blue-brand);
+  color: var(--blue-brand-text, #0369a1);
   font-weight: 700;
   max-width: 320px;
   white-space: nowrap;
@@ -1432,7 +1438,7 @@ html, body {
 
 /* Main Article Column: Readability Container (~68-72ch) */
 .blog-article-main-col {
-  max-width: 72ch;
+  max-width: 800px;
   width: 100%;
 }
 
@@ -1952,7 +1958,7 @@ figcaption,
 }
 
 .blog-cta-buttons .btn-primary {
-  background-color: var(--blue-brand);
+  background-color: var(--blue-brand-text, #0369a1);
   color: #ffffff;
 }
 
@@ -2262,7 +2268,7 @@ figcaption,
           display: inline-block;
           font-size: 0.78rem;
           font-weight: 800;
-          color: var(--blue-brand);
+          color: var(--blue-brand-text, #0369a1);
           letter-spacing: 0.12em;
           text-transform: uppercase;
           margin-bottom: 0.85rem;
@@ -3378,7 +3384,7 @@ figcaption,
         .modal-category-tag {
           font-size: 0.72rem;
           font-weight: 800;
-          color: var(--blue-brand);
+          color: var(--blue-brand-text, #0369a1);
           background-color: var(--blue-soft);
           padding: 0.2rem 0.6rem;
           border-radius: var(--radius-pill);
@@ -3768,3 +3774,31 @@ figcaption,
             font-size: 1.6rem;
           }
         }
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial');
+  font-weight: 100 900;
+  ascent-override: 95.5%;
+  descent-override: 23.9%;
+  line-gap-override: 0%;
+  size-adjust: 105.6%;
+}
+
+@font-face {
+  font-family: 'Cinzel Fallback';
+  src: local('Times New Roman');
+  font-weight: 400 800;
+  ascent-override: 98%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+  size-adjust: 112%;
+}
+
+.info-video-section,
+.editorial-consultation-banner,
+.site-footer,
+.defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}

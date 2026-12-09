@@ -9,12 +9,12 @@ interface ReviewCardProps {
 
 const getAvatarTheme = (name: string) => {
   const themes = [
-    { bg: '#e0f2fe', text: '#0284c7' }, // Ocean Blue
-    { bg: '#dcfce7', text: '#16a34a' }, // Emerald
+    { bg: '#e0f2fe', text: '#0369a1' }, // Ocean Blue
+    { bg: '#dcfce7', text: '#166534' }, // Emerald
     { bg: '#f3e8ff', text: '#7c3aed' }, // Purple
-    { bg: '#fef3c7', text: '#d97706' }, // Amber
-    { bg: '#fee2e2', text: '#dc2626' }, // Rose
-    { bg: '#ccfbf1', text: '#0d9488' }, // Teal
+    { bg: '#fef3c7', text: '#b45309' }, // Amber
+    { bg: '#fee2e2', text: '#b91c1c' }, // Rose
+    { bg: '#ccfbf1', text: '#0f766e' }, // Teal
     { bg: '#e0e7ff', text: '#4338ca' }  // Indigo
   ];
   const charCode = name.charCodeAt(0) || 0;
@@ -91,6 +91,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review }) => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.2rem', flexWrap: 'wrap' }}>
               <div 
                 style={{ display: 'flex', alignItems: 'center', gap: '2px', flexShrink: 0 }}
+                role="img"
                 aria-label={`${review.rating} out of 5 stars`}
               >
                 {[...Array(5)].map((_, i) => (

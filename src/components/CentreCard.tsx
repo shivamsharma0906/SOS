@@ -49,7 +49,7 @@ export const CentreCard: React.FC<CentreCardProps> = ({ centre }) => {
               const target = e.currentTarget;
               if (!target.dataset.fallbackTried) {
                 target.dataset.fallbackTried = 'true';
-                target.src = '/assets/clinic-kandivali.jpg';
+                target.src = '/assets/clinic-kandivali.webp';
               }
             }}
             style={{
@@ -173,7 +173,7 @@ export const CentreCard: React.FC<CentreCardProps> = ({ centre }) => {
 
           <div 
             style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', backgroundColor: '#fef3c7', border: '1px solid #fde68a', padding: '0.2rem 0.45rem', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 800, color: '#b45309', flexShrink: 0 }}
-            aria-label="Google rating 4.5 out of 5 stars"
+            role="img" aria-label="Google rating 4.5 out of 5 stars"
           >
             <Star size={11} fill="#b45309" color="#b45309" aria-hidden="true" />
             <span>4.5+★</span>
@@ -234,7 +234,7 @@ export const CentreCard: React.FC<CentreCardProps> = ({ centre }) => {
                 gap: '0.35rem',
                 fontSize: '0.8rem',
                 fontWeight: 800,
-                color: 'var(--blue-brand)',
+                color: 'var(--blue-brand-text, #0369a1)',
                 backgroundColor: '#f0f9ff',
                 border: '1px solid rgba(2, 132, 199, 0.25)',
                 padding: '0.5rem 0.65rem',

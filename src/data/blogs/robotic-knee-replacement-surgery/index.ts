@@ -18,7 +18,7 @@ export const roboticKneeSurgeryPost: BlogPost = {
     reviewer: {
       name: 'Dr. Akash A. Saraogi',
       title: 'Mentor & Senior Joint Replacement Surgeon',
-      photoUrl: '/assets/mentor-akash-saraogi.jpg',
+      photoUrl: '/assets/mentor-akash-saraogi.webp',
       qualifications: 'MS Orthopaedics, Fellowship in Robotic & Navigation Joint Arthroplasty (Germany, USA)',
       specialization: 'Robotic Arthroplasty & Complex Knee Reconstruction'
     },
@@ -44,8 +44,8 @@ export const roboticKneeSurgeryPost: BlogPost = {
       height: 909
     },
     seo: {
-      metaTitle: 'Robotic Knee Replacement Mumbai | SOS Orthopedic Clinic',
-      metaDescription: 'Learn about robotic knee replacement surgery, its benefits, risks, and recovery, and understand knee replacement treatment options.',
+      metaTitle: 'Robotic Knee Replacement Surgery in Mumbai: Benefits & Recovery | SOS Orthopedic Clinic',
+      metaDescription: 'Explore robotic knee replacement surgery in Mumbai, including candidacy, surgical steps, benefits, risks and physiotherapy, and book a consultation.',
       canonicalUrl: 'https://www.sosorth.com/blog/robotic-knee-replacement-surgery',
       imageAlt: 'Robotic knee replacement surgery for knee joint treatment',
       ogImage: 'https://www.sosorth.com/blog/robotic-knee-replacement-surgery/robotic-knee-consultation.webp',

@@ -24,8 +24,8 @@ export const Centres: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Orthopedic Clinics in Kandivali & Malad | SOS Mumbai"
-        description="Find SOS Orthopedic clinics in Kandivali West and Madh, Malad, plus 24/7 home X-ray and physiotherapy coverage across Borivali and Goregaon, Mumbai."
+        title="Orthopedic Clinics in Kandivali, Malad, Borivali & Goregaon, Mumbai | SOS Orthopedic Clinic"
+        description="Locate our orthopedic centres in Kandivali West and Madh, Malad alongside 24/7 doorstep coverage across Borivali and Goregaon, Mumbai, and book a visit."
         canonicalUrl={`${BUSINESS_INFO.website}/centres`}
       />
 

@@ -29,7 +29,7 @@ import {
   Truck,
   Sparkles
 } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { SEOHead } from '../components/SEOHead';
 import { MedicalCrossMotif } from '../components/DecorativeMotif';
 import { AppointmentModal } from '../components/AppointmentModal';
@@ -216,8 +216,8 @@ export const XRayAtHome: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="X-Ray at Home in Mumbai | 24/7 Portable X-Ray | SOS"
-        description="Get X-ray at home in Mumbai with SOS Speciality Orthopedic Clinic. Avail convenient portable X-ray services and doorstep diagnostic imaging at home."
+        title="24/7 Portable Digital X-Ray at Home in Mumbai | SOS Orthopedic Clinic"
+        description="Get 24/7 portable digital X-ray at home in Mumbai with bedside imaging, radiologist reporting and orthopedic review, and schedule a dispatch today."
         canonicalUrl={`${BUSINESS_INFO.website}/services/x-ray-services-at-home`}
       />
 
@@ -293,7 +293,7 @@ export const XRayAtHome: React.FC = () => {
                 className="btn btn-whatsapp btn-lg"
                 style={{ gap: '0.5rem', padding: '0.85rem 1.8rem', fontWeight: 700 }}
               >
-                <FaWhatsapp size={19} /> Instant WhatsApp Dispatch
+                <WhatsAppIcon size={19} /> Instant WhatsApp Dispatch
               </a>
             </div>
           </div>

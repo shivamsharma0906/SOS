@@ -49,8 +49,8 @@ export const Home: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Orthopedic Clinic in Mumbai | SOS Speciality"
-        description="SOS Orthopedic Clinic in Mumbai offers expert care for bone, joint, spine and sports injuries, with consultations and 24/7 home X-ray services."
+        title="Orthopedic Clinic in Mumbai | Bone, Joint & Spine Care | SOS Orthopedic Clinic"
+        description="Visit SOS Orthopedic Clinic in Mumbai for bone, joint, spine and sports injury care with clinic and home services, and book your consultation."
         canonicalUrl={`${BUSINESS_INFO.website}/`}
       />
 
@@ -64,7 +64,7 @@ export const Home: React.FC = () => {
       <ServicesCards />
 
       {/* 4. Consulting Orthopedic Specialists */}
-      <section style={{ padding: '4.5rem 0' }} id="our-doctors" className="section-light">
+      <section style={{ padding: '4.5rem 0' }} id="our-doctors" className="section-light defer-section">
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginBottom: '3rem' }}>
             <div>
@@ -112,7 +112,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 5. Home X-Ray Services Section Header & Info */}
-      <section style={{ padding: '4rem 0 1rem 0' }} id="home-xray-services" className="section-tint">
+      <section style={{ padding: '4rem 0 1rem 0' }} id="home-xray-services" className="section-tint defer-section">
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 2.5rem auto' }}>
             <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
@@ -135,7 +135,7 @@ export const Home: React.FC = () => {
       <TestimonialCarousel />
 
       {/* 7. Centre Network Overview */}
-      <section style={{ padding: '4.5rem 0' }} id="our-centres" className="section-light">
+      <section style={{ padding: '4.5rem 0' }} id="our-centres" className="section-light defer-section">
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 3.5rem auto' }}>
             <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
@@ -171,7 +171,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 8. Frequently Asked Questions */}
-      <section style={{ padding: '4.5rem 0', backgroundColor: '#ffffff', borderTop: '1px solid var(--border-color)' }} id="faqs">
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#ffffff', borderTop: '1px solid var(--border-color)' }} id="faqs" className="defer-section">
         <div className="container" style={{ maxWidth: '860px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <div className="badge-tag" style={{ marginBottom: '0.75rem' }}>
@@ -242,7 +242,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 9. Book an Appointment CTA Section */}
-      <section style={{ padding: '4.5rem 0', background: 'linear-gradient(135deg, #07152e 0%, #0a2550 100%)', color: '#ffffff' }} id="book-appointment">
+      <section style={{ padding: '4.5rem 0', background: 'linear-gradient(135deg, #07152e 0%, #0a2550 100%)', color: '#ffffff' }} id="book-appointment" className="defer-section">
         <div className="container" style={{ maxWidth: '960px', margin: '0 auto', textAlign: 'center' }}>
           <div className="badge-tag" style={{ marginBottom: '1rem', backgroundColor: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.3)' }}>
             Direct Clinical Assistance
@@ -257,7 +257,7 @@ export const Home: React.FC = () => {
             <button 
               onClick={() => setIsAppointmentOpen(true)}
               className="btn btn-primary btn-lg" 
-              style={{ padding: '0.9rem 2.25rem', fontSize: '1.05rem', backgroundColor: '#0284c7', borderColor: '#0284c7', cursor: 'pointer' }}
+              style={{ padding: '0.9rem 2.25rem', fontSize: '1.05rem', backgroundColor: '#0369a1', borderColor: '#0369a1', cursor: 'pointer' }}
             >
               Schedule Consultation
             </button>

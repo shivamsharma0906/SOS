@@ -58,7 +58,7 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({ showTi
             >
               <GoogleIcon size={16} />
               <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#4b5563' }}>Verified Google Reviews</span>
-              <span style={{ backgroundColor: '#10b981', color: '#ffffff', fontSize: '0.72rem', padding: '0.12rem 0.5rem', borderRadius: 'var(--radius-pill)', fontWeight: 800 }}>
+              <span style={{ backgroundColor: '#047857', color: '#ffffff', fontSize: '0.72rem', padding: '0.12rem 0.5rem', borderRadius: 'var(--radius-pill)', fontWeight: 800 }}>
                 4.5+ ★ 
               </span>
             </div>
@@ -109,10 +109,10 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({ showTi
 
             <div style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.2rem' }}>
-                <span style={{ fontSize: '0.7rem', fontWeight: 800, color: 'var(--blue-brand)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <span style={{ fontSize: '0.7rem', fontWeight: 800, color: 'var(--blue-brand-text, #0369a1)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Google Business Profile
                 </span>
-                <span style={{ backgroundColor: '#f0fdf4', color: '#16a34a', border: '1px solid #bbf7d0', padding: '0.1rem 0.4rem', borderRadius: '9999px', fontSize: '0.66rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
+                <span style={{ backgroundColor: '#f0fdf4', color: '#166534', border: '1px solid #bbf7d0', padding: '0.1rem 0.4rem', borderRadius: '9999px', fontSize: '0.66rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
                   <CheckCircle2 size={10} /> Verified
                 </span>
               </div>
@@ -147,7 +147,7 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({ showTi
                   <Star key={i} size={13} fill="#f59e0b" color="#f59e0b" />
                 ))}
               </div>
-              <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#0284c7', marginTop: '0.2rem' }}>
+              <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#0369a1', marginTop: '0.2rem' }}>
                 Patient Rating
               </div>
             </div>
@@ -183,7 +183,7 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({ showTi
                 borderRadius: '10px',
                 fontWeight: 800,
                 fontSize: '0.84rem',
-                background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
+                background: 'linear-gradient(135deg, #0369a1 0%, #075985 100%)',
                 boxShadow: '0 4px 14px rgba(2, 132, 199, 0.25)'
               }}
             >

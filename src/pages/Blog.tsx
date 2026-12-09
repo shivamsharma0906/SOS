@@ -83,8 +83,8 @@ export const Blog: React.FC = () => {
   return (
     <div className="editorial-blog-page">
       <SEOHead
-        title="Orthopedic Health Blog & Recovery Guides | SOS Clinic Mumbai"
-        description="Read evidence-based orthopedic advice, recovery timelines, and surgical insights from consultant orthopedic surgeons at SOS Speciality Clinic Mumbai."
+        title="Orthopedic Health Blog & Recovery Guides in Mumbai | SOS Orthopedic Clinic"
+        description="Read doctor-reviewed orthopedic blog guides in Mumbai on robotic knee surgery, sciatica, back pain and ankle injuries, or book a consultation."
         canonicalUrl={`${BUSINESS_INFO.website}/blog`}
         keywords="Orthopedic blog Mumbai, Knee replacement guide, Robotic knee surgery Mumbai, Fast recovery joint replacement, SOS Ortho Clinic"
       />
@@ -157,7 +157,9 @@ export const Blog: React.FC = () => {
             {/* Right Column: High-Quality Orthopedic Photograph */}
             <div className="editorial-hero-image-wrap">
               <img 
-                src="/assets/clinic-consultation-suite.jpg" 
+                src="/assets/clinic-consultation-suite.webp"
+                srcSet="/assets/clinic-consultation-suite-480w.webp 480w, /assets/clinic-consultation-suite-800w.webp 800w"
+                sizes="(max-width: 900px) 100vw, 540px"
                 alt="SOS Speciality Orthopedic Clinic modern consultation suites in Mumbai"
                 className="editorial-hero-image"
                 width="800"

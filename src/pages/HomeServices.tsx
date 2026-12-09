@@ -24,7 +24,7 @@ import {
   Check,
   AlertCircle
 } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { SEOHead } from '../components/SEOHead';
 import { MedicalCrossMotif } from '../components/DecorativeMotif';
 import { AppointmentModal } from '../components/AppointmentModal';
@@ -280,7 +280,7 @@ export const HomeServices: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Orthopedic Home Care in Mumbai | Home Visits | SOS"
+        title="Orthopedic Home Care & Doctor Home Visits in Mumbai | SOS Orthopedic Clinic"
         description="Explore orthopedic home care in Mumbai from SOS, including available home visits, wound dressing, rehabilitation and doorstep healthcare support."
         canonicalUrl={`${BUSINESS_INFO.website}/services/home-services`}
       />
@@ -357,7 +357,7 @@ export const HomeServices: React.FC = () => {
                 className="btn btn-whatsapp btn-lg"
                 style={{ gap: '0.5rem', padding: '0.85rem 1.8rem', fontWeight: 700 }}
               >
-                <FaWhatsapp size={19} /> Instant WhatsApp Dispatch
+                <WhatsAppIcon size={19} /> Instant WhatsApp Dispatch
               </a>
             </div>
           </div>

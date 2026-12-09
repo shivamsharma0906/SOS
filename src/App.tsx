@@ -7,23 +7,93 @@ import { WhatsAppFloatButton } from './components/WhatsAppFloatButton';
 import { LocalBusinessSchema } from './components/LocalBusinessSchema';
 import { Home } from './pages/Home';
 
+function lazyWithPreload(
+  importer: () => Promise<{ default: React.ComponentType<Record<string, never>> }>
+) {
+  let Loaded: React.ComponentType<Record<string, never>> | null = null;
+  let pending: Promise<{ default: React.ComponentType<Record<string, never>> }> | null = null;
+
+  const load = () => {
+    if (!pending) {
+      pending = importer().then((mod) => {
+        Loaded = mod.default;
+        return mod;
+      });
+    }
+    return pending;
+  };
+
+  const LazyComponent = React.lazy(load);
+
+  const PreloadableComponent: React.FC & { preload: () => Promise<unknown> } = () => {
+    if (Loaded) {
+      return <Loaded />;
+    }
+    return <LazyComponent />;
+  };
+  PreloadableComponent.preload = load;
+  return PreloadableComponent;
+}
+
 // Route-level code splitting for non-home pages
-const About = React.lazy(() => import('./pages/About').then(m => ({ default: m.About })));
-const Services = React.lazy(() => import('./pages/Services').then(m => ({ default: m.Services })));
-const ServiceDetail = React.lazy(() => import('./pages/ServiceDetail').then(m => ({ default: m.ServiceDetail })));
-const Doctors = React.lazy(() => import('./pages/Doctors').then(m => ({ default: m.Doctors })));
-const Centres = React.lazy(() => import('./pages/Centres').then(m => ({ default: m.Centres })));
-const CentreDetail = React.lazy(() => import('./pages/CentreDetail').then(m => ({ default: m.CentreDetail })));
-const Blog = React.lazy(() => import('./pages/Blog').then(m => ({ default: m.Blog })));
-const BlogPostDetail = React.lazy(() => import('./pages/BlogPostDetail').then(m => ({ default: m.BlogPostDetail })));
-const Contact = React.lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
-const PrivacyPolicy = React.lazy(() => import('./pages/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
-const Terms = React.lazy(() => import('./pages/Terms').then(m => ({ default: m.Terms })));
-const Mentors = React.lazy(() => import('./pages/Mentors').then(m => ({ default: m.Mentors })));
-const XRayAtHome = React.lazy(() => import('./pages/XRayAtHome').then(m => ({ default: m.XRayAtHome })));
-const Physiotherapy = React.lazy(() => import('./pages/Physiotherapy').then(m => ({ default: m.Physiotherapy })));
-const HomeServices = React.lazy(() => import('./pages/HomeServices').then(m => ({ default: m.HomeServices })));
-const NotFound = React.lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
+const About = lazyWithPreload(() => import('./pages/About').then(m => ({ default: m.About })));
+const Services = lazyWithPreload(() => import('./pages/Services').then(m => ({ default: m.Services })));
+const ServiceDetail = lazyWithPreload(() => import('./pages/ServiceDetail').then(m => ({ default: m.ServiceDetail })));
+const Doctors = lazyWithPreload(() => import('./pages/Doctors').then(m => ({ default: m.Doctors })));
+const Centres = lazyWithPreload(() => import('./pages/Centres').then(m => ({ default: m.Centres })));
+const CentreDetail = lazyWithPreload(() => import('./pages/CentreDetail').then(m => ({ default: m.CentreDetail })));
+const Blog = lazyWithPreload(() => import('./pages/Blog').then(m => ({ default: m.Blog })));
+const BlogPostDetail = lazyWithPreload(() => import('./pages/BlogPostDetail').then(m => ({ default: m.BlogPostDetail })));
+const Contact = lazyWithPreload(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
+const PrivacyPolicy = lazyWithPreload(() => import('./pages/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
+const Terms = lazyWithPreload(() => import('./pages/Terms').then(m => ({ default: m.Terms })));
+const Mentors = lazyWithPreload(() => import('./pages/Mentors').then(m => ({ default: m.Mentors })));
+const XRayAtHome = lazyWithPreload(() => import('./pages/XRayAtHome').then(m => ({ default: m.XRayAtHome })));
+const Physiotherapy = lazyWithPreload(() => import('./pages/Physiotherapy').then(m => ({ default: m.Physiotherapy })));
+const HomeServices = lazyWithPreload(() => import('./pages/HomeServices').then(m => ({ default: m.HomeServices })));
+const NotFound = lazyWithPreload(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
+
+export function preloadRouteForPath(pathname: string): Promise<unknown> | null {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  if (normalized === '/') return null;
+  if (normalized === '/about') return About.preload();
+  if (normalized === '/services') return Services.preload();
+  if (
+    normalized === '/services/x-ray-services-at-home' ||
+    normalized === '/services/home-x-ray' ||
+    normalized === '/x-ray-services-at-home' ||
+    normalized === '/x-ray-at-home'
+  ) {
+    return XRayAtHome.preload();
+  }
+  if (normalized === '/services/physiotherapy' || normalized === '/physiotherapy') {
+    return Physiotherapy.preload();
+  }
+  if (normalized === '/services/home-services' || normalized === '/home-services') {
+    return HomeServices.preload();
+  }
+  if (normalized.startsWith('/services/')) return ServiceDetail.preload();
+  if (normalized === '/doctors') return Doctors.preload();
+  if (normalized === '/centres') return Centres.preload();
+  if (normalized.startsWith('/centres/')) return CentreDetail.preload();
+  if (normalized === '/mentors') return Mentors.preload();
+  if (normalized === '/blog' || normalized === '/blogs' || normalized === '/testimonials') {
+    return Blog.preload();
+  }
+  if (
+    normalized.startsWith('/blog/') ||
+    normalized === '/robotic-knee-replacement-recovery-mumbai' ||
+    normalized === '/robotic-knee-replacement-surgery' ||
+    normalized === '/back-pain-in-young-adults' ||
+    normalized === '/ankle-sprain-vs-ankle-fracture'
+  ) {
+    return BlogPostDetail.preload();
+  }
+  if (normalized === '/contact') return Contact.preload();
+  if (normalized === '/privacy-policy') return PrivacyPolicy.preload();
+  if (normalized === '/terms') return Terms.preload();
+  return NotFound.preload();
+}
 
 // Scroll to top on navigation
 const ScrollToTop: React.FC = () => {

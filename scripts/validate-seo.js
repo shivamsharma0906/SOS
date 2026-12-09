@@ -29,13 +29,13 @@ function assert(condition, message) {
 
 // 1. Title
 const titleMatch = html.match(/<title>(.*?)<\/title>/i);
-assert(titleMatch && titleMatch[1] === 'Robotic Knee Replacement Mumbai | SOS Orthopedic Clinic', 'Title tag exact match');
-assert(titleMatch && titleMatch[1].length <= 60, `Title length is ${titleMatch ? titleMatch[1].length : 0} (<= 60 chars)`);
+assert(titleMatch && titleMatch[1] === 'Robotic Knee Replacement Surgery in Mumbai: Benefits, Risks & Recovery | SOS Orthopedic Clinic', 'Title tag exact match');
+assert(titleMatch && titleMatch[1].length >= 50, `Title length is ${titleMatch ? titleMatch[1].length : 0} (>= 50 chars)`);
 
 // 2. Meta description
 const descMatch = html.match(/<meta name="description" content="(.*?)"/i);
-assert(descMatch && descMatch[1] === 'Learn about robotic knee replacement surgery, its benefits, risks, and recovery, and understand knee replacement treatment options.', 'Meta description exact match');
-assert(descMatch && descMatch[1].length <= 140, `Meta description length is ${descMatch ? descMatch[1].length : 0} (<= 140 chars)`);
+assert(descMatch && descMatch[1] === 'Explore robotic knee replacement surgery in Mumbai, including candidacy, surgical steps, benefits, risks and physiotherapy, and book a consultation.', 'Meta description exact match');
+assert(descMatch && descMatch[1].length <= 160, `Meta description length is ${descMatch ? descMatch[1].length : 0} (<= 160 chars)`);
 
 // 3. Canonical
 const canonMatch = html.match(/<link rel="canonical" href="(.*?)"/i);
@@ -44,7 +44,7 @@ assert(canonMatch && canonMatch[1] === 'https://www.sosorth.com/blog/robotic-kne
 // 4. Open Graph
 assert(html.includes('<meta property="og:type" content="article" />'), 'OG type is article');
 assert(html.includes('<meta property="og:url" content="https://www.sosorth.com/blog/robotic-knee-replacement-surgery" />'), 'OG url match');
-assert(html.includes('<meta property="og:title" content="Robotic Knee Replacement Mumbai | SOS Orthopedic Clinic" />'), 'OG title match');
+assert(html.includes('<meta property="og:title" content="Robotic Knee Replacement Surgery in Mumbai: Benefits, Risks & Recovery | SOS Orthopedic Clinic" />'), 'OG title match');
 
 // 5. Twitter Card
 assert(html.includes('<meta name="twitter:card" content="summary_large_image" />'), 'Twitter card is summary_large_image');

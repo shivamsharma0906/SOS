@@ -4,14 +4,14 @@ import path from 'path';
 const distDir = path.resolve(process.cwd(), 'dist');
 
 const pendingUrls = [
-  { file: 'blog/index.html', canonical: 'https://www.sosorth.com/blog', title: 'Orthopedic Health Blog & Recovery Guides | SOS Clinic Mumbai' },
-  { file: 'mentors/index.html', canonical: 'https://www.sosorth.com/mentors', title: 'Surgical Faculty & Mentors | SOS Orthopedic Clinic' },
-  { file: 'services/index.html', canonical: 'https://www.sosorth.com/services', title: 'Orthopedic Treatments in Mumbai | SOS Clinic' },
-  { file: 'services/home-services/index.html', canonical: 'https://www.sosorth.com/services/home-services', title: 'Orthopedic Home Care in Mumbai | Home Visits | SOS' },
-  { file: 'services/physiotherapy/index.html', canonical: 'https://www.sosorth.com/services/physiotherapy', title: 'Physiotherapy Care & Support in Mumbai | SOS Clinic' },
-  { file: 'services/x-ray-services-at-home/index.html', canonical: 'https://www.sosorth.com/services/x-ray-services-at-home', title: 'X-Ray at Home in Mumbai | 24/7 Portable X-Ray | SOS' },
-  { file: 'centres/kandivali-west/index.html', canonical: 'https://www.sosorth.com/centres/kandivali-west', title: 'Orthopedic Clinic in Kandivali West, Mumbai | SOS' },
-  { file: 'centres/madh-malad/index.html', canonical: 'https://www.sosorth.com/centres/madh-malad', title: 'Orthopedic Consultation in Madh, Malad Mumbai | SOS' }
+  { file: 'blog/index.html', canonical: 'https://www.sosorth.com/blog', title: 'Orthopedic Health Blog & Recovery Guides in Mumbai | SOS Orthopedic Clinic' },
+  { file: 'mentors/index.html', canonical: 'https://www.sosorth.com/mentors', title: 'Senior Orthopedic Surgeons & Surgical Mentors in Mumbai | SOS Orthopedic Clinic' },
+  { file: 'services/index.html', canonical: 'https://www.sosorth.com/services', title: 'Orthopedic Treatments & Surgeries in Mumbai | SOS Orthopedic Clinic' },
+  { file: 'services/home-services/index.html', canonical: 'https://www.sosorth.com/services/home-services', title: 'Orthopedic Home Care & Doctor Home Visits in Mumbai | SOS Orthopedic Clinic' },
+  { file: 'services/physiotherapy/index.html', canonical: 'https://www.sosorth.com/services/physiotherapy', title: 'Orthopedic Physiotherapy & Joint Rehab Clinic in Mumbai | SOS Orthopedic Clinic' },
+  { file: 'services/x-ray-services-at-home/index.html', canonical: 'https://www.sosorth.com/services/x-ray-services-at-home', title: '24/7 Portable Digital X-Ray at Home in Mumbai | SOS Orthopedic Clinic' },
+  { file: 'centres/kandivali-west/index.html', canonical: 'https://www.sosorth.com/centres/kandivali-west', title: 'Orthopedic Doctor & Clinic in Kandivali West, Mumbai | SOS Orthopedic Clinic' },
+  { file: 'centres/madh-malad/index.html', canonical: 'https://www.sosorth.com/centres/madh-malad', title: 'Orthopedic Clinic & Doctor Consultation in Madh, Malad, Mumbai | SOS Orthopedic Clinic' }
 ];
 
 console.log('--- Validating 6 Google Search Console Pending Pages in dist/ ---');

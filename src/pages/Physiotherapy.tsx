@@ -23,7 +23,6 @@ import {
   TrendingUp,
   Layers
 } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
 import { SEOHead } from '../components/SEOHead';
 import { MedicalCrossMotif } from '../components/DecorativeMotif';
 import { AppointmentModal } from '../components/AppointmentModal';
@@ -309,7 +308,7 @@ export const Physiotherapy: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Physiotherapy Care & Support in Mumbai | SOS Clinic"
+        title="Orthopedic Physiotherapy & Joint Rehab Clinic in Mumbai | SOS Orthopedic Clinic"
         description="Looking for a physiotherapy clinic in Mumbai? Explore SOS physiotherapy and rehabilitation support for mobility, strength, injury recovery and ongoing care."
         canonicalUrl={`${BUSINESS_INFO.website}/services/physiotherapy`}
       />

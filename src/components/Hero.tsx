@@ -14,7 +14,7 @@ export const Hero: React.FC = () => {
     <section
       style={{
         position: 'relative',
-        background: 'linear-gradient(180deg, #ffffff 0%, #f0f6fc 50%, #e8f1fa 100%)',
+        background: 'radial-gradient(600px circle at 90% 10%, rgba(2, 132, 199, 0.08) 0%, rgba(2, 132, 199, 0) 70%), radial-gradient(650px circle at 10% 90%, rgba(10, 31, 68, 0.06) 0%, rgba(10, 31, 68, 0) 70%), linear-gradient(180deg, #ffffff 0%, #f0f6fc 50%, #e8f1fa 100%)',
         overflow: 'hidden',
         color: 'var(--navy-primary)',
         borderBottom: '1px solid var(--border-color)',
@@ -25,34 +25,6 @@ export const Hero: React.FC = () => {
       }}
       className="hero-section"
     >
-      {/* Ambient Radial Background Accents */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '-10%',
-          right: '-5%',
-          width: '600px',
-          height: '600px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(2, 132, 199, 0.08) 0%, rgba(2, 132, 199, 0) 70%)',
-          pointerEvents: 'none',
-          zIndex: 0
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '-15%',
-          left: '-5%',
-          width: '650px',
-          height: '650px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(10, 31, 68, 0.06) 0%, rgba(10, 31, 68, 0) 70%)',
-          pointerEvents: 'none',
-          zIndex: 0
-        }}
-      />
-
       {/* Decorative Medical Cross Motifs */}
       <MedicalCrossMotif size={75} top="10%" left="3%" opacity={0.05} />
       <MedicalCrossMotif size={60} top="75%" left="48%" opacity={0.04} />
@@ -264,6 +236,7 @@ export const Hero: React.FC = () => {
             {/* Floating Rating Badge (Top Right) */}
             <div
               className="glass-panel-light animate-float-down desktop-only"
+              role="img"
               aria-label="Rated 4.5 out of 5 stars on Google Reviews"
               style={{
                 position: 'absolute',

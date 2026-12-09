@@ -21,12 +21,14 @@ interface SEOHeadProps {
   twitterTitle?: string;
   twitterDescription?: string;
   twitterImage?: string;
+  articlePublishedTime?: string;
+  articleModifiedTime?: string;
   structuredData?: StructuredData | StructuredData[];
 }
 
 export const SEOHead: React.FC<SEOHeadProps> = ({
-  title = 'Orthopedic Clinic in Mumbai | SOS Speciality',
-  description = 'SOS Orthopedic Clinic in Mumbai offers expert care for bone, joint, spine and sports injuries, with consultations and 24/7 home X-ray services.',
+  title = 'Orthopedic Clinic in Mumbai | Bone, Joint & Spine Care | SOS Orthopedic Clinic',
+  description = 'Visit SOS Orthopedic Clinic in Mumbai for bone, joint, spine and sports injury care with clinic and home services, and book your consultation.',
   keywords = 'Orthopedic Doctor Mumbai, Home X-Ray Service Borivali, Spine Care Kandivali, Joint Replacement Malad, Sports Injury Specialist Goregaon, Bone Care Andheri, SOS Ortho',
   canonicalUrl,
   noIndex = false,
@@ -40,6 +42,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   twitterTitle,
   twitterDescription,
   twitterImage,
+  articlePublishedTime,
+  articleModifiedTime,
   structuredData
 }) => {
   useEffect(() => {
@@ -90,6 +94,25 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     setMetaTag('name', 'twitter:description', twitterDescription || ogDescription || description);
     setMetaTag('name', 'twitter:image', twitterImage || ogImage);
 
+    // 6.5 Article timestamps (Open Graph)
+    const setOrRemoveMeta = (attr: 'name' | 'property', attrValue: string, content?: string) => {
+      const existing = document.querySelector(`meta[${attr}="${attrValue}"]`);
+      if (content) {
+        if (existing) {
+          existing.setAttribute('content', content);
+        } else {
+          const meta = document.createElement('meta');
+          meta.setAttribute(attr, attrValue);
+          meta.setAttribute('content', content);
+          document.head.appendChild(meta);
+        }
+      } else if (existing) {
+        existing.remove();
+      }
+    };
+    setOrRemoveMeta('property', 'article:published_time', articlePublishedTime);
+    setOrRemoveMeta('property', 'article:modified_time', articleModifiedTime);
+
     // 7. Robots meta handling
     let metaRobots = document.querySelector('meta[name="robots"]');
     if (noIndex) {
@@ -128,6 +151,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       if (existingScript) {
         existingScript.remove();
       }
+      document.querySelector('meta[property="article:published_time"]')?.remove();
+      document.querySelector('meta[property="article:modified_time"]')?.remove();
     };
   }, [
     title,
@@ -145,6 +170,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     twitterTitle,
     twitterDescription,
     twitterImage,
+    articlePublishedTime,
+    articleModifiedTime,
     structuredData
   ]);
 

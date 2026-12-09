@@ -3,9 +3,14 @@ import React from 'react';
 interface BrandLogoProps {
   variant?: 'full' | 'compact' | 'light';
   size?: 'sm' | 'md' | 'lg';
+  srLabel?: string;
 }
 
-export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'full', size = 'md' }) => {
+export const BrandLogo: React.FC<BrandLogoProps> = ({
+  variant = 'full',
+  size = 'md',
+  srLabel = 'SOS Speciality Orthopedic Clinic',
+}) => {
   const isLight = variant === 'light';
 
   const scaleFactor = size === 'sm' ? 0.75 : size === 'lg' ? 1.25 : 1;
@@ -22,40 +27,66 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'full', size = '
           transformOrigin: 'left center'
         }}
       >
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.35rem',
-          fontFamily: 'var(--font-serif)',
-          fontSize: '1.4rem',
-          fontWeight: 700,
-          color: isLight ? '#ffffff' : 'var(--navy-primary)',
-          letterSpacing: '0.05em'
-        }}>
-          <span>S</span>
-          <span style={{ color: isLight ? 'rgba(255,255,255,0.4)' : '#cbd5e1', fontWeight: 300 }}>|</span>
-          <span>O</span>
-          <span style={{ color: isLight ? 'rgba(255,255,255,0.4)' : '#cbd5e1', fontWeight: 300 }}>|</span>
-          <span>S</span>
-        </div>
-        <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          lineHeight: 1.1
-        }}>
-          <span style={{
-            fontSize: '0.9rem',
-            fontWeight: 800,
+        <span
+          style={{
+            position: 'absolute',
+            width: '1px',
+            height: '1px',
+            padding: 0,
+            margin: '-1px',
+            overflow: 'hidden',
+            clip: 'rect(0, 0, 0, 0)',
+            whiteSpace: 'nowrap',
+            border: 0
+          }}
+        >
+          {srLabel}
+        </span>
+        <div
+          aria-hidden="true"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.6rem'
+          }}
+        >
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.35rem',
             fontFamily: 'var(--font-serif)',
-            letterSpacing: '0.12em',
-            color: isLight ? '#ffffff' : 'var(--navy-primary)'
-          }}>SPECIALITY</span>
-          <span style={{
-            fontSize: '0.6rem',
+            fontSize: '1.4rem',
             fontWeight: 700,
-            letterSpacing: '0.15em',
-            color: isLight ? 'rgba(255,255,255,0.8)' : 'var(--text-secondary)'
-          }}>ORTHOPEDIC CLINIC</span>
+            color: isLight ? '#ffffff' : 'var(--navy-primary)',
+            letterSpacing: '0.05em',
+            lineHeight: 1.2,
+            minHeight: '30px'
+          }}>
+            <span>S</span>
+            <span style={{ color: isLight ? 'rgba(255,255,255,0.4)' : '#cbd5e1', fontWeight: 300 }}>|</span>
+            <span>O</span>
+            <span style={{ color: isLight ? 'rgba(255,255,255,0.4)' : '#cbd5e1', fontWeight: 300 }}>|</span>
+            <span>S</span>
+          </div>
+          <div style={{
+            display: 'flex',
+            flexDirection: 'column',
+            lineHeight: 1.1
+          }}>
+            <span style={{
+              fontSize: '0.9rem',
+              fontWeight: 800,
+              fontFamily: 'var(--font-serif)',
+              letterSpacing: '0.12em',
+              color: isLight ? '#ffffff' : 'var(--navy-primary)'
+            }}>SPECIALITY</span>
+            <span style={{
+              fontSize: '0.6rem',
+              fontWeight: 700,
+              letterSpacing: '0.15em',
+              color: isLight ? 'rgba(255,255,255,0.8)' : 'var(--text-secondary)'
+            }}>ORTHOPEDIC CLINIC</span>
+          </div>
         </div>
       </div>
     );

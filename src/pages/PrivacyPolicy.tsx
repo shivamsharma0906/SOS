@@ -6,7 +6,7 @@ export const PrivacyPolicy: React.FC = () => {
   return (
     <>
       <SEOHead 
-        title="Privacy Policy | SOS Orthopedic Clinic Mumbai"
+        title="Privacy Policy in Mumbai | SOS Orthopedic Clinic"
         description="Read the privacy policy for SOS Speciality Orthopedic Clinic covering patient inquiry handling, appointment requests, medical data security, and contact rights."
         canonicalUrl={`${BUSINESS_INFO.website}/privacy-policy`}
       />

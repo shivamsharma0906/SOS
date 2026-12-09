@@ -25,8 +25,8 @@ export const Mentors: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Surgical Faculty & Mentors | SOS Orthopedic Clinic"
-        description="Distinguished orthopedic academic mentors and senior surgical faculty guiding clinical excellence and surgical governance at SOS Orthopedic Clinic."
+        title="Senior Orthopedic Surgeons & Surgical Mentors in Mumbai | SOS Orthopedic Clinic"
+        description="Meet surgical mentors Dr. Akhil Tawari, Dr. Hardik Desai, Dr. Nikhil Gokhale and Dr. Akash A. Saraogi in Mumbai, and request a second opinion."
         canonicalUrl={`${BUSINESS_INFO.website}/mentors`}
       />
 
@@ -43,7 +43,7 @@ export const Mentors: React.FC = () => {
                 alignItems: 'center',
                 gap: '0.45rem',
                 backgroundColor: 'var(--blue-soft)',
-                color: 'var(--blue-brand)',
+                color: 'var(--blue-brand-text, #0369a1)',
                 padding: '0.35rem 0.95rem',
                 borderRadius: 'var(--radius-pill)',
                 fontSize: '0.82rem',
@@ -98,11 +98,11 @@ export const Mentors: React.FC = () => {
             </div>
 
             <div style={{ backgroundColor: '#ffffff', padding: '1rem 1.15rem', borderRadius: '14px', border: '1px solid rgba(10, 31, 68, 0.08)', boxShadow: '0 4px 16px rgba(10, 31, 68, 0.04)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#dcfce7', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#dcfce7', color: '#166534', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <Activity size={20} />
               </div>
               <div>
-                <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#16a34a', lineHeight: 1 }}>100%</div>
+                <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#15803d', lineHeight: 1 }}>100%</div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 600, marginTop: '0.15rem' }}>Peer-Reviewed Protocols</div>
               </div>
             </div>
@@ -127,7 +127,7 @@ export const Mentors: React.FC = () => {
           {/* Section Subtitle & Filter Pill */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
-              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--blue-brand)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
+              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--blue-brand-text, #0369a1)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
                 Senior Academic Faculty
               </div>
               <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--navy-primary)', margin: 0 }}>
@@ -241,7 +241,7 @@ export const Mentors: React.FC = () => {
                 alignItems: 'center', 
                 gap: '0.4rem', 
                 backgroundColor: 'var(--blue-soft)', 
-                color: 'var(--blue-brand)', 
+                color: 'var(--blue-brand-text, #0369a1)', 
                 padding: '0.35rem 0.9rem', 
                 borderRadius: 'var(--radius-pill)', 
                 fontSize: '0.8rem', 

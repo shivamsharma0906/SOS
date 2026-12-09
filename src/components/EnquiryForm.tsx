@@ -25,7 +25,7 @@ import { centresData } from '../data/centres';
 import { servicesData } from '../data/services';
 import { doctorsData } from '../data/doctors';
 import { BUSINESS_INFO } from '../config/business';
-import { FaWhatsapp } from 'react-icons/fa';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface EnquiryFormProps {
   defaultService?: string;
@@ -246,7 +246,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                 className="btn btn-secondary"
                 style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem', borderColor: '#bbf7d0', color: '#166534' }}
               >
-                <FaWhatsapp size={13} /> WhatsApp
+                <WhatsAppIcon size={13} /> WhatsApp
               </a>
             </div>
           </div>

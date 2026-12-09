@@ -195,7 +195,7 @@ export const MentorCard: React.FC<MentorCardProps> = ({ mentor }) => {
           <div style={{ 
             fontSize: '0.76rem', 
             fontWeight: 700, 
-            color: 'var(--blue-brand)', 
+            color: 'var(--blue-brand-text, #0369a1)', 
             lineHeight: 1.35 
           }}>
             {mentor.title}
@@ -250,7 +250,7 @@ export const MentorCard: React.FC<MentorCardProps> = ({ mentor }) => {
                 style={{
                   fontSize: '0.68rem',
                   fontWeight: 700,
-                  color: 'var(--blue-brand)',
+                  color: 'var(--blue-brand-text, #0369a1)',
                   backgroundColor: '#e0f2fe',
                   padding: '0.18rem 0.45rem',
                   borderRadius: '5px'

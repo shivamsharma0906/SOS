@@ -52,8 +52,8 @@ export const ankleSprainVsFracturePost: BlogPost = {
       height: 1466
     },
     seo: {
-      metaTitle: 'Ankle Sprain vs Ankle Fracture Guide | SOS Mumbai',
-      metaDescription: 'Understand ankle sprain and ankle fracture symptoms, diagnosis, and recovery options at SOS Speciality Orthopedic Clinic in Mumbai.',
+      metaTitle: 'Ankle Sprain vs. Ankle Fracture Care & Diagnosis in Mumbai | SOS Orthopedic Clinic',
+      metaDescription: 'Learn how an ankle sprain differs from an ankle fracture, key symptoms, X-ray diagnosis and treatment options in Mumbai, and book a consultation.',
       canonicalUrl: 'https://www.sosorth.com/blog/ankle-sprain-vs-ankle-fracture',
       imageAlt: 'Ankle joint anatomy showing ligaments and bones affected by sprains and fractures',
       ogImage: 'https://www.sosorth.com/blog/ankle-sprain-vs-ankle-fracture/ankle-joint-anatomy-sprain-fracture.webp',

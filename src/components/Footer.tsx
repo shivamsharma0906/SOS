@@ -4,7 +4,7 @@ import { Phone, Mail, MapPin, ArrowRight, Facebook, Instagram, ShieldCheck } fro
 import { BrandLogo } from './BrandLogo';
 import { centresData } from '../data/centres';
 import { BUSINESS_INFO } from '../config/business';
-import { FaWhatsapp } from 'react-icons/fa';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -232,9 +232,9 @@ export const Footer: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp btn-sm"
-              style={{ fontSize: '0.82rem', padding: '0.6rem 0.5rem', gap: '0.35rem', justifyContent: 'center' }}
+              style={{ fontSize: '0.82rem', padding: '0.6rem 0.5rem', gap: '0.35rem', justifyContent: 'center', backgroundColor: '#0d6b60', color: '#ffffff', borderColor: '#0d6b60' }}
             >
-              <FaWhatsapp size={16} aria-hidden="true" /> WhatsApp
+              <WhatsAppIcon size={16} aria-hidden="true" /> WhatsApp
             </a>
           </div>
 
