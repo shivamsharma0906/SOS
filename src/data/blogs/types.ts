@@ -56,6 +56,10 @@ export interface BlogPost {
   readTime: string;
   featured?: boolean;
   tags: string[];
+  tableOfContents?: {
+    id: string;
+    label: string;
+  }[];
   heroImage: {
     src: string;
     srcSet?: string;
@@ -282,6 +286,39 @@ export interface BlogPost {
       whenToSeeDoctor: {
         heading: string;
         paragraphs: string[];
+      };
+    };
+    // Section fields for slipped disc guide
+    slippedDiscContent?: {
+      whatHappens: {
+        heading: string;
+        paragraphs: string[];
+      };
+      commonSymptoms: {
+        heading: string;
+        paragraphs: string[];
+        emergencyWarning: string;
+      };
+      causesAndRiskFactors: {
+        heading: string;
+        paragraphs: string[];
+      };
+      howDiagnosed: {
+        heading: string;
+        paragraphs: string[];
+      };
+      nonSurgicalTreatment: {
+        heading: string;
+        paragraphs: string[];
+      };
+      whenSurgeryNeeded: {
+        heading: string;
+        paragraphs: string[];
+      };
+      recoveryAndCare: {
+        heading: string;
+        paragraphs: string[];
+        emergencyNote: string;
       };
     };
     medicalDisclaimer: string;

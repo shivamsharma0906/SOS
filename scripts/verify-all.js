@@ -91,6 +91,7 @@ const knownRoutes = new Set([
   '/blog/ankle-sprain-vs-ankle-fracture',
   '/ankle-sprain-vs-ankle-fracture',
   '/blog/understanding-sciatica-pain-and-its-treatment',
+  '/blog/slipped-disc-causes-treatment-and-surgery',
   '/testimonials',
   '/contact',
   '/privacy-policy',

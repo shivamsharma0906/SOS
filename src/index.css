@@ -1548,6 +1548,25 @@ html, body {
   margin: 0 auto !important;
 }
 
+/* Centered Medical Diagrams (Preserves Native Resolution & Readability) */
+.blog-diagram-figure {
+  margin: 1.75rem auto;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.blog-diagram-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border-radius: var(--radius-md);
+}
+
 figcaption,
 .blog-hero-caption {
   display: none !important;
@@ -1579,6 +1598,101 @@ figcaption,
 
 .blog-content-section {
   margin-bottom: 2.5rem;
+  scroll-margin-top: 120px;
+}
+
+.blog-h2[id] {
+  scroll-margin-top: 120px;
+}
+
+/* Table of Contents Card */
+.blog-toc-card {
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--blue-brand);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.blog-toc-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.blog-toc-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--navy-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.blog-toc-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+}
+
+.blog-toc-link {
+  color: var(--blue-brand-text, #0369a1);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.45;
+  transition: color 0.15s ease;
+}
+
+.blog-toc-link:hover {
+  color: var(--navy-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-toc-link:focus-visible {
+  outline: 2px solid var(--blue-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Accessible Emergency Warning Box */
+.blog-emergency-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: var(--radius-sm);
+  padding: 1.15rem 1.35rem;
+  margin: 1.5rem 0 0 0;
+}
+
+.emergency-warning-icon {
+  color: #dc2626;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.emergency-warning-heading {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #991b1b;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.emergency-warning-text {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #7f1d1d;
+  margin: 0 !important;
 }
 
 .blog-content-section p {

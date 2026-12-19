@@ -2113,6 +2113,370 @@ renderPage({
   ]
 });
 
+// ========================================================
+// 2.6 BLOG ARTICLE 6: Slip Disc: Symptoms, Causes and When You May Need Surgery
+// ========================================================
+const post6 = {
+  slug: 'slipped-disc-causes-treatment-and-surgery',
+  url: 'https://www.sosorth.com/blog/slipped-disc-causes-treatment-and-surgery',
+  canonicalUrl: 'https://www.sosorth.com/blog/slipped-disc-causes-treatment-and-surgery',
+  metaTitle: 'Slipped Disc Treatment in Mumbai | SOS Speciality Orthopedic Clinic',
+  metaDescription: 'Explore Slipped Disc Treatment, symptoms, causes and diagnosis. Learn when non-surgical care or spine surgery may be needed at SOS Clinic in Mumbai.',
+  keywords: 'Slipped Disc Treatment, Spine Specialist in Mumbai, Back Pain Treatment, Lower Back Pain Treatment, Spine Specialist, Spine Surgeon, Herniated Disc Treatment, Minimally Invasive Spine Surgery, Orthopedic Spine Surgeon, Slipped Disc Doctor, SOS Speciality Orthopedic Clinic',
+  ogImage: 'https://www.sosorth.com/blog/slipped-disc-causes-treatment-and-surgery/slipped-disc-lower-back-pain.webp',
+  ogType: 'article',
+  preloadImage: {
+    src: '/blog/slipped-disc-causes-treatment-and-surgery/slipped-disc-lower-back-pain.webp',
+    srcSet: '/blog/slipped-disc-causes-treatment-and-surgery/slipped-disc-lower-back-pain-480w.webp 480w, /blog/slipped-disc-causes-treatment-and-surgery/slipped-disc-lower-back-pain.webp 576w',
+    sizes: '(max-width: 768px) 100vw, 576px'
+  },
+  h1: 'Slip Disc: Symptoms, Causes and When You May Need Surgery',
+  datePublished: '2026-12-19',
+  dateModified: '2026-12-19',
+  author: 'SOS Speciality Orthopedic Clinic'
+};
+
+const structuredData6 = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${post6.url}#article`,
+    "headline": post6.h1,
+    "description": post6.metaDescription,
+    "image": post6.ogImage,
+    "inLanguage": "en-IN",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": post6.url
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://www.sosorth.com/#clinic",
+      "name": "SOS Speciality Orthopedic Clinic",
+      "url": "https://www.sosorth.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.sosorth.com/assets/video-poster.jpg"
+      }
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "SOS Speciality Orthopedic Clinic",
+      "url": "https://www.sosorth.com"
+    },
+    "datePublished": post6.datePublished,
+    "dateModified": post6.dateModified
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${post6.url}#faq`,
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How to Know If a Slipped Disc Needs Surgery?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Surgery may be considered when severe symptoms continue despite appropriate non-surgical Slipped Disc Treatment, or when significant or progressive weakness is present. Bladder or bowel dysfunction and saddle numbness require urgent assessment. The decision should be based on clinical examination by a Spine Surgeon and relevant imaging, not a scan alone."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can You Recover 100% from a Herniated Disc?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many people improve substantially, and some become symptom-free. Recovery depends on the disc problem, nerve involvement, general health and response to Herniated Disc Treatment. A scan may continue to show disc changes even after symptoms settle, so recovery is assessed through pain, strength, sensation and function."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When to Have Surgery for Slipped Discs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There is no single timetable for everyone. Surgery may be discussed as part of Slipped Disc Treatment when symptoms remain disabling after a suitable course of non-surgical care, or sooner if serious neurological problems develop. A Spine Specialist can explain the options, including whether Minimally Invasive Spine Surgery is appropriate, and timing based on the individual's condition."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Slip Disc Surgery Risky?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All operations carry risks, which may include infection, bleeding, nerve injury, anaesthesia-related complications or persistent symptoms. The risks vary with the procedure and the person's health. Discuss the expected benefits, alternatives and possible complications with an Orthopedic Spine Surgeon before deciding."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${post6.url}#breadcrumb`,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.sosorth.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://www.sosorth.com/blog"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": post6.h1,
+        "item": post6.canonicalUrl
+      }
+    ]
+  }
+];
+
+const prerenderedArticleContent6 = `
+${prerenderNavbarHtml}
+<main style="flex-grow: 1;">
+<div class="blog-article-page-wrap">
+  <nav aria-label="Breadcrumb" class="blog-breadcrumb-nav">
+    <div class="container">
+      <ol class="breadcrumb-list" style="display: flex; list-style: none; padding: 0.75rem 0; margin: 0; font-size: 0.85rem; color: #64748b; gap: 0.5rem; align-items: center;">
+        <li class="breadcrumb-item"><a href="/" style="color: #0369a1; text-decoration: none;">Home</a> / </li>
+        <li class="breadcrumb-item"><a href="/blog" style="color: #0369a1; text-decoration: none;">Blog</a> / </li>
+        <li class="breadcrumb-item active" aria-current="page" style="color: #334155;">${post6.h1}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <article class="blog-article-root" itemscope itemtype="https://schema.org/BlogPosting">
+    <div class="container">
+      <div class="blog-article-layout-grid">
+        <div class="blog-article-main-col">
+          <header class="blog-article-header">
+            <div class="blog-header-badge-row">
+              <span class="blog-category-tag">Spine &amp; Back Care</span>
+            </div>
+            <h1 class="blog-article-h1" itemprop="headline">${post6.h1}</h1>
+            <div class="blog-article-meta-bar">
+              <span>Author: <strong class="meta-author-name">${post6.author}</strong></span> &bull;
+              <span>Published: <time datetime="${post6.datePublished}">December 19, 2026</time></span> &bull;
+              <span>7 min read</span>
+            </div>
+            <figure class="blog-hero-figure" style="max-width: 576px; aspect-ratio: 576 / 336;">
+              <img
+                src="/blog/slipped-disc-causes-treatment-and-surgery/slipped-disc-lower-back-pain.webp"
+                srcset="/blog/slipped-disc-causes-treatment-and-surgery/slipped-disc-lower-back-pain-480w.webp 480w, /blog/slipped-disc-causes-treatment-and-surgery/slipped-disc-lower-back-pain.webp 576w"
+                sizes="(max-width: 768px) 100vw, 576px"
+                alt="Man experiencing lower back pain due to a herniated disc."
+                width="576"
+                height="336"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="blog-hero-img"
+              />
+            </figure>
+          </header>
+
+          <div class="blog-article-body">
+            <div class="blog-lead-section">
+              <p class="blog-lead-p">A slipped disc can cause back or neck pain, tingling, numbness or weakness when disc material presses on a nearby nerve. Symptoms vary, and some people have no pain. Understanding the condition and recognising warning signs can help guide care. Slipped Disc Treatment depends on symptoms and examination findings, and surgery is not always necessary.</p>
+            </div>
+
+            <nav class="blog-toc-card" aria-label="Table of Contents">
+              <div class="blog-toc-header">
+                <span class="blog-toc-title">In This Guide</span>
+              </div>
+              <ol class="blog-toc-list">
+                <li><a href="#what-happens-spine" class="blog-toc-link">What Happens to the Spine During a Slipped Disc?</a></li>
+                <li><a href="#common-symptoms" class="blog-toc-link">Common Symptoms of a Slipped Disc</a></li>
+                <li><a href="#causes-and-risk-factors" class="blog-toc-link">What Causes a Slipped Disc? Common Causes and Risk Factors</a></li>
+                <li><a href="#how-diagnosed" class="blog-toc-link">How Is a Slipped Disc Diagnosed?</a></li>
+                <li><a href="#non-surgical-treatment" class="blog-toc-link">Non-Surgical Treatment Options</a></li>
+                <li><a href="#when-surgery-needed" class="blog-toc-link">When May Surgery Be Needed?</a></li>
+                <li><a href="#recovery-long-term-care" class="blog-toc-link">Recovery and Long-Term Spine Care</a></li>
+                <li><a href="#section-faqs" class="blog-toc-link">Frequently Asked Questions</a></li>
+              </ol>
+            </nav>
+
+            <section id="what-happens-spine" class="blog-content-section">
+              <h2 class="blog-h2">What Happens to the Spine During a Slipped Disc?</h2>
+              <p>The spine consists of bones called vertebrae, separated by soft discs that absorb impact and support flexibility. Each disc has a firm outer layer and a softer, gel-like centre. A slipped disc, medically known as a herniated disc, occurs when disc material moves beyond its normal boundary. This may happen when the outer layer develops a weakness or tear. Depending on its location and severity, the displaced material may irritate or compress nearby spinal nerves.</p>
+              <figure class="blog-diagram-figure" style="max-width: 551px;">
+                <img
+                  src="/blog/slipped-disc-causes-treatment-and-surgery/healthy-disc-vs-herniated-disc.webp"
+                  srcset="/blog/slipped-disc-causes-treatment-and-surgery/healthy-disc-vs-herniated-disc-480w.webp 480w, /blog/slipped-disc-causes-treatment-and-surgery/healthy-disc-vs-herniated-disc.webp 551w"
+                  sizes="(max-width: 768px) 100vw, 551px"
+                  alt="Medical illustration comparing a healthy spinal disc with a herniated disc compressing a nearby nerve."
+                  width="551"
+                  height="352"
+                  loading="lazy"
+                  decoding="async"
+                  class="blog-diagram-img"
+                />
+              </figure>
+              <p>A disc problem in the lower back may cause pain in the buttock or leg, while a neck disc problem can affect the shoulder, arm or hand. Symptoms may include pain, tingling, numbness or weakness. Scan findings should always be assessed alongside symptoms and clinical examination so that Back Pain Treatment or nerve-focused care addresses the true source of discomfort.</p>
+            </section>
+
+            <section id="common-symptoms" class="blog-content-section">
+              <h2 class="blog-h2">Common Symptoms of a Slipped Disc</h2>
+              <p>Symptoms depend on the affected spinal area and nerve involvement. A slipped disc in the lower back may cause pain in the back, buttock or leg, along with tingling, numbness or muscle weakness. Coughing, sneezing, bending or prolonged sitting may worsen discomfort, making timely Lower Back Pain Treatment important when symptoms persist.</p>
+              <p>A cervical disc problem can cause pain spreading to the shoulder, arm or fingers, sometimes affecting sensation and grip strength. Symptoms may vary in severity and frequency.</p>
+              <aside class="blog-emergency-warning" role="region" aria-labelledby="emergency-warning-title">
+                <div>
+                  <strong id="emergency-warning-title" class="emergency-warning-heading">Emergency Warning Signs — Seek Urgent Medical Care</strong>
+                  <p class="emergency-warning-text">Seek urgent medical attention for difficulty passing urine, loss of bladder or bowel control, numbness around the groin or saddle area, or rapidly worsening leg weakness. These may indicate serious nerve compression requiring emergency assessment.</p>
+                </div>
+              </aside>
+            </section>
+
+            <section id="causes-and-risk-factors" class="blog-content-section">
+              <h2 class="blog-h2">What Causes a Slipped Disc? Common Causes and Risk Factors</h2>
+              <p>A slipped disc can develop as spinal discs lose water content and flexibility with age, making them more vulnerable to wear. Sudden strain, improper lifting, twisting movements or injuries may also contribute, although symptoms do not always begin after a specific incident.</p>
+              <p>Age-related changes in spinal discs, repetitive physical strain, heavy lifting, smoking, excess body weight and genetic predisposition may increase the risk of disc herniation. Prolonged sitting and physical inactivity may also contribute to back discomfort and reduced physical conditioning, which often prompts patients to seek Back Pain Treatment.</p>
+              <p>Regular exercise, gradual muscle strengthening and safe lifting habits can support spinal health. Learn more about orthopaedic care and available treatments at <a href="/" class="blog-internal-link">SOS Speciality Orthopedic Clinic</a>.</p>
+            </section>
+
+            <section id="how-diagnosed" class="blog-content-section">
+              <h2 class="blog-h2">How Is a Slipped Disc Diagnosed?</h2>
+              <p>Diagnosis begins with reviewing symptoms, their duration and any numbness or weakness. A clinician may assess posture, spinal movement, muscle strength, sensation, reflexes and walking. An Orthopedic Spine Surgeon or Spine Specialist can evaluate possible nerve involvement and guide appropriate Slipped Disc Treatment.</p>
+              <figure class="blog-diagram-figure" style="max-width: 636px;">
+                <img
+                  src="/blog/slipped-disc-causes-treatment-and-surgery/disc-herniation-anatomy.webp"
+                  srcset="/blog/slipped-disc-causes-treatment-and-surgery/disc-herniation-anatomy-480w.webp 480w, /blog/slipped-disc-causes-treatment-and-surgery/disc-herniation-anatomy.webp 636w"
+                  sizes="(max-width: 768px) 100vw, 636px"
+                  alt="Medical illustration showing disc herniation and spinal nerve compression."
+                  width="636"
+                  height="418"
+                  loading="lazy"
+                  decoding="async"
+                  class="blog-diagram-img"
+                />
+              </figure>
+              <p>An MRI may be recommended when symptoms persist despite appropriate treatment, when significant or progressive neurological symptoms are present, or when imaging is needed to plan further treatment. In suspected emergencies involving serious nerve compression, urgent MRI assessment may be necessary. MRI findings should always be correlated with clinical symptoms and examination. Disc bulges can also appear in people without symptoms, so scan findings must be assessed alongside clinical findings.</p>
+              <p>Consulting a Spine Specialist in Mumbai can help connect symptoms with an appropriate care plan. Experienced <a href="/doctors" class="blog-internal-link">orthopedic doctors</a> can assess the condition and explain suitable options for Back Pain Treatment and Herniated Disc Treatment.</p>
+            </section>
+
+            <section id="non-surgical-treatment" class="blog-content-section">
+              <h2 class="blog-h2">Non-Surgical Treatment Options</h2>
+              <p>Non-surgical Slipped Disc Treatment may involve maintaining gentle physical activity, avoiding movements that aggravate symptoms and following a structured physiotherapy programme. Prolonged bed rest is generally discouraged. Medication should be prescribed according to the patient's medical history and individual needs. An Orthopedic Spine Surgeon can advise when conservative care is appropriate.</p>
+              <p>A Spine Specialist can identify aggravating activities and guide treatment. Back Pain Treatment may focus on posture and movement, while Lower Back Pain Treatment can include mobility and strengthening exercises. A structured <a href="/services/spine-care" class="blog-internal-link">spine care</a> approach can help manage symptoms, improve mobility and support recovery through appropriate treatment and guided rehabilitation.</p>
+              <p>A herniated disc occurs when inner disc material presses against a nearby nerve, causing pain, tingling, numbness or weakness. Physiotherapy may involve gentle exercises and muscle strengthening. Herniated Disc Treatment may also include medication, selected injections and symptom monitoring under the guidance of a Slipped Disc Doctor.</p>
+            </section>
+
+            <section id="when-surgery-needed" class="blog-content-section">
+              <h2 class="blog-h2">When May Surgery Be Needed?</h2>
+              <p>Surgery may be considered when symptoms remain severe despite an appropriate period of non-surgical care, or when there is significant or progressive neurological weakness. The decision depends on pain, examination findings, imaging results, overall health and quality of life. Slipped Disc Treatment does not automatically mean an operation. A Spine Surgeon should explain the likely benefits, limitations and risks before a decision is made.</p>
+              <p>A discectomy removes the portion of disc material pressing on a nerve. Some patients may be suitable for Minimally Invasive Spine Surgery, which uses smaller incisions and specialised instruments. However, minimally invasive techniques are not appropriate for every case. An Orthopedic Spine Surgeon can explain whether Minimally Invasive Spine Surgery is suitable and what recovery may involve.</p>
+              <p>The purpose of surgery is usually to relieve pressure on the affected nerve and improve related symptoms. It may not eliminate every form of back pain, particularly if other spinal or muscular problems are present. Patients can check the available <a href="/centres" class="blog-internal-link">treatment centres</a> when planning an assessment with a Spine Surgeon.</p>
+            </section>
+
+            <section id="recovery-long-term-care" class="blog-content-section">
+              <h2 class="blog-h2">Recovery and Long-Term Spine Care</h2>
+              <p>Recovery depends on symptom duration, nerve involvement, general health and treatment. Non-surgical Lower Back Pain Treatment may improve symptoms over several weeks, while recovery after surgery may involve wound care, gradual walking and rehabilitation. Follow medical advice when returning to daily activities.</p>
+              <p>A Slipped Disc Doctor can monitor symptoms and adjust Herniated Disc Treatment when needed. A <a href="/mentors" class="blog-internal-link">Spine Specialist</a> may recommend gradually resuming activities as recovery progresses and continuing posture-focused habits that support ongoing Back Pain Treatment.</p>
+              <p>Seek reassessment if pain worsens, numbness increases or weakness develops. New bladder or bowel problems or saddle numbness require emergency care. For assessment-related queries or to consult a Spine Specialist in Mumbai, patients can <a href="/contact" class="blog-internal-link">get in touch</a>.</p>
+            </section>
+
+            <section id="section-faqs-wrap" class="blog-content-section blog-faq-section">
+              <h2 id="section-faqs" class="blog-h2">Frequently Asked Questions</h2>
+              <div class="blog-faq-accordion">
+                <div class="blog-faq-item">
+                  <h3 style="margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit;">
+                    <button type="button" class="blog-faq-trigger" aria-expanded="false">
+                      <span class="blog-faq-question-text">How to Know If a Slipped Disc Needs Surgery?</span>
+                    </button>
+                  </h3>
+                  <div class="blog-faq-panel collapsed">
+                    <div class="blog-faq-answer-inner">
+                      <p>Surgery may be considered when severe symptoms continue despite appropriate non-surgical Slipped Disc Treatment, or when significant or progressive weakness is present. Bladder or bowel dysfunction and saddle numbness require urgent assessment. The decision should be based on clinical examination by a Spine Surgeon and relevant imaging, not a scan alone.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="blog-faq-item">
+                  <h3 style="margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit;">
+                    <button type="button" class="blog-faq-trigger" aria-expanded="false">
+                      <span class="blog-faq-question-text">Can You Recover 100% from a Herniated Disc?</span>
+                    </button>
+                  </h3>
+                  <div class="blog-faq-panel collapsed">
+                    <div class="blog-faq-answer-inner">
+                      <p>Many people improve substantially, and some become symptom-free. Recovery depends on the disc problem, nerve involvement, general health and response to Herniated Disc Treatment. A scan may continue to show disc changes even after symptoms settle, so recovery is assessed through pain, strength, sensation and function.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="blog-faq-item">
+                  <h3 style="margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit;">
+                    <button type="button" class="blog-faq-trigger" aria-expanded="false">
+                      <span class="blog-faq-question-text">When to Have Surgery for Slipped Discs?</span>
+                    </button>
+                  </h3>
+                  <div class="blog-faq-panel collapsed">
+                    <div class="blog-faq-answer-inner">
+                      <p>There is no single timetable for everyone. Surgery may be discussed as part of Slipped Disc Treatment when symptoms remain disabling after a suitable course of non-surgical care, or sooner if serious neurological problems develop. A Spine Specialist can explain the options, including whether Minimally Invasive Spine Surgery is appropriate, and timing based on the individual's condition.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="blog-faq-item">
+                  <h3 style="margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit;">
+                    <button type="button" class="blog-faq-trigger" aria-expanded="false">
+                      <span class="blog-faq-question-text">Is Slip Disc Surgery Risky?</span>
+                    </button>
+                  </h3>
+                  <div class="blog-faq-panel collapsed">
+                    <div class="blog-faq-answer-inner">
+                      <p>All operations carry risks, which may include infection, bleeding, nerve injury, anaesthesia-related complications or persistent symptoms. The risks vary with the procedure and the person's health. Discuss the expected benefits, alternatives and possible complications with an Orthopedic Spine Surgeon before deciding.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="blog-medical-disclaimer">
+              <div>
+                <strong class="disclaimer-heading">Medical Disclaimer</strong>
+                <p class="disclaimer-text">This article is for informational purposes and does not replace professional medical advice. Always consult a qualified orthopedic spine specialist for clinical evaluation and personalised guidance.</p>
+              </div>
+            </aside>
+
+            <div class="blog-related-guide-box">
+              <div class="blog-related-guide-content">
+                <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0 0 0.35rem 0; color: var(--navy-primary);">Related Article: Sciatica Pain: Causes, Symptoms and Treatment Options for Lasting Relief</h3>
+                <p>Learn how a herniated disc can irritate the sciatic nerve and explore conservative to surgical relief options.</p>
+              </div>
+              <a href="/blog/understanding-sciatica-pain-and-its-treatment" class="btn btn-secondary btn-sm" style="white-space: nowrap;">Read Guide &rarr;</a>
+            </div>
+
+            <div class="blog-cta-box">
+              <span class="blog-cta-eyebrow">SPINE &amp; ORTHOPEDIC CONSULTATION &amp; OPD</span>
+              <h3 class="blog-cta-title">Experiencing Back Pain, Nerve Tingling, or Posture Strain?</h3>
+              <p class="blog-cta-desc">Schedule a comprehensive clinical assessment with Dr. Omkar Rashinkar and our senior orthopedic spine surgeons across our Mumbai centres in Kandivali, Borivali, Malad, and Goregaon.</p>
+              <div class="blog-cta-buttons">
+                <a href="/contact" class="btn btn-primary btn-md">Book an Appointment</a>
+                <a href="/contact" class="btn btn-secondary btn-md">Contact SOS Clinic</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        ${getPrerenderSidebarHtml('understanding-sciatica-pain-and-its-treatment', 'Sciatica Pain &amp; Treatment Guide', true)}
+      </div>
+    </div>
+  </article>
+</div>
+${prerenderFooterHtml}
+</main>
+`;
+
+renderPage({
+  page: post6,
+  structuredData: structuredData6,
+  bodyHtml: prerenderedArticleContent6,
+  targetFiles: [
+    path.resolve(distDir, 'blog', post6.slug, 'index.html'),
+    path.resolve(distDir, 'blog', `${post6.slug}.html`)
+  ]
+});
+
 
 // ========================================================
 // 3. KEY SITE PAGES (Fixing Google Indexing for Pending Pages)
@@ -3247,6 +3611,12 @@ ${prerenderNavbarHtml}
     <section style="margin-bottom: 2.5rem;">
       <h2 style="font-size: 1.55rem; color: #0a1f44; margin-bottom: 1.25rem;">Clinical Guides &amp; Patient Recovery Articles</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <article style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">
+          <div style="font-size: 0.82rem; color: #64748b; margin-bottom: 0.5rem;">Spine &amp; Back Care &bull; December 19, 2026</div>
+          <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;"><a href="/blog/slipped-disc-causes-treatment-and-surgery" style="color: #07152e; text-decoration: none;">Slip Disc: Symptoms, Causes and When You May Need Surgery</a></h3>
+          <p style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin-bottom: 0.75rem;">Learn about slipped disc symptoms, causes, MRI diagnosis, non-surgical care and when spine surgery may be considered.</p>
+          <a href="/blog/slipped-disc-causes-treatment-and-surgery" style="color: #0284c7; font-weight: 700; text-decoration: none;">Read Slip Disc Treatment Guide &rarr;</a>
+        </article>
         <article style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #ffffff;">
           <div style="font-size: 0.82rem; color: #64748b; margin-bottom: 0.5rem;">Spine &amp; Back Care &bull; December 9, 2026</div>
           <h3 style="font-size: 1.15rem; color: #07152e; margin-top: 0; margin-bottom: 0.5rem;"><a href="/blog/understanding-sciatica-pain-and-its-treatment" style="color: #07152e; text-decoration: none;">Sciatica Pain: Causes, Symptoms and Treatment Options for Lasting Relief</a></h3>

@@ -10,7 +10,9 @@ import {
   ArrowRight, 
   Phone, 
   CheckCircle2, 
-  FileText 
+  FileText,
+  AlertTriangle,
+  List
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { AppointmentModal } from '../components/AppointmentModal';
@@ -925,6 +927,199 @@ const SciaticaPainArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
   );
 };
 
+// Subcomponent for Slipped Disc article body
+const SlippedDiscArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
+  const { content } = post;
+  const slipped = content.slippedDiscContent;
+  if (!slipped) return null;
+
+  return (
+    <>
+      {/* Lead Section */}
+      <div className="blog-lead-section">
+        {content.leadParagraphs.map((para, i) => (
+          <p key={i} className="blog-lead-p">
+            {para}
+          </p>
+        ))}
+      </div>
+
+      {/* Table of Contents */}
+      {post.tableOfContents && post.tableOfContents.length > 0 && (
+        <nav className="blog-toc-card" aria-label="Table of Contents">
+          <div className="blog-toc-header">
+            <List size={17} color="var(--blue-brand)" aria-hidden="true" />
+            <span className="blog-toc-title">In This Guide</span>
+          </div>
+          <ol className="blog-toc-list">
+            {post.tableOfContents.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className="blog-toc-link">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
+      {/* Section 1: What Happens to the Spine During a Slipped Disc? */}
+      <section id="what-happens-spine" className="blog-content-section" aria-labelledby="heading-what-happens-spine">
+        <h2 id="heading-what-happens-spine" className="blog-h2">
+          {slipped.whatHappens.heading}
+        </h2>
+        <p>{slipped.whatHappens.paragraphs[0]}</p>
+
+        {/* Image 2: Healthy Disc vs Herniated Disc (after first paragraph) */}
+        {post.procedureImage && (
+          <figure className="blog-diagram-figure" style={{ maxWidth: `${post.procedureImage.width}px` }}>
+            <img
+              src={post.procedureImage.src}
+              srcSet={post.procedureImage.srcSet}
+              sizes={post.procedureImage.sizes || '(max-width: 768px) 100vw, 551px'}
+              alt={post.procedureImage.alt}
+              width={post.procedureImage.width}
+              height={post.procedureImage.height}
+              loading="lazy"
+              decoding="async"
+              className="blog-diagram-img"
+            />
+          </figure>
+        )}
+
+        {slipped.whatHappens.paragraphs.slice(1).map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </section>
+
+      {/* Section 2: Common Symptoms of a Slipped Disc */}
+      <section id="common-symptoms" className="blog-content-section" aria-labelledby="heading-common-symptoms">
+        <h2 id="heading-common-symptoms" className="blog-h2">
+          {slipped.commonSymptoms.heading}
+        </h2>
+        {slipped.commonSymptoms.paragraphs.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+
+        {/* Accessible Emergency Warning Box */}
+        <aside className="blog-emergency-warning" role="region" aria-labelledby="emergency-warning-title">
+          <AlertTriangle size={22} className="emergency-warning-icon" aria-hidden="true" />
+          <div>
+            <strong id="emergency-warning-title" className="emergency-warning-heading">
+              Emergency Warning Signs — Seek Urgent Medical Care
+            </strong>
+            <p className="emergency-warning-text">{slipped.commonSymptoms.emergencyWarning}</p>
+          </div>
+        </aside>
+      </section>
+
+      {/* Section 3: What Causes a Slipped Disc? Common Causes and Risk Factors */}
+      <section id="causes-and-risk-factors" className="blog-content-section" aria-labelledby="heading-causes-risk-factors">
+        <h2 id="heading-causes-risk-factors" className="blog-h2">
+          {slipped.causesAndRiskFactors.heading}
+        </h2>
+        <p>{slipped.causesAndRiskFactors.paragraphs[0]}</p>
+        <p>{slipped.causesAndRiskFactors.paragraphs[1]}</p>
+        <p>
+          Regular exercise, gradual muscle strengthening and safe lifting habits can support spinal health. Learn more about orthopaedic care and available treatments at{' '}
+          <Link to="/" className="blog-internal-link">
+            SOS Speciality Orthopedic Clinic
+          </Link>
+          .
+        </p>
+      </section>
+
+      {/* Section 4: How Is a Slipped Disc Diagnosed? */}
+      <section id="how-diagnosed" className="blog-content-section" aria-labelledby="heading-how-diagnosed">
+        <h2 id="heading-how-diagnosed" className="blog-h2">
+          {slipped.howDiagnosed.heading}
+        </h2>
+        <p>{slipped.howDiagnosed.paragraphs[0]}</p>
+
+        {/* Image 3: Disc Herniation Anatomy (after first paragraph) */}
+        {post.consultationImage && (
+          <figure className="blog-diagram-figure" style={{ maxWidth: `${post.consultationImage.width}px` }}>
+            <img
+              src={post.consultationImage.src}
+              srcSet={post.consultationImage.srcSet}
+              sizes={post.consultationImage.sizes || '(max-width: 768px) 100vw, 636px'}
+              alt={post.consultationImage.alt}
+              width={post.consultationImage.width}
+              height={post.consultationImage.height}
+              loading="lazy"
+              decoding="async"
+              className="blog-diagram-img"
+            />
+          </figure>
+        )}
+
+        <p>{slipped.howDiagnosed.paragraphs[1]}</p>
+        <p>
+          Consulting a Spine Specialist in Mumbai can help connect symptoms with an appropriate care plan. Experienced{' '}
+          <Link to="/doctors" className="blog-internal-link">
+            orthopedic doctors
+          </Link>{' '}
+          can assess the condition and explain suitable options for Back Pain Treatment and Herniated Disc Treatment.
+        </p>
+      </section>
+
+      {/* Section 5: Non-Surgical Treatment Options */}
+      <section id="non-surgical-treatment" className="blog-content-section" aria-labelledby="heading-non-surgical">
+        <h2 id="heading-non-surgical" className="blog-h2">
+          {slipped.nonSurgicalTreatment.heading}
+        </h2>
+        <p>{slipped.nonSurgicalTreatment.paragraphs[0]}</p>
+        <p>
+          A Spine Specialist can identify aggravating activities and guide treatment. Back Pain Treatment may focus on posture and movement, while Lower Back Pain Treatment can include mobility and strengthening exercises. A structured{' '}
+          <Link to="/services/spine-care" className="blog-internal-link">
+            spine care
+          </Link>{' '}
+          approach can help manage symptoms, improve mobility and support recovery through appropriate treatment and guided rehabilitation.
+        </p>
+        <p>{slipped.nonSurgicalTreatment.paragraphs[2]}</p>
+      </section>
+
+      {/* Section 6: When May Surgery Be Needed? */}
+      <section id="when-surgery-needed" className="blog-content-section" aria-labelledby="heading-when-surgery">
+        <h2 id="heading-when-surgery" className="blog-h2">
+          {slipped.whenSurgeryNeeded.heading}
+        </h2>
+        <p>{slipped.whenSurgeryNeeded.paragraphs[0]}</p>
+        <p>{slipped.whenSurgeryNeeded.paragraphs[1]}</p>
+        <p>
+          The purpose of surgery is usually to relieve pressure on the affected nerve and improve related symptoms. It may not eliminate every form of back pain, particularly if other spinal or muscular problems are present. Patients can check the available{' '}
+          <Link to="/centres" className="blog-internal-link">
+            treatment centres
+          </Link>{' '}
+          when planning an assessment with a Spine Surgeon.
+        </p>
+      </section>
+
+      {/* Section 7: Recovery and Long-Term Spine Care */}
+      <section id="recovery-long-term-care" className="blog-content-section" aria-labelledby="heading-recovery-care">
+        <h2 id="heading-recovery-care" className="blog-h2">
+          {slipped.recoveryAndCare.heading}
+        </h2>
+        <p>{slipped.recoveryAndCare.paragraphs[0]}</p>
+        <p>
+          A Slipped Disc Doctor can monitor symptoms and adjust Herniated Disc Treatment when needed. A{' '}
+          <Link to="/mentors" className="blog-internal-link">
+            Spine Specialist
+          </Link>{' '}
+          may recommend gradually resuming activities as recovery progresses and continuing posture-focused habits that support ongoing Back Pain Treatment.
+        </p>
+        <p>
+          Seek reassessment if pain worsens, numbness increases or weakness develops. New bladder or bowel problems or saddle numbness require emergency care. For assessment-related queries or to consult a Spine Specialist in Mumbai, patients can{' '}
+          <Link to="/contact" className="blog-internal-link">
+            get in touch
+          </Link>
+          .
+        </p>
+      </section>
+    </>
+  );
+};
+
 export const BlogPostDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -948,11 +1143,25 @@ export const BlogPostDetail: React.FC = () => {
   const { content, seo, heroImage } = post;
 
   const isSciaticaPost = post.slug === 'understanding-sciatica-pain-and-its-treatment';
+  const isSlippedDiscPost = post.slug === 'slipped-disc-causes-treatment-and-surgery';
+  const isBlogPosting = isSciaticaPost || isSlippedDiscPost;
+
+  const authorSchema =
+    post.author.name === BUSINESS_INFO.name
+      ? {
+          "@type": "Organization",
+          "name": BUSINESS_INFO.name,
+          "url": BUSINESS_INFO.website
+        }
+      : {
+          "@type": "Person",
+          "name": post.author.name
+        };
 
   // JSON-LD Structured Data
   const structuredData = [
     // 1. BlogPosting / MedicalWebPage Schema
-    isSciaticaPost
+    isBlogPosting
       ? {
           "@context": "https://schema.org",
           "@type": "BlogPosting",
@@ -975,10 +1184,7 @@ export const BlogPostDetail: React.FC = () => {
               "url": `${BUSINESS_INFO.website}/assets/video-poster.jpg`
             }
           },
-          "author": {
-            "@type": "Person",
-            "name": post.author.name
-          },
+          "author": authorSchema,
           ...(post.reviewer ? {
             "reviewedBy": {
               "@type": "Person",
@@ -1108,7 +1314,7 @@ export const BlogPostDetail: React.FC = () => {
         </nav>
 
         {/* Semantic Article */}
-        <article className="blog-article-root" itemScope itemType={isSciaticaPost ? 'https://schema.org/BlogPosting' : 'https://schema.org/MedicalWebPage'}>
+        <article className="blog-article-root" itemScope itemType={isBlogPosting ? 'https://schema.org/BlogPosting' : 'https://schema.org/MedicalWebPage'}>
           <div className="container">
             <div className="blog-article-layout-grid">
               
@@ -1120,10 +1326,12 @@ export const BlogPostDetail: React.FC = () => {
                     <span className="blog-category-tag">
                       {post.categoryLabel}
                     </span>
-                    <span className="blog-editorial-badge">
-                      <ShieldCheck size={14} color="var(--blue-brand)" aria-hidden="true" />
-                      <span>Medically Reviewed</span>
-                    </span>
+                    {post.reviewer && (
+                      <span className="blog-editorial-badge">
+                        <ShieldCheck size={14} color="var(--blue-brand)" aria-hidden="true" />
+                        <span>Medically Reviewed</span>
+                      </span>
+                    )}
                   </div>
 
                   {/* Single Exact H1 */}
@@ -1131,7 +1339,7 @@ export const BlogPostDetail: React.FC = () => {
                     {post.h1}
                   </h1>
 
-                  {/* Metadata Bar: Author, Reviewer & Last Updated */}
+                  {/* Metadata Bar: Author, Reviewer & Published / Last Updated */}
                   <div className="blog-article-meta-bar">
                     <div className="blog-meta-item">
                       <FileText size={15} color="var(--blue-brand)" aria-hidden="true" />
@@ -1149,7 +1357,11 @@ export const BlogPostDetail: React.FC = () => {
                     <span className="meta-dot">&bull;</span>
                     <div className="blog-meta-item">
                       <Calendar size={15} color="var(--text-light)" aria-hidden="true" />
-                      <span>Last updated: <time dateTime={post.seo.dateModified}>{post.lastUpdated}</time></span>
+                      {isSlippedDiscPost ? (
+                        <span>Published: <time dateTime={post.seo.datePublished}>{post.publishDate}</time></span>
+                      ) : (
+                        <span>Last updated: <time dateTime={post.seo.dateModified}>{post.lastUpdated}</time></span>
+                      )}
                     </div>
                     <span className="meta-dot">&bull;</span>
                     <div className="blog-meta-item">
@@ -1161,7 +1373,10 @@ export const BlogPostDetail: React.FC = () => {
                   {/* Hero Image */}
                   <figure
                     className="blog-hero-figure"
-                    style={heroImage.width && heroImage.height ? { aspectRatio: `${heroImage.width} / ${heroImage.height}` } : undefined}
+                    style={{
+                      ...(heroImage.width && heroImage.height ? { aspectRatio: `${heroImage.width} / ${heroImage.height}` } : {}),
+                      ...(isSlippedDiscPost && heroImage.width ? { maxWidth: `${heroImage.width}px` } : {})
+                    }}
                   >
                     <img
                       src={heroImage.src}
@@ -1189,12 +1404,14 @@ export const BlogPostDetail: React.FC = () => {
                     <AnkleInjuryArticleBody post={post} />
                   ) : post.slug === 'understanding-sciatica-pain-and-its-treatment' ? (
                     <SciaticaPainArticleBody post={post} />
+                  ) : post.slug === 'slipped-disc-causes-treatment-and-surgery' ? (
+                    <SlippedDiscArticleBody post={post} />
                   ) : (
                     <SurgeryPostArticleBody post={post} />
                   )}
 
                   {/* Frequently Asked Questions (Accessible Accordion) */}
-                  <section className="blog-content-section blog-faq-section" aria-labelledby="section-faqs">
+                  <section className="blog-content-section blog-faq-section" aria-labelledby="section-faqs" id="section-faqs-wrap">
                     <h2 id="section-faqs" className="blog-h2">
                       {content.faqs.heading}
                     </h2>
@@ -1203,7 +1420,7 @@ export const BlogPostDetail: React.FC = () => {
                         const isOpen = openFaqs.includes(idx);
                         return (
                           <div key={idx} className={`blog-faq-item ${isOpen ? 'active' : ''}`}>
-                            {isSciaticaPost ? (
+                            {isBlogPosting ? (
                               <h3 style={{ margin: 0, fontSize: 'inherit', fontWeight: 'inherit', lineHeight: 'inherit' }}>
                                 <button
                                   type="button"
@@ -1282,6 +1499,11 @@ export const BlogPostDetail: React.FC = () => {
                           <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: '0 0 0.35rem 0', color: 'var(--navy-primary)' }}>Related Article: Why Is Back Pain Becoming Common Among Young Adults?</h3>
                           <p>Explore spinal ergonomics, posture strain, weak core muscles, and preventive orthopedic care.</p>
                         </>
+                      ) : post.slug === 'slipped-disc-causes-treatment-and-surgery' ? (
+                        <>
+                          <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: '0 0 0.35rem 0', color: 'var(--navy-primary)' }}>Related Article: Sciatica Pain: Causes, Symptoms and Treatment Options for Lasting Relief</h3>
+                          <p>Learn how a herniated disc can irritate the sciatic nerve and explore conservative to surgical relief options.</p>
+                        </>
                       ) : post.slug === 'ankle-sprain-vs-ankle-fracture' ? (
                         <>
                           <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: '0 0 0.35rem 0', color: 'var(--navy-primary)' }}>Related Guide: Why Is Back Pain Becoming Common Among Young Adults?</h3>
@@ -1302,6 +1524,8 @@ export const BlogPostDetail: React.FC = () => {
                           ? '/blog/understanding-sciatica-pain-and-its-treatment'
                           : post.slug === 'understanding-sciatica-pain-and-its-treatment'
                           ? '/blog/back-pain-in-young-adults'
+                          : post.slug === 'slipped-disc-causes-treatment-and-surgery'
+                          ? '/blog/understanding-sciatica-pain-and-its-treatment'
                           : post.slug === 'ankle-sprain-vs-ankle-fracture'
                           ? '/blog/back-pain-in-young-adults'
                           : '/blog/robotic-knee-replacement-recovery-mumbai'
@@ -1458,6 +1682,8 @@ export const BlogPostDetail: React.FC = () => {
                               ? '/blog/understanding-sciatica-pain-and-its-treatment'
                               : post.slug === 'understanding-sciatica-pain-and-its-treatment'
                               ? '/blog/back-pain-in-young-adults'
+                              : post.slug === 'slipped-disc-causes-treatment-and-surgery'
+                              ? '/blog/understanding-sciatica-pain-and-its-treatment'
                               : post.slug === 'robotic-knee-replacement-recovery-mumbai'
                               ? '/blog/robotic-knee-replacement-surgery'
                               : '/blog/robotic-knee-replacement-recovery-mumbai'
@@ -1471,6 +1697,8 @@ export const BlogPostDetail: React.FC = () => {
                               ? 'Sciatica Pain & Treatment Guide'
                               : post.slug === 'understanding-sciatica-pain-and-its-treatment'
                               ? 'Back Pain in Young Adults'
+                              : post.slug === 'slipped-disc-causes-treatment-and-surgery'
+                              ? 'Sciatica Pain & Treatment Guide'
                               : post.slug === 'robotic-knee-replacement-recovery-mumbai'
                               ? 'What Is Robotic Knee Surgery?'
                               : 'Knee Recovery Timeline Guide'}

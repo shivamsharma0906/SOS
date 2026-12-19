@@ -4,6 +4,7 @@ import { roboticKneeRecoveryPost } from './robotic-knee-replacement-recovery-mum
 import { backPainYoungAdultsPost } from './back-pain-in-young-adults';
 import { ankleSprainVsFracturePost } from './ankle-sprain-vs-ankle-fracture';
 import { sciaticaPainPost } from './understanding-sciatica-pain-and-its-treatment';
+import { slippedDiscPost } from './slipped-disc-causes-treatment-and-surgery';
 
 export * from './types';
 export { roboticKneeSurgeryPost } from './robotic-knee-replacement-surgery';
@@ -11,6 +12,7 @@ export { roboticKneeRecoveryPost } from './robotic-knee-replacement-recovery-mum
 export { backPainYoungAdultsPost } from './back-pain-in-young-adults';
 export { ankleSprainVsFracturePost } from './ankle-sprain-vs-ankle-fracture';
 export { sciaticaPainPost } from './understanding-sciatica-pain-and-its-treatment';
+export { slippedDiscPost } from './slipped-disc-causes-treatment-and-surgery';
 
 export const blogCategories: BlogCategory[] = [
   { id: 'all', label: 'All Specialties' },
@@ -21,6 +23,7 @@ export const blogCategories: BlogCategory[] = [
 
 export const blogPostsData: BlogPost[] = [
   roboticKneeSurgeryPost,
+  slippedDiscPost,
   roboticKneeRecoveryPost,
   backPainYoungAdultsPost,
   ankleSprainVsFracturePost,
