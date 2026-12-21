@@ -2133,7 +2133,7 @@ const post6 = {
   h1: 'Slip Disc: Symptoms, Causes and When You May Need Surgery',
   datePublished: '2026-12-19',
   dateModified: '2026-12-19',
-  author: 'SOS Speciality Orthopedic Clinic'
+  author: 'Dr. Omkar Rashinkar'
 };
 
 const structuredData6 = [
@@ -2160,9 +2160,8 @@ const structuredData6 = [
       }
     },
     "author": {
-      "@type": "Organization",
-      "name": "SOS Speciality Orthopedic Clinic",
-      "url": "https://www.sosorth.com"
+      "@type": "Person",
+      "name": post6.author
     },
     "datePublished": post6.datePublished,
     "dateModified": post6.dateModified
@@ -2301,20 +2300,7 @@ ${prerenderNavbarHtml}
             <section id="what-happens-spine" class="blog-content-section">
               <h2 class="blog-h2">What Happens to the Spine During a Slipped Disc?</h2>
               <p>The spine consists of bones called vertebrae, separated by soft discs that absorb impact and support flexibility. Each disc has a firm outer layer and a softer, gel-like centre. A slipped disc, medically known as a herniated disc, occurs when disc material moves beyond its normal boundary. This may happen when the outer layer develops a weakness or tear. Depending on its location and severity, the displaced material may irritate or compress nearby spinal nerves.</p>
-              <figure class="blog-diagram-figure" style="max-width: 551px;">
-                <img
-                  src="/blog/slipped-disc-causes-treatment-and-surgery/healthy-disc-vs-herniated-disc.webp"
-                  srcset="/blog/slipped-disc-causes-treatment-and-surgery/healthy-disc-vs-herniated-disc-480w.webp 480w, /blog/slipped-disc-causes-treatment-and-surgery/healthy-disc-vs-herniated-disc.webp 551w"
-                  sizes="(max-width: 768px) 100vw, 551px"
-                  alt="Medical illustration comparing a healthy spinal disc with a herniated disc compressing a nearby nerve."
-                  width="551"
-                  height="352"
-                  loading="lazy"
-                  decoding="async"
-                  class="blog-diagram-img"
-                />
-              </figure>
-              <p>A disc problem in the lower back may cause pain in the buttock or leg, while a neck disc problem can affect the shoulder, arm or hand. Symptoms may include pain, tingling, numbness or weakness. Scan findings should always be assessed alongside symptoms and clinical examination so that Back Pain Treatment or nerve-focused care addresses the true source of discomfort.</p>
+              <p>A disc problem in the lower back may cause pain in the buttock or leg, while a neck disc problem can affect the shoulder, arm or hand. Symptoms may include pain, tingling, numbness or weakness. Scan findings should always be assessed alongside symptoms and clinical examination.</p>
             </section>
 
             <section id="common-symptoms" class="blog-content-section">
@@ -2332,29 +2318,29 @@ ${prerenderNavbarHtml}
             <section id="causes-and-risk-factors" class="blog-content-section">
               <h2 class="blog-h2">What Causes a Slipped Disc? Common Causes and Risk Factors</h2>
               <p>A slipped disc can develop as spinal discs lose water content and flexibility with age, making them more vulnerable to wear. Sudden strain, improper lifting, twisting movements or injuries may also contribute, although symptoms do not always begin after a specific incident.</p>
-              <p>Age-related changes in spinal discs, repetitive physical strain, heavy lifting, smoking, excess body weight and genetic predisposition may increase the risk of disc herniation. Prolonged sitting and physical inactivity may also contribute to back discomfort and reduced physical conditioning, which often prompts patients to seek Back Pain Treatment.</p>
-              <p>Regular exercise, gradual muscle strengthening and safe lifting habits can support spinal health. Learn more about orthopaedic care and available treatments at <a href="/" class="blog-internal-link">SOS Speciality Orthopedic Clinic</a>.</p>
+              <p>Age-related changes in spinal discs, repetitive physical strain, heavy lifting, smoking, excess body weight and genetic predisposition may increase the risk of disc herniation. Prolonged sitting and physical inactivity may also contribute to back discomfort and reduced physical conditioning. Regular exercise, gradual muscle strengthening and safe lifting habits can support spinal health. Learn more about orthopaedic care and available treatments at <a href="/" class="blog-internal-link">SOS Speciality Orthopedic Clinic</a>.</p>
             </section>
 
             <section id="how-diagnosed" class="blog-content-section">
               <h2 class="blog-h2">How Is a Slipped Disc Diagnosed?</h2>
               <p>Diagnosis begins with reviewing symptoms, their duration and any numbness or weakness. A clinician may assess posture, spinal movement, muscle strength, sensation, reflexes and walking. An Orthopedic Spine Surgeon or Spine Specialist can evaluate possible nerve involvement and guide appropriate Slipped Disc Treatment.</p>
-              <figure class="blog-diagram-figure" style="max-width: 636px;">
-                <img
-                  src="/blog/slipped-disc-causes-treatment-and-surgery/disc-herniation-anatomy.webp"
-                  srcset="/blog/slipped-disc-causes-treatment-and-surgery/disc-herniation-anatomy-480w.webp 480w, /blog/slipped-disc-causes-treatment-and-surgery/disc-herniation-anatomy.webp 636w"
-                  sizes="(max-width: 768px) 100vw, 636px"
-                  alt="Medical illustration showing disc herniation and spinal nerve compression."
-                  width="636"
-                  height="418"
-                  loading="lazy"
-                  decoding="async"
-                  class="blog-diagram-img"
-                />
-              </figure>
               <p>An MRI may be recommended when symptoms persist despite appropriate treatment, when significant or progressive neurological symptoms are present, or when imaging is needed to plan further treatment. In suspected emergencies involving serious nerve compression, urgent MRI assessment may be necessary. MRI findings should always be correlated with clinical symptoms and examination. Disc bulges can also appear in people without symptoms, so scan findings must be assessed alongside clinical findings.</p>
               <p>Consulting a Spine Specialist in Mumbai can help connect symptoms with an appropriate care plan. Experienced <a href="/doctors" class="blog-internal-link">orthopedic doctors</a> can assess the condition and explain suitable options for Back Pain Treatment and Herniated Disc Treatment.</p>
             </section>
+
+            <figure class="blog-diagram-figure" style="max-width: 551px;">
+              <img
+                src="/blog/slipped-disc-causes-treatment-and-surgery/healthy-disc-vs-herniated-disc.webp"
+                srcset="/blog/slipped-disc-causes-treatment-and-surgery/healthy-disc-vs-herniated-disc-480w.webp 480w, /blog/slipped-disc-causes-treatment-and-surgery/healthy-disc-vs-herniated-disc.webp 551w"
+                sizes="(max-width: 768px) 100vw, 551px"
+                alt="Medical illustration comparing a healthy spinal disc with a herniated disc compressing a nearby nerve."
+                width="551"
+                height="352"
+                loading="lazy"
+                decoding="async"
+                class="blog-diagram-img"
+              />
+            </figure>
 
             <section id="non-surgical-treatment" class="blog-content-section">
               <h2 class="blog-h2">Non-Surgical Treatment Options</h2>
@@ -2369,6 +2355,20 @@ ${prerenderNavbarHtml}
               <p>A discectomy removes the portion of disc material pressing on a nerve. Some patients may be suitable for Minimally Invasive Spine Surgery, which uses smaller incisions and specialised instruments. However, minimally invasive techniques are not appropriate for every case. An Orthopedic Spine Surgeon can explain whether Minimally Invasive Spine Surgery is suitable and what recovery may involve.</p>
               <p>The purpose of surgery is usually to relieve pressure on the affected nerve and improve related symptoms. It may not eliminate every form of back pain, particularly if other spinal or muscular problems are present. Patients can check the available <a href="/centres" class="blog-internal-link">treatment centres</a> when planning an assessment with a Spine Surgeon.</p>
             </section>
+
+            <figure class="blog-diagram-figure" style="max-width: 636px;">
+              <img
+                src="/blog/slipped-disc-causes-treatment-and-surgery/disc-herniation-anatomy.webp"
+                srcset="/blog/slipped-disc-causes-treatment-and-surgery/disc-herniation-anatomy-480w.webp 480w, /blog/slipped-disc-causes-treatment-and-surgery/disc-herniation-anatomy.webp 636w"
+                sizes="(max-width: 768px) 100vw, 636px"
+                alt="Medical illustration showing disc herniation and spinal nerve compression."
+                width="636"
+                height="418"
+                loading="lazy"
+                decoding="async"
+                class="blog-diagram-img"
+              />
+            </figure>
 
             <section id="recovery-long-term-care" class="blog-content-section">
               <h2 class="blog-h2">Recovery and Long-Term Spine Care</h2>

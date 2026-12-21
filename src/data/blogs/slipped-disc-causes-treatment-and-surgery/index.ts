@@ -10,7 +10,7 @@ const slippedDiscContent = {
     heading: 'What Happens to the Spine During a Slipped Disc?',
     paragraphs: [
       'The spine consists of bones called vertebrae, separated by soft discs that absorb impact and support flexibility. Each disc has a firm outer layer and a softer, gel-like centre. A slipped disc, medically known as a herniated disc, occurs when disc material moves beyond its normal boundary. This may happen when the outer layer develops a weakness or tear. Depending on its location and severity, the displaced material may irritate or compress nearby spinal nerves.',
-      'A disc problem in the lower back may cause pain in the buttock or leg, while a neck disc problem can affect the shoulder, arm or hand. Symptoms may include pain, tingling, numbness or weakness. Scan findings should always be assessed alongside symptoms and clinical examination so that Back Pain Treatment or nerve-focused care addresses the true source of discomfort.'
+      'A disc problem in the lower back may cause pain in the buttock or leg, while a neck disc problem can affect the shoulder, arm or hand. Symptoms may include pain, tingling, numbness or weakness. Scan findings should always be assessed alongside symptoms and clinical examination.'
     ]
   },
   commonSymptoms: {
@@ -26,8 +26,7 @@ const slippedDiscContent = {
     heading: 'What Causes a Slipped Disc? Common Causes and Risk Factors',
     paragraphs: [
       'A slipped disc can develop as spinal discs lose water content and flexibility with age, making them more vulnerable to wear. Sudden strain, improper lifting, twisting movements or injuries may also contribute, although symptoms do not always begin after a specific incident.',
-      'Age-related changes in spinal discs, repetitive physical strain, heavy lifting, smoking, excess body weight and genetic predisposition may increase the risk of disc herniation. Prolonged sitting and physical inactivity may also contribute to back discomfort and reduced physical conditioning, which often prompts patients to seek Back Pain Treatment.',
-      'Regular exercise, gradual muscle strengthening and safe lifting habits can support spinal health. Learn more about orthopaedic care and available treatments at SOS Speciality Orthopedic Clinic.'
+      'Age-related changes in spinal discs, repetitive physical strain, heavy lifting, smoking, excess body weight and genetic predisposition may increase the risk of disc herniation. Prolonged sitting and physical inactivity may also contribute to back discomfort and reduced physical conditioning. Regular exercise, gradual muscle strengthening and safe lifting habits can support spinal health. Learn more about orthopaedic care and available treatments at SOS Speciality Orthopedic Clinic.'
     ]
   },
   howDiagnosed: {
@@ -124,11 +123,11 @@ export const slippedDiscPost: BlogPost = {
   category: 'spine',
   categoryLabel: 'Spine & Back Care',
   author: {
-    name: 'SOS Speciality Orthopedic Clinic',
-    title: 'Orthopedic Editorial Desk',
-    photoUrl: '/assets/favicon.png',
-    qualifications: '',
-    specialization: 'Spine & Back Care'
+    name: 'Dr. Omkar Rashinkar',
+    title: 'Consultant Spine & Orthopedic Surgeon',
+    photoUrl: '/assets/dr-omkar-portrait.webp',
+    qualifications: 'MS Orthopaedics, Fellowship in Minimally Invasive Spine Surgery, Fellowship in Arthroscopy & Sports Medicine',
+    specialization: 'Spine Care, Arthroscopy & Joint Restoration'
   },
   publishDate: 'December 19, 2026',
   lastUpdated: 'December 19, 2026',
@@ -191,7 +190,7 @@ export const slippedDiscPost: BlogPost = {
       'Slipped Disc Treatment, Spine Specialist in Mumbai, Back Pain Treatment, Lower Back Pain Treatment, Spine Specialist, Spine Surgeon, Herniated Disc Treatment, Minimally Invasive Spine Surgery, Orthopedic Spine Surgeon, Slipped Disc Doctor, SOS Speciality Orthopedic Clinic',
     datePublished: '2026-12-19',
     dateModified: '2026-12-19',
-    authorNamePlaceholder: 'SOS Speciality Orthopedic Clinic'
+    authorNamePlaceholder: 'Dr. Omkar Rashinkar'
   },
   content: {
     leadParagraphs,

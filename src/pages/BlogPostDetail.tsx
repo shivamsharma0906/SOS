@@ -968,26 +968,7 @@ const SlippedDiscArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
         <h2 id="heading-what-happens-spine" className="blog-h2">
           {slipped.whatHappens.heading}
         </h2>
-        <p>{slipped.whatHappens.paragraphs[0]}</p>
-
-        {/* Image 2: Healthy Disc vs Herniated Disc (after first paragraph) */}
-        {post.procedureImage && (
-          <figure className="blog-diagram-figure" style={{ maxWidth: `${post.procedureImage.width}px` }}>
-            <img
-              src={post.procedureImage.src}
-              srcSet={post.procedureImage.srcSet}
-              sizes={post.procedureImage.sizes || '(max-width: 768px) 100vw, 551px'}
-              alt={post.procedureImage.alt}
-              width={post.procedureImage.width}
-              height={post.procedureImage.height}
-              loading="lazy"
-              decoding="async"
-              className="blog-diagram-img"
-            />
-          </figure>
-        )}
-
-        {slipped.whatHappens.paragraphs.slice(1).map((p, i) => (
+        {slipped.whatHappens.paragraphs.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
       </section>
@@ -1019,9 +1000,8 @@ const SlippedDiscArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
           {slipped.causesAndRiskFactors.heading}
         </h2>
         <p>{slipped.causesAndRiskFactors.paragraphs[0]}</p>
-        <p>{slipped.causesAndRiskFactors.paragraphs[1]}</p>
         <p>
-          Regular exercise, gradual muscle strengthening and safe lifting habits can support spinal health. Learn more about orthopaedic care and available treatments at{' '}
+          Age-related changes in spinal discs, repetitive physical strain, heavy lifting, smoking, excess body weight and genetic predisposition may increase the risk of disc herniation. Prolonged sitting and physical inactivity may also contribute to back discomfort and reduced physical conditioning. Regular exercise, gradual muscle strengthening and safe lifting habits can support spinal health. Learn more about orthopaedic care and available treatments at{' '}
           <Link to="/" className="blog-internal-link">
             SOS Speciality Orthopedic Clinic
           </Link>
@@ -1035,24 +1015,6 @@ const SlippedDiscArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
           {slipped.howDiagnosed.heading}
         </h2>
         <p>{slipped.howDiagnosed.paragraphs[0]}</p>
-
-        {/* Image 3: Disc Herniation Anatomy (after first paragraph) */}
-        {post.consultationImage && (
-          <figure className="blog-diagram-figure" style={{ maxWidth: `${post.consultationImage.width}px` }}>
-            <img
-              src={post.consultationImage.src}
-              srcSet={post.consultationImage.srcSet}
-              sizes={post.consultationImage.sizes || '(max-width: 768px) 100vw, 636px'}
-              alt={post.consultationImage.alt}
-              width={post.consultationImage.width}
-              height={post.consultationImage.height}
-              loading="lazy"
-              decoding="async"
-              className="blog-diagram-img"
-            />
-          </figure>
-        )}
-
         <p>{slipped.howDiagnosed.paragraphs[1]}</p>
         <p>
           Consulting a Spine Specialist in Mumbai can help connect symptoms with an appropriate care plan. Experienced{' '}
@@ -1062,6 +1024,23 @@ const SlippedDiscArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
           can assess the condition and explain suitable options for Back Pain Treatment and Herniated Disc Treatment.
         </p>
       </section>
+
+      {/* Image 2: Healthy Disc vs Herniated Disc (above Non-Surgical Treatment Options) */}
+      {post.procedureImage && (
+        <figure className="blog-diagram-figure" style={{ maxWidth: `${post.procedureImage.width}px` }}>
+          <img
+            src={post.procedureImage.src}
+            srcSet={post.procedureImage.srcSet}
+            sizes={post.procedureImage.sizes || '(max-width: 768px) 100vw, 551px'}
+            alt={post.procedureImage.alt}
+            width={post.procedureImage.width}
+            height={post.procedureImage.height}
+            loading="lazy"
+            decoding="async"
+            className="blog-diagram-img"
+          />
+        </figure>
+      )}
 
       {/* Section 5: Non-Surgical Treatment Options */}
       <section id="non-surgical-treatment" className="blog-content-section" aria-labelledby="heading-non-surgical">
@@ -1094,6 +1073,23 @@ const SlippedDiscArticleBody: React.FC<{ post: BlogPost }> = ({ post }) => {
           when planning an assessment with a Spine Surgeon.
         </p>
       </section>
+
+      {/* Image 3: Disc Herniation Anatomy (above Recovery and Long-Term Spine Care) */}
+      {post.consultationImage && (
+        <figure className="blog-diagram-figure" style={{ maxWidth: `${post.consultationImage.width}px` }}>
+          <img
+            src={post.consultationImage.src}
+            srcSet={post.consultationImage.srcSet}
+            sizes={post.consultationImage.sizes || '(max-width: 768px) 100vw, 636px'}
+            alt={post.consultationImage.alt}
+            width={post.consultationImage.width}
+            height={post.consultationImage.height}
+            loading="lazy"
+            decoding="async"
+            className="blog-diagram-img"
+          />
+        </figure>
+      )}
 
       {/* Section 7: Recovery and Long-Term Spine Care */}
       <section id="recovery-long-term-care" className="blog-content-section" aria-labelledby="heading-recovery-care">
