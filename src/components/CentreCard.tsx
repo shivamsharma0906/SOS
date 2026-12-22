@@ -5,9 +5,10 @@ import { Centre } from '../data/centres';
 
 interface CentreCardProps {
   centre: Centre;
+  titleOverride?: string;
 }
 
-export const CentreCard: React.FC<CentreCardProps> = ({ centre }) => {
+export const CentreCard: React.FC<CentreCardProps> = ({ centre, titleOverride }) => {
   const [activeTab, setActiveTab] = useState<'photo' | 'map'>('photo');
   const isOutreach = centre.type === 'outreach-clinic';
   const isUpcoming = centre.status === 'opening-soon';
@@ -166,7 +167,7 @@ export const CentreCard: React.FC<CentreCardProps> = ({ centre }) => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem', gap: '0.5rem' }}>
           <div>
             <h3 style={{ fontSize: '1.05rem', color: 'var(--navy-primary)', lineHeight: 1.25, fontWeight: 800, margin: '0 0 0.15rem 0' }}>
-              {centre.name}
+              {titleOverride || centre.name}
             </h3>
             <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--blue-brand-text, #0369a1)' }}>
               SOS {centre.area} Branch

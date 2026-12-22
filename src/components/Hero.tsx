@@ -1,15 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, ShieldCheck, Activity, CheckCircle2, Star, Stethoscope, Phone, Clock, MapPin, Zap } from 'lucide-react';
+import { Calendar, Activity, CheckCircle2, Star, Stethoscope, ShieldCheck } from 'lucide-react';
 import { MedicalCrossMotif } from './DecorativeMotif';
-import { AppointmentModal } from './AppointmentModal';
 import { GoogleIcon } from './GoogleIcon';
-import { servicesData } from '../data/services';
-import { BUSINESS_INFO } from '../config/business';
 
 export const Hero: React.FC = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
   return (
     <section
       style={{
@@ -63,14 +58,14 @@ export const Hero: React.FC = () => {
 
             {/* Expansive Headline */}
             <h1 className="hero-title" style={{ color: 'var(--navy-primary)', marginBottom: '1.25rem', lineHeight: 1.15, fontWeight: 800 }}>
-              Orthopedic Care in Mumbai <br className="hidden-mobile" />
+              Orthopedic Doctors &amp; Surgeons in Mumbai –{' '}
               <span style={{
                 background: 'linear-gradient(135deg, var(--navy-primary) 0%, var(--blue-brand) 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 position: 'relative'
               }}>
-                Relief for Bone, Joint, Spine & Sports Injuries
+                Bone, Joint &amp; Spine Clinic
               </span>
             </h1>
 
@@ -94,7 +89,7 @@ export const Hero: React.FC = () => {
               className="hero-trust-badges"
               style={{
                 display: 'flex',
-                gap: '0.75rem 1.5rem',
+                gap: '0.75rem 1.25rem',
                 flexWrap: 'wrap',
                 marginBottom: '2.25rem',
                 fontSize: '0.92rem',
@@ -102,14 +97,20 @@ export const Hero: React.FC = () => {
                 fontWeight: 700
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', backgroundColor: 'rgba(255, 255, 255, 0.85)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius-pill)', border: '1px solid rgba(10, 31, 68, 0.08)', boxShadow: '0 2px 6px rgba(10, 31, 68, 0.04)' }}>
+              <Link
+                to="/services/x-ray-services-at-home"
+                style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', backgroundColor: 'rgba(255, 255, 255, 0.85)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius-pill)', border: '1px solid rgba(10, 31, 68, 0.08)', boxShadow: '0 2px 6px rgba(10, 31, 68, 0.04)', color: 'var(--navy-primary)', textDecoration: 'none' }}
+              >
                 <CheckCircle2 size={17} color="var(--blue-brand)" aria-hidden="true" />
-                <span>24/7 Home X-Ray</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', backgroundColor: 'rgba(255, 255, 255, 0.85)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius-pill)', border: '1px solid rgba(10, 31, 68, 0.08)', boxShadow: '0 2px 6px rgba(10, 31, 68, 0.04)' }}>
+                <span>24/7 X-Ray at Home in Mumbai</span>
+              </Link>
+              <Link
+                to="/centres"
+                style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', backgroundColor: 'rgba(255, 255, 255, 0.85)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius-pill)', border: '1px solid rgba(10, 31, 68, 0.08)', boxShadow: '0 2px 6px rgba(10, 31, 68, 0.04)', color: 'var(--navy-primary)', textDecoration: 'none' }}
+              >
                 <CheckCircle2 size={17} color="var(--blue-brand)" aria-hidden="true" />
                 <span>4 Centre Locations</span>
-              </div>
+              </Link>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', backgroundColor: 'rgba(255, 255, 255, 0.85)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius-pill)', border: '1px solid rgba(10, 31, 68, 0.08)', boxShadow: '0 2px 6px rgba(10, 31, 68, 0.04)' }}>
                 <CheckCircle2 size={17} color="var(--blue-brand)" aria-hidden="true" />
                 <span>Zero Wait-Time OPD</span>
@@ -118,20 +119,20 @@ export const Hero: React.FC = () => {
 
             {/* CTA Buttons Group */}
             <div className="hero-cta-group" style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
-              <button
-                onClick={() => setIsModalOpen(true)}
+              <Link
+                to="/contact"
                 className="btn btn-primary btn-lg"
-                style={{ padding: '0.9rem 2rem', fontSize: '1.02rem', boxShadow: '0 8px 24px rgba(2, 132, 199, 0.35)' }}
+                style={{ padding: '0.9rem 2rem', fontSize: '1.02rem', boxShadow: '0 8px 24px rgba(2, 132, 199, 0.35)', textDecoration: 'none' }}
               >
-                <Calendar size={20} aria-hidden="true" /> Book Appointment
-              </button>
+                <Calendar size={20} aria-hidden="true" /> Book Orthopedic Appointment
+              </Link>
 
               <Link
                 to="/services"
                 className="btn btn-secondary btn-lg"
                 style={{ padding: '0.9rem 1.85rem', fontSize: '1.02rem', gap: '0.5rem', backgroundColor: '#ffffff' }}
               >
-                <Stethoscope size={20} aria-hidden="true" /> Explore Specialities
+                <Stethoscope size={20} aria-hidden="true" /> Explore Orthopedic services
               </Link>
             </div>
 
@@ -265,12 +266,6 @@ export const Hero: React.FC = () => {
         </div>
       </div>
 
-      <AppointmentModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        defaultService={servicesData[0]?.id}
-      />
-
       <style>{`
         .hero-wide-container {
           max-width: 1560px;
@@ -329,7 +324,8 @@ export const Hero: React.FC = () => {
             margin-bottom: 1.5rem !important;
           }
 
-          .hero-trust-badges div {
+          .hero-trust-badges > div,
+          .hero-trust-badges > a {
             font-size: 0.84rem !important;
             background: none !important;
             border: none !important;

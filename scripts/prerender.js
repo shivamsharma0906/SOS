@@ -3707,15 +3707,19 @@ ${prerenderNavbarHtml}
             <span>Speciality Orthopedic Clinic &bull; Mumbai</span>
           </div>
           <h1 class="hero-title" style="color: #07152e; margin-bottom: 1.25rem; line-height: 1.15; font-weight: 800; font-size: 2.65rem;">
-            Orthopedic Care in Mumbai <br class="hidden-mobile" />
-            <span style="color: #0284c7;">Relief for Bone, Joint, Spine &amp; Sports Injuries</span>
+            Orthopedic Doctors &amp; Surgeons in Mumbai – <span style="color: #0284c7;">Bone, Joint &amp; Spine Clinic</span>
           </h1>
           <p class="hero-subhead" style="color: #475569; margin-bottom: 1.75rem; line-height: 1.65; font-size: 1.12rem; max-width: 680px; text-align: left;">
             Consultant orthopedic surgeon OPDs, joint preservation care, and 24/7 doorstep Home X-Ray diagnostics across Mumbai centres.
           </p>
+          <div class="hero-trust-badges" style="display: flex; gap: 0.75rem 1.25rem; flex-wrap: wrap; margin-bottom: 2.25rem; font-size: 0.92rem; color: #07152e; font-weight: 700;">
+            <a href="/services/x-ray-services-at-home" style="display: flex; align-items: center; gap: 0.45rem; background-color: rgba(255, 255, 255, 0.85); padding: 0.4rem 0.85rem; border-radius: 9999px; border: 1px solid rgba(10, 31, 68, 0.08); color: #07152e; text-decoration: none;">24/7 X-Ray at Home in Mumbai</a>
+            <a href="/centres" style="display: flex; align-items: center; gap: 0.45rem; background-color: rgba(255, 255, 255, 0.85); padding: 0.4rem 0.85rem; border-radius: 9999px; border: 1px solid rgba(10, 31, 68, 0.08); color: #07152e; text-decoration: none;">4 Centre Locations</a>
+            <div style="display: flex; align-items: center; gap: 0.45rem; background-color: rgba(255, 255, 255, 0.85); padding: 0.4rem 0.85rem; border-radius: 9999px; border: 1px solid rgba(10, 31, 68, 0.08);">Zero Wait-Time OPD</div>
+          </div>
           <div class="hero-cta-group" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.5rem;">
-            <a href="/contact" class="btn btn-primary btn-lg" style="padding: 0.9rem 2rem; font-size: 1.02rem; text-decoration: none; background: #0284c7; color: #ffffff; border-radius: 8px; font-weight: 700;">Schedule Orthopedic Consultation</a>
-            <a href="/services" class="btn btn-secondary btn-lg" style="padding: 0.9rem 1.85rem; font-size: 1.02rem; background-color: #ffffff; color: #07152e; border: 1px solid #cbd5e1; text-decoration: none; border-radius: 8px; font-weight: 700;">Explore Specialities</a>
+            <a href="/contact" class="btn btn-primary btn-lg" style="padding: 0.9rem 2rem; font-size: 1.02rem; text-decoration: none; background: #07152e; color: #ffffff; border-radius: 9999px; font-weight: 700;">Book Orthopedic Appointment</a>
+            <a href="/services" class="btn btn-secondary btn-lg" style="padding: 0.9rem 1.85rem; font-size: 1.02rem; background-color: #ffffff; color: #07152e; border: 2px solid #07152e; text-decoration: none; border-radius: 9999px; font-weight: 700;">Explore Orthopedic services</a>
           </div>
         </div>
         <div class="hero-visual-col" style="position: relative;">
@@ -3735,29 +3739,49 @@ ${prerenderNavbarHtml}
           Why Choose SOS
         </div>
         <h2 style="font-size: 2.1rem; font-weight: 800; color: #07152e; margin-bottom: 0.85rem;">
-          Why Choose SOS Orthopedic Clinic?
+          Why Choose SOS for Orthopedic Care in Mumbai?
         </h2>
         <p style="margin: 0 auto; font-size: 1.05rem; color: #475569; line-height: 1.6;">
-          Bridging the gap between clinic consultations and emergency home care with ethical, surgeon-led clinical pathways.
+          Consult an experienced orthopedic surgeon at our clinic, or get X-ray at home and physiotherapy care across Mumbai.
         </p>
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc;">
-          <strong style="display: block; font-size: 1.15rem; color: #07152e; font-weight: 800; margin-top: 0; margin-bottom: 0.5rem;">Extended Surgeon Availability</strong>
-          <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0;">Direct access to senior consultant orthopedic surgeons for comprehensive OPD evaluations without bureaucratic delays.</p>
+          <strong style="display: block; font-size: 1.15rem; color: #07152e; font-weight: 800; margin-top: 0; margin-bottom: 0.5rem;">Consultant Orthopedic Surgeons</strong>
+          <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0 0 0.75rem 0;">Direct consultant orthopedic surgeon consultations, same-day follow-ups, and scheduled OPD across our centre network.</p>
+          <ul style="padding-left: 1.1rem; margin: 0; font-size: 0.86rem; color: #475569; line-height: 1.6;">
+            <li>Book orthopedic appointment online or by phone</li>
+            <li>Consult a senior orthopedic surgeon directly</li>
+            <li>Sunday OPD slots available</li>
+          </ul>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc;">
           <strong style="display: block; font-size: 1.15rem; color: #07152e; font-weight: 800; margin-top: 0; margin-bottom: 0.5rem;">Rapid Trauma &amp; Fracture Response</strong>
-          <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0;">Fast-track emergency clinical triage and 20–30 minute mobile dispatch for acute limb injuries and sudden fractures.</p>
+          <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0 0 0.75rem 0;">Fast-track clinical triage and emergency specialist response for acute limb trauma, dislocations, and sports injuries.</p>
+          <ul style="padding-left: 1.1rem; margin: 0; font-size: 0.86rem; color: #475569; line-height: 1.6;">
+            <li>Quick fracture assessment</li>
+            <li>Pain relief guidance for injuries</li>
+            <li>Orthopedic doctor guidance</li>
+          </ul>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc;">
           <strong style="display: block; font-size: 1.15rem; color: #07152e; font-weight: 800; margin-top: 0; margin-bottom: 0.5rem;">Complete Doorstep Medical Suite</strong>
-          <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0;">Certified radiographers and physiotherapists arrive with portable digital X-rays and sterile dressing kits at your residence.</p>
+          <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0 0 0.75rem 0;">Certified technicians arrive at your residence with high-frequency portable digital X-rays and bedside casting care.</p>
+          <ul style="padding-left: 1.1rem; margin: 0; font-size: 0.86rem; color: #475569; line-height: 1.6;">
+            <li>No travel needed for elderly patients</li>
+            <li>Digital X-ray reports shared quickly</li>
+            <li>Bedside X-ray and examination at home</li>
+          </ul>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc;">
           <strong style="display: block; font-size: 1.15rem; color: #07152e; font-weight: 800; margin-top: 0; margin-bottom: 0.5rem;">Evidence-Based Conservative Care</strong>
-          <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0;">Targeted physiotherapy, ergonomic guidance, and joint preservation protocols prioritized before surgical recommendations.</p>
+          <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0 0 0.75rem 0;">Targeted physical rehabilitation, posture correction, and joint preservation protocols prioritized before surgical advice.</p>
+          <ul style="padding-left: 1.1rem; margin: 0; font-size: 0.86rem; color: #475569; line-height: 1.6;">
+            <li>Preservation-first mindset</li>
+            <li>Transparent surgical indications</li>
+            <li>Comprehensive recovery plan</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -3865,10 +3889,10 @@ ${prerenderNavbarHtml}
           24/7 Mobile Radiography
         </div>
         <h2 style="font-size: 2.1rem; font-weight: 800; color: #07152e; margin-bottom: 0.85rem;">
-          Home X-ray Services
+          Home X-ray <span style="color: #0284c7;">Services</span> in Mumbai
         </h2>
         <p style="margin: 0 auto; font-size: 1.05rem; color: #475569; line-height: 1.6;">
-          Hospital-grade portable digital radiography dispatched directly to your residence within 20–30 minutes across Mumbai. Zero transit pain for elderly and acute fracture patients.
+          Book X-ray at home in Mumbai with hospital-grade portable digital radiography dispatched directly to your residence within 20–30 minutes. Zero transit pain for elderly and acute fracture patients.
         </p>
       </div>
 
@@ -3901,7 +3925,7 @@ ${prerenderNavbarHtml}
           Locations &amp; Outreach
         </div>
         <h2 style="font-size: 2.1rem; font-weight: 800; color: #07152e; margin-bottom: 0.85rem;">
-          Our Clinic Locations
+          Our Orthopedic Clinic Locations in Mumbai
         </h2>
         <p style="margin: 0 auto; font-size: 1.05rem; color: #475569; line-height: 1.6;">
           Advanced orthopedic consultation facilities and 24/7 digital X-ray dispatch network across Mumbai.
@@ -3910,25 +3934,25 @@ ${prerenderNavbarHtml}
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc;">
-          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">Kandivali West Centre</h3>
+          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">SOS Orthopedic Clinic – Kandivali West</h3>
           <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">Shop No. 3, Ground Floor, Mahavir Majesty, Kandivali West, Mumbai</p>
           <p style="color: #475569; font-size: 0.85rem; margin-bottom: 1rem;">Specialist OPD &bull; Digital Diagnostics &bull; Fracture Care</p>
           <a href="/centres/kandivali-west" style="color: #0284c7; font-weight: 700; text-decoration: none;">View Kandivali West centre details &rarr;</a>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc;">
-          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">Madh, Malad Outreach</h3>
+          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">SOS Orthopedic Clinic – Madh / Malad</h3>
           <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">Raheja Exotica, Pascal Wadi, Madh, Mumbai – 400061</p>
           <p style="color: #475569; font-size: 0.85rem; margin-bottom: 1rem;">Outreach Orthopedic OPD &bull; Knee &amp; Spine Consultations</p>
           <a href="/centres/madh-malad" style="color: #0284c7; font-weight: 700; text-decoration: none;">View Madh / Malad outreach details &rarr;</a>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc;">
-          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">Borivali Service Area</h3>
+          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">SOS Orthopedic Clinic – Borivali</h3>
           <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">24/7 Doorstep Home X-Ray &amp; Physio (Clinic Opening Soon)</p>
           <p style="color: #475569; font-size: 0.85rem; margin-bottom: 1rem;">20–30 Min Rapid Dispatch &bull; Doctor Home Visits</p>
           <a href="/centres" style="color: #0284c7; font-weight: 700; text-decoration: none;">View Borivali service coverage &rarr;</a>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; background: #f8fafc;">
-          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">Goregaon Service Area</h3>
+          <h3 style="font-size: 1.2rem; font-weight: 800; color: #07152e; margin-top: 0; margin-bottom: 0.35rem;">SOS Orthopedic Clinic – Goregaon</h3>
           <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">24/7 Doorstep Home X-Ray &amp; Physio (Clinic Opening Soon)</p>
           <p style="color: #475569; font-size: 0.85rem; margin-bottom: 1rem;">Trauma Triage &bull; Post-Surgical Home Care</p>
           <a href="/centres" style="color: #0284c7; font-weight: 700; text-decoration: none;">View Goregaon service coverage &rarr;</a>

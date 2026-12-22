@@ -14,6 +14,13 @@ import { centresData } from '../data/centres';
 import { InfoVideo } from '../components/InfoVideo';
 import { BUSINESS_INFO } from '../config/business';
 
+const homeCentreTitles: Record<string, string> = {
+  kandivali: 'SOS Orthopedic Clinic – Kandivali West',
+  malad: 'SOS Orthopedic Clinic – Madh / Malad',
+  borivali: 'SOS Orthopedic Clinic – Borivali',
+  goregaon: 'SOS Orthopedic Clinic – Goregaon',
+};
+
 const homeFAQs = [
   {
     q: "What conditions are treated at SOS Speciality Orthopedic Clinic?",
@@ -119,10 +126,10 @@ export const Home: React.FC = () => {
               24/7 Mobile Radiography
             </div>
             <h2 className="heading-lg" style={{ marginBottom: '0.85rem', color: 'var(--navy-primary)' }}>
-              Home X-ray <span style={{ color: 'var(--blue-brand)' }}>Services</span>
+              Home X-ray <span style={{ color: 'var(--blue-brand)' }}>Services</span> in Mumbai
             </h2>
             <p className="subhead" style={{ margin: '0 auto', fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
-              Hospital-grade portable digital radiography dispatched directly to your residence within 20–30 minutes across Mumbai. Zero transit pain for elderly and acute fracture patients.
+              Book X-ray at home in Mumbai with hospital-grade portable digital radiography dispatched directly to your residence within 20–30 minutes. Zero transit pain for elderly and acute fracture patients.
             </p>
           </div>
         </div>
@@ -142,7 +149,7 @@ export const Home: React.FC = () => {
               Locations & Outreach
             </div>
             <h2 className="heading-lg" style={{ marginBottom: '0.85rem', color: 'var(--navy-primary)' }}>
-              Our Clinic <span style={{ color: 'var(--blue-brand)' }}>Locations</span>
+              Our Orthopedic Clinic <span style={{ color: 'var(--blue-brand)' }}>Locations</span> in Mumbai
             </h2>
             <p className="subhead" style={{ margin: '0 auto' }}>
               Advanced orthopedic consultation facilities and 24/7 digital X-ray dispatch network across Mumbai.
@@ -158,7 +165,7 @@ export const Home: React.FC = () => {
             }}
           >
             {centresData.map((centre) => (
-              <CentreCard key={centre.id} centre={centre} />
+              <CentreCard key={centre.id} centre={centre} titleOverride={homeCentreTitles[centre.id]} />
             ))}
           </div>
 

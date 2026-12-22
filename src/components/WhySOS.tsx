@@ -20,9 +20,9 @@ const advantages: AdvantageCard[] = [
     tag: 'Daily OPD Access',
     metric: '8 AM – 10 PM',
     metricLabel: '14-Hour Daily Surgeon OPD',
-    title: 'Extended Surgeon Availability',
+    title: 'Consultant Orthopedic Surgeons',
     description: 'Direct consultant orthopedic surgeon consultations, same-day follow-ups, and scheduled OPD across our centre network.',
-    highlights: ['Minimal clinic wait times', 'Direct senior doctor consultation', 'Sunday OPD slots available']
+    highlights: ['Book orthopedic appointment online or by phone', 'Consult a senior orthopedic surgeon directly', 'Sunday OPD slots available']
   },
   {
     id: 'rapid-response',
@@ -32,7 +32,7 @@ const advantages: AdvantageCard[] = [
     metricLabel: 'Emergency Mobile Response',
     title: 'Rapid Trauma & Fracture Response',
     description: 'Fast-track clinical triage and emergency specialist response for acute limb trauma, dislocations, and sports injuries.',
-    highlights: ['Immediate fracture triage', 'Acute pain relief protocols', 'Direct doctor guidance']
+    highlights: ['Quick fracture assessment', 'Pain relief guidance for injuries', 'Orthopedic doctor guidance']
   },
   {
     id: 'home-suite',
@@ -42,7 +42,7 @@ const advantages: AdvantageCard[] = [
     metricLabel: 'Digital X-Ray & Dressing',
     title: 'Complete Doorstep Medical Suite',
     description: 'Certified technicians arrive at your residence with high-frequency portable digital X-rays and bedside casting care.',
-    highlights: ['Zero transit pain for seniors', 'Instant digital radiograph reports', 'Safe bedside examination']
+    highlights: ['No travel needed for elderly patients', 'Digital X-ray reports shared quickly', 'Bedside X-ray and examination at home']
   },
   {
     id: 'ethical-care',
@@ -97,11 +97,11 @@ export const WhySOS: React.FC = () => {
           </div>
 
           <h2 className="heading-lg why-sos-title" style={{ color: 'var(--navy-primary)', marginBottom: '0.85rem' }}>
-            Why Choose <span style={{ color: 'var(--blue-brand)' }}>SOS Orthopedic Clinic?</span>
+            Why Choose <span style={{ color: 'var(--blue-brand)' }}>SOS for Orthopedic Care in Mumbai?</span>
           </h2>
 
           <p className="subhead why-sos-subhead" style={{ margin: '0 auto', fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
-            Bridging the gap between clinic consultations and emergency home care with ethical, surgeon-led clinical pathways.
+            Consult an experienced orthopedic surgeon at our clinic, or get X-ray at home and physiotherapy care across Mumbai.
           </p>
         </div>
 
